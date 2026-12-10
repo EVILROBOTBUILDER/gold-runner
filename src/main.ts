@@ -13,7 +13,7 @@ const OX = (W - PLAY_W) / 2
 const OY = 48
 const BEST_KEY = 'goldrunner-best'
 
-type Mode = 'title' | 'playing' | 'paused' | 'over'
+type Mode = 'title' | 'how' | 'playing' | 'paused' | 'over'
 type LevelDef = { name: string; time: number; speed: number; map: string[] }
 type Enemy = {
   x: number; y: number; dir: number; type: 'walker' | 'runner';
@@ -265,7 +265,7 @@ function buildLevel(index: number): void {
 
 function showScreen(mode: Mode): void {
   titleScreen.classList.toggle('hidden', mode !== 'title')
-  howScreen.classList.add('hidden')
+  howScreen.classList.toggle('hidden', mode !== 'how')
   overScreen.classList.toggle('hidden', mode !== 'over')
   pauseScreen.classList.toggle('hidden', mode !== 'paused')
   const playing = mode === 'playing' || mode === 'paused'
@@ -855,8 +855,8 @@ function toggleMute(): void {
 el<HTMLButtonElement>('btn-play').addEventListener('click', startGame)
 el<HTMLButtonElement>('btn-restart').addEventListener('click', startGame)
 el<HTMLButtonElement>('btn-title').addEventListener('click', () => { game.mode = 'title'; clearInput(); showScreen('title') })
-el<HTMLButtonElement>('btn-how').addEventListener('click', () => showScreen('how' as Mode))
-el<HTMLButtonElement>('btn-how-back').addEventListener('click', () => showScreen('title'))
+el<HTMLButtonElement>('btn-how').addEventListener('click', () => { game.mode = 'how'; showScreen('how') })
+el<HTMLButtonElement>('btn-how-back').addEventListener('click', () => { game.mode = 'title'; showScreen('title') })
 el<HTMLButtonElement>('btn-resume').addEventListener('click', togglePause)
 el<HTMLButtonElement>('btn-pause').addEventListener('click', togglePause)
 el<HTMLButtonElement>('btn-mute').addEventListener('click', toggleMute)
