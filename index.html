@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#080d1c" />
+    <meta name="description" content="Gold Runner - an original-code digging arcade platformer homage." />
+    <title>Gold Runner — Original Digging Arcade Homage</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080d1c'/%3E%3Cpath fill='%23ffcc66' d='M7 7h18v4H11v5h12v4H11v5h14v4H7z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --ink:#f2f7ff; --gold:#ffcc66; --mint:#74edc4; --rose:#ff6f91; --panel:rgba(8,14,31,.93); }
+      * { box-sizing:border-box; }
+      html, body { width:100%; height:100%; margin:0; background:#03050d; color:var(--ink); overflow:hidden; font-family:Outfit, system-ui, sans-serif; }
+      body { display:grid; place-items:center; overscroll-behavior:none; touch-action:none; }
+      #app { position:relative; width:min(100vw, 150vh); height:min(100vh, 66.667vw); overflow:hidden; background:#080d1c; box-shadow:0 0 100px #000 inset; }
+      canvas { display:block; width:100%; height:100%; touch-action:none; }
+      .hidden { display:none !important; }
+      .screen { position:absolute; inset:0; display:grid; place-items:center; padding:clamp(10px, 3vh, 30px); background:radial-gradient(ellipse at 50% 40%, rgba(14,24,48,.76), rgba(2,4,12,.95)); }
+      .title-inner { width:min(780px, 94%); text-align:center; }
+      .kicker { margin:0 0 5px; font-size:clamp(8px, 1.4vh, 13px); letter-spacing:.42em; color:var(--gold); font-weight:700; }
+      .wordmark { margin:0; font-family:Orbitron, sans-serif; font-weight:900; font-size:clamp(34px, 8.5vh, 82px); line-height:.98; letter-spacing:.035em; text-shadow:0 0 30px rgba(255,204,102,.32); }
+      .wordmark .a { color:var(--gold); }
+      .wordmark .b { color:var(--mint); }
+      .wordmark.small { font-size:clamp(30px, 6.5vh, 62px); }
+      .rule { height:2px; margin:clamp(10px, 2vh, 22px) auto; width:min(560px, 90%); background:linear-gradient(90deg, transparent, var(--gold), var(--mint), transparent); }
+      .subtitle { margin:0 0 10px; font-size:clamp(11px, 1.8vh, 16px); color:#bfd0e5; line-height:1.45; }
+      .btn { font-family:Orbitron, sans-serif; font-weight:800; letter-spacing:.1em; cursor:pointer; border:2px solid var(--gold); color:#120c00; background:var(--gold); border-radius:4px; padding:clamp(7px, 1.4vh, 13px) clamp(16px, 2.8vw, 32px); font-size:clamp(11px, 1.9vh, 17px); box-shadow:0 0 24px rgba(255,204,102,.28); transition:transform .12s, filter .12s; }
+      .btn:hover, .btn:focus-visible { transform:translateY(-2px); filter:brightness(1.12); }
+      .btn.ghost { background:transparent; color:var(--ink); border-color:#58708f; box-shadow:none; }
+      .btn-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+      .controls { margin:clamp(10px, 2vh, 20px) auto 0; display:grid; gap:4px; width:min(660px, 96%); font-size:clamp(9px, 1.6vh, 14px); color:#aac0d8; }
+      .controls div { display:flex; gap:7px; justify-content:center; align-items:center; flex-wrap:wrap; }
+      kbd { font-family:Orbitron, sans-serif; font-size:.88em; background:#14203b; border:1px solid #3b5579; border-bottom-width:3px; border-radius:4px; padding:1px 6px; color:#dcecff; }
+      .score-table { margin:clamp(8px, 1.8vh, 16px) auto 0; width:min(600px, 96%); border:1px solid #28405f; border-radius:6px; background:rgba(4,10,24,.75); padding:7px 13px; }
+      .score-table h3 { margin:0 0 5px; font-family:Orbitron, sans-serif; font-size:clamp(9px, 1.5vh, 13px); color:var(--mint); letter-spacing:.24em; }
+      .score-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:clamp(8px, 1.4vh, 13px); }
+      .score-grid span { display:block; color:#8fa8c4; }
+      .score-grid b { font-family:Orbitron, sans-serif; color:var(--ink); font-size:1.15em; }
+      .credits { margin:10px 0 0; font-size:clamp(8px, 1.3vh, 11px); color:#7189a7; }
+      #hud { position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; justify-content:space-between; padding:clamp(6px, 1.4vh, 14px) clamp(8px, 1.8vw, 22px); font-family:Orbitron, sans-serif; pointer-events:none; text-shadow:0 2px 8px #000; }
+      .stat { display:flex; flex-direction:column; gap:1px; }
+      .stat.label { font-size:clamp(7px, 1.2vh, 10px); letter-spacing:.18em; color:#93acc9; }
+      .stat.value { font-size:clamp(13px, 2.7vh, 24px); font-weight:800; color:var(--ink); }
+      .hud-right { display:flex; gap:clamp(8px, 1.8vw, 20px); align-items:center; }
+      .lives { font-size:clamp(12px, 2.4vh, 21px); color:var(--gold); letter-spacing:.1em; }
+      .hud-btns { display:flex; gap:6px; pointer-events:auto; }
+      .icon-btn { width:clamp(26px, 4vh, 38px); height:clamp(26px, 4vh, 38px); border-radius:4px; border:1px solid #375377; background:rgba(8,16,37,.8); color:#d0e2f8; cursor:pointer; font-family:Orbitron, sans-serif; font-size:clamp(10px, 1.6vh, 14px); }
+      .panel { width:min(600px, 94%); background:var(--panel); border:1px solid #2e476a; border-radius:8px; padding:clamp(14px, 2.8vh, 28px); text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.6); }
+      .panel h2 { margin:0 0 9px; font-family:Orbitron, sans-serif; color:var(--gold); letter-spacing:.12em; font-size:clamp(18px, 3.8vh, 34px); }
+      .panel p, .panel li { font-size:clamp(11px, 1.8vh, 15px); color:#c1d3e7; line-height:1.5; }
+      .panel ul { text-align:left; padding-left:1.2em; margin:8px 0 14px; }
+      .stats { display:flex; justify-content:center; gap:clamp(10px, 4vw, 42px); margin:clamp(8px, 1.8vh, 20px) 0; }
+      .stat.value.big { font-size:clamp(19px, 4vh, 36px); color:var(--gold); }
+      .banner { position:absolute; inset:0; display:grid; place-content:center; text-align:center; pointer-events:none; background:rgba(2,5,14,.45); }
+      .banner h2 { margin:0; font-family:Orbitron, sans-serif; font-size:clamp(26px, 6.5vh, 58px); color:var(--gold); text-shadow:0 0 28px rgba(255,204,102,.45); letter-spacing:.08em; }
+      .banner p { margin:6px 0 0; font-size:clamp(11px, 1.9vh, 17px); color:#d5e5f7; }
+      #touch-pad { position:absolute; left:clamp(10px, 2.5vw, 30px); bottom:clamp(10px, 2.5vh, 26px); display:grid; grid-template-columns:repeat(3, clamp(30px, 5.4vh, 48px)); grid-template-rows:repeat(2, clamp(30px, 5.4vh, 48px)); gap:3px; }
+      .tbtn { border:1px solid #4b668c; background:rgba(10,20,42,.76); color:#d8e8fb; border-radius:6px; font-family:Orbitron, sans-serif; font-size:clamp(12px, 2.1vh, 18px); touch-action:none; }
+      #t-up { grid-column:2; } #t-left { grid-column:1; grid-row:2; } #t-down { grid-column:2; grid-row:2; } #t-right { grid-column:3; grid-row:2; }
+      #touch-dig { position:absolute; right:clamp(12px, 2.8vw, 30px); bottom:clamp(10px, 2.5vh, 26px); width:clamp(62px, 9vh, 84px); height:clamp(62px, 9vh, 84px); border-radius:50%; border:2px solid var(--gold); background:rgba(255,204,102,.16); color:var(--gold); font-family:Orbitron, sans-serif; font-weight:900; font-size:clamp(11px, 1.8vh, 16px); touch-action:none; }
+      @media (max-width: 720px) { .score-grid { grid-template-columns:repeat(2, 1fr); } .controls { font-size:10px; } .credits { display:none; } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Gold Runner arcade game screen"></canvas>
+      <div id="hud" class="hidden">
+        <div class="stat"><span class="stat label">SCORE</span><span id="hud-score" class="stat value">0</span></div>
+        <div class="stat"><span class="stat label">LEVEL</span><span id="hud-level" class="stat value">1</span></div>
+        <div class="hud-right">
+          <div class="stat"><span class="stat label">GOLD</span><span id="hud-gold" class="stat value">0/0</span></div>
+          <div id="hud-lives" class="lives" aria-label="Lives remaining"></div>
+          <div class="hud-btns">
+            <button id="btn-mute" class="icon-btn" aria-label="Toggle sound" title="Mute (M)">&#9834;</button>
+            <button id="btn-pause" class="icon-btn" aria-label="Pause" title="Pause (P)">II</button>
+          </div>
+        </div>
+      </div>
+      <section id="screen-title" class="screen">
+        <div class="title-inner">
+          <p class="kicker">AN ORIGINAL-CODE ARCADE HOMAGE</p>
+          <h1 class="wordmark"><span class="a">GOLD</span> <span class="b">RUNNER</span></h1>
+          <div class="rule"></div>
+          <p class="subtitle">Dig through the vaults. Collect every nugget to unlock the exit.<br />Drop the guardians into your tunnels — deep falls end their pursuit.</p>
+          <div class="btn-row"><button id="btn-play" class="btn">START GAME</button><button id="btn-how" class="btn ghost">HOW TO PLAY</button></div>
+          <div class="controls">
+            <div><kbd>&#8592;</kbd><kbd>&#8594;</kbd> / <kbd>A</kbd><kbd>D</kbd> run &middot; <kbd>&#8593;</kbd><kbd>&#8595;</kbd> / <kbd>W</kbd><kbd>S</kbd> climb</div>
+            <div><kbd>SPACE</kbd> + direction dig left/right &middot; <kbd>P</kbd> pause &middot; <kbd>M</kbd> mute &middot; <kbd>ENTER</kbd> start</div>
+          </div>
+          <div class="score-table"><h3>SCORE TABLE</h3><div class="score-grid">
+            <div><span>NUGGET</span><b>100</b></div><div><span>TUNNEL FALL</span><b>200</b></div><div><span>GUARDIAN</span><b>300</b></div><div><span>TIME BONUS</span><b>10/s</b></div>
+          </div></div>
+          <p class="credits">Original code, original geometry, synthesized sound. No copied sprites, names, audio or assets.</p>
+        </div>
+      </section>
+      <section id="screen-how" class="screen hidden">
+        <div class="panel"><h2>How to play</h2><ul>
+          <li>Run and climb with arrows or WASD. Climb ladders and ropes; cross ropes horizontally without falling.</li>
+          <li>Hold a direction and press <kbd>SPACE</kbd> to dig the solid tile beside or under you. Tunnels refill after a few seconds.</li>
+          <li>Guardians patrol the tunnels. Lure them over a hole: a short drop traps them briefly, a fall of two or more levels ends them.</li>
+          <li>Collect every gold nugget to light the exit ladder, then reach it to clear the level. Remaining time becomes points.</li>
+          <li>Three lives. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes. On touch, use the D-pad and DIG button.</li>
+        </ul><button id="btn-how-back" class="btn">BACK</button></div>
+      </section>
+      <section id="screen-over" class="screen hidden">
+        <div class="title-inner"><p class="kicker">THE VAULT IS CLOSED</p><h1 class="wordmark small"><span class="a">GAME</span> <span class="b">OVER</span></h1>
+          <div class="stats"><div class="stat"><span class="stat label">SCORE</span><span id="final-score" class="stat value big">0</span></div><div class="stat"><span class="stat label">LEVEL</span><span id="final-level" class="stat value big">1</span></div><div class="stat"><span class="stat label">BEST</span><span id="final-best" class="stat value big">0</span></div></div>
+          <div class="btn-row"><button id="btn-restart" class="btn">PLAY AGAIN</button><button id="btn-title" class="btn ghost">TITLE</button></div><p class="credits">Press <kbd>ENTER</kbd> to restart</p>
+        </div>
+      </section>
+      <section id="screen-pause" class="screen hidden"><div class="panel"><h2>PAUSED</h2><p>The vault is waiting.</p><button id="btn-resume" class="btn">RESUME</button></div></section>
+      <div id="banner" class="banner hidden"><h2 id="banner-title">LEVEL 1</h2><p id="banner-sub"></p></div>
+      <div id="touch-pad" class="hidden"><button id="t-up" class="tbtn" aria-label="Up">&#9650;</button><button id="t-left" class="tbtn" aria-label="Left">&#9664;</button><button id="t-down" class="tbtn" aria-label="Down">&#9660;</button><button id="t-right" class="tbtn" aria-label="Right">&#9654;</button></div>
+      <button id="touch-dig" class="hidden" aria-label="Dig">DIG</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
