@@ -24,3 +24,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Check at 13:50Z
 - User journal clean since 13:00 (0 error entries). No new service failure beyond named gates.
+
+## Check at 13:56Z
+- Heartbeat 13 logged at 13:54:35Z; all probe values 200; cadence unchanged.
