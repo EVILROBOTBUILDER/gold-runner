@@ -1,0 +1,15 @@
+servers: 14
+xerj                   cmd=/home/mark/bin/xerj url=None type=stdio args=mcp
+concat                 cmd=/home/mark/bin/concat url=None type=stdio args=--mcp
+postgres               cmd=npx url=None type=stdio args=-y @bytebase/dbhub@2.1.0 --config=/home/mark/.config/fleet/dbhub.toml
+ssh                    cmd=npx url=None type=stdio args=-y ssh-mcp@2.29.0
+strata-mcp-nest        cmd=ssh url=None type=stdio args=-o BatchMode=yes nest env STRATA_MODEL_PORT=11550 python3 /home/mark/.
+opencode_console       cmd=None url=https://opencode.ai/console/mcp type=http args=
+exa                    cmd=None url=https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,agent_tools,web_search_advanced_exa type=http args=
+playwright             cmd=npx url=None type=stdio args=-y @playwright/mcp@0.0.86
+filesystem             cmd=npx url=None type=stdio args=-y @modelcontextprotocol/server-filesystem@2.4.1 /home/mark/projects /
+git                    cmd=/home/mark/.local/bin/uvx url=None type=stdio args=mcp-server-git==2026.11.18
+sequential-thinking    cmd=npx url=None type=stdio args=-y @modelcontextprotocol/server-sequential-thinking@2.2.0
+context7               cmd=npx url=None type=stdio args=-y @upstash/context7-mcp@4.9.1
+rea                    cmd=/usr/bin/node url=None type=stdio args=/home/mark/.local/share/rea/7.0.0/node_modules/rea-agents/scripts/rea.
+hindsight-bench        cmd=None url=http://192.168.1.100:8899/mcp/coding-agent%3A%3Amark/ type=http args=

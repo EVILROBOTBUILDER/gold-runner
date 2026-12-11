@@ -1,0 +1,12 @@
+tag v5.1.106 published 2026-12-11T11:09:46Z
+**Thread send receipts use FAP's delivery names.** `thread_send`, `thread_handoff`, a `thread_create` prompt, the thread SDK's `send` and `omo thread send --json` now report `delivery.kind` as `new_turn`, `steer` or `follow_up` instead of `started`, `steered` or `queued`; `queued_offline` is unchanged. Scripts that read the old names need updating. ([#16515](https://github.com/code-yeongyu/oh-my-openagent/pull/16515), part of #16509)
+
+**The extension freshness check now covers every file the build writes.** `build-extension.mjs --check` compares each output of an independent reproduction with its counterpart, located through the same output table the build writes with, so an output the build gains is checked without being listed by hand, and a generated file that is not tracked by git fails the check before the release commit. Files written beside an entry, such as the computer-run worker and its wasm, are compared in their owning output's directory, including when that output is relocated. ([#16325](https://github.com/code-yeongyu/oh-my-openagent/pull/16325), [#9568](https://github.com/code-yeongyu/oh-my-openagent/issues/9568))
+
+**CI now rejects a new PostHog key or host wired in through env or config.** The PostHog sink check also reads env templates, workflows, config and install scripts, and catches names such as `POSTHOG_API_KEY` or `POSTHOG_HOST`, so a second direct PostHog path cannot be configured beside the collector while [#15976](https://github.com/code-yeongyu/oh-my-openagent/issues/15976) removes the native one. ([#15994](https://github.com/code-yeongyu/oh-my-openagent/pull/15994))
+
+### Fixed
+
+- A thread call to a device that is updating its device service now answers `overloaded` with a retry delay (`details.state: "updating"`) instead of `scope_denied` ("does not grant this command"), and the retry it advises under the same `idempotency_key` delivers once instead of replaying the refusal ([#16539](https://github.com/code-yeongyu/oh-my-openagent/pull/16539))
+- The multimodal-looker's last fallback, the installer's last-resort model and the explore model chosen for OpenCode Zen-only or Copilot-only setups no longer point at `gpt-5-nano` / `gpt-5-mini`, which OpenAI retires on 2026-12-11; they now use `gpt-6-luna` (`opencode/gpt-6-luna`, `github-copilot/gpt-6-luna`) ([#16537](https://github.com/code-yeongyu/oh-my-openagent/pull/16537))
+- The PostHog single-sink check no longer counts the secret scanner's rules (`.gitleaks.toml`) as a telemetry 

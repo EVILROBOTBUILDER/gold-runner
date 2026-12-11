@@ -1,0 +1,158 @@
+{
+  "command": "check",
+  "status": "pass",
+  "exitCode": 0,
+  "layout": "not_run",
+  "defects": [
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > div:nth-of-type(1) > div:nth-of-type(1) > span",
+      "line": 42,
+      "message": "em dash \"—\" in <span>: \"ase (2026-12-11T11:09Z) — we run v5.1.101\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > div:nth-of-type(1) > div:nth-of-type(2) > span",
+      "line": 43,
+      "message": "em dash \"—\" in <span>: \"engine channel latest — we run senpi 2026.12.6\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "section_without_citation",
+      "severity": "major",
+      "selector": "body > main > h2:nth-of-type(1)",
+      "line": 48,
+      "message": "section \"Executive summary\" has 733 prose characters and no citation marker or anchor",
+      "hint": "Cite at least one source inside this section or merge it into a cited one."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > p:nth-of-type(2)",
+      "line": 49,
+      "message": "em dash \"—\" in <p>: \"dist-tag is 2026.12.11 — five releases and five\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > p:nth-of-type(4)",
+      "line": 56,
+      "message": "em dash \"—\" in <p>: \"ness does not implement — flags them itself.\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > ul > li:nth-of-type(2)",
+      "line": 91,
+      "message": "em dash \"—\" in <li>: \"int at /; they use [S3] — directly relevant, bec\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > div:nth-of-type(2)",
+      "line": 111,
+      "message": "em dash \"—\" in <div>: \"reports that and — and the rest of the Op\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > p:nth-of-type(6)",
+      "line": 143,
+      "message": "em dash \"—\" in <p>: \"olve with an entrypoint — → , → — and the CLI ex\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > ol > li:nth-of-type(1)",
+      "line": 156,
+      "message": "em dash \"—\" in <li>: \"any script that parses — the rename is silent a\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "em_dash_in_prose",
+      "severity": "major",
+      "selector": "body > main > p:nth-of-type(8)",
+      "line": 184,
+      "message": "em dash \"—\" in <p>: \"r a multi-faceted topic — declared, not hidden.\"",
+      "hint": "Rewrite the sentence with a comma, colon, or period instead of an em dash."
+    },
+    {
+      "code": "palette_off_token",
+      "severity": "minor",
+      "selector": "head > style",
+      "line": 7,
+      "message": "color #f2f6ff is not in the design-spec palette (1 use)",
+      "hint": "Replace the literal color with a design-spec token (var(--...)) or add the color to the spec palette."
+    },
+    {
+      "code": "palette_off_token",
+      "severity": "minor",
+      "selector": "head > style",
+      "line": 7,
+      "message": "color #eef1f5 is not in the design-spec palette (1 use)",
+      "hint": "Replace the literal color with a design-spec token (var(--...)) or add the color to the spec palette."
+    },
+    {
+      "code": "chart_svg_missing_labels",
+      "severity": "minor",
+      "selector": "body > main > figure > svg",
+      "line": 69,
+      "message": "<svg width=\"100%\" height=\"190\"> chart is missing: numeric ticks (0 < 3)",
+      "hint": "Add the missing title, axis ticks, or unit label to the chart."
+    },
+    {
+      "code": "palette_off_token",
+      "severity": "minor",
+      "selector": "body > main > figure > svg",
+      "line": 69,
+      "message": "color #9aa6b2 is not in the design-spec palette (3 uses)",
+      "hint": "Replace the literal color with a design-spec token (var(--...)) or add the color to the spec palette."
+    },
+    {
+      "code": "palette_off_token",
+      "severity": "minor",
+      "selector": "body > main > figure > svg",
+      "line": 69,
+      "message": "color #e7edf9 is not in the design-spec palette (1 use)",
+      "hint": "Replace the literal color with a design-spec token (var(--...)) or add the color to the spec palette."
+    }
+  ],
+  "counts": {
+    "blocker": 0,
+    "major": 10,
+    "minor": 5,
+    "total": 15
+  },
+  "gatesRun": [
+    "korean_no_keep_all",
+    "emoji_in_prose",
+    "em_dash_in_prose",
+    "en_dash_in_prose",
+    "heading_too_long",
+    "heading_generic",
+    "unsourced_number",
+    "palette_off_token",
+    "chart_without_figure",
+    "chart_svg_no_text",
+    "chart_svg_missing_labels",
+    "report_without_visual",
+    "image_missing_alt",
+    "korean_serif_font",
+    "section_without_citation",
+    "missing_closing_section",
+    "missing_citation_section",
+    "broken_asset_reference"
+  ],
+  "gatesSkipped": [
+    "missing_required_section"
+  ]
+}
+check: PASS - 0 blocker, 10 major, 5 minor; layout not_run

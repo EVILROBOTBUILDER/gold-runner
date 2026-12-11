@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmO mainline, plugins, services and missing SDKs : 2026-12-11</title>
+<style>
+:root{--ink:#12161c;--muted:#5b6572;--line:#dfe4ea;--accent:#2f6df6;--warn:#b4321f;--ok:#1c7a4a;--bg:#fbfcfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;font-size:14px}
+h2{font-size:19px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.num{font-variant-numeric:tabular-nums}
+.bad{color:var(--warn);font-weight:600}
+.good{color:var(--ok);font-weight:600}
+.mark{background:#fff4d6;padding:0 3px;border-radius:3px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0 8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.card b{display:block;font-size:26px;letter-spacing:-.02em}
+.card span{color:var(--muted);font-size:13px}
+figure{margin:22px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px}
+figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+.axis{font-size:11px;fill:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:8px 14px;background:#f2f6ff;border-radius:0 8px 8px 0;font-size:14px}
+ul{padding-left:20px}li{margin:4px 0}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef1f5;padding:1px 5px;border-radius:4px}
+footer{margin-top:44px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:700px){
+ main{padding:24px 14px 44px}
+ h1{font-size:24px}
+ table{table-layout:fixed}
+ th,td{padding:6px 5px;font-size:12px;overflow-wrap:anywhere;hyphens:auto}
+ code{font-size:11px;overflow-wrap:anywhere}
+ .key{grid-template-columns:1fr}
+ figure svg{max-width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>OmO mainline, plugins, services and missing SDKs</h1>
+<p class="sub">Investigating run · dam · 2026-12-11 · as of 12:27Z · 4 source territories · 11 observations · 10 claims</p>
+
+<div class="key">
+  <div class="card"><b class="bad">v5.1.106</b><span>newest published release (2026-12-11T11:09Z) : we run v5.1.101</span></div>
+  <div class="card"><b class="bad">2026.12.11</b><span>engine channel latest : we run senpi 2026.12.6</span></div>
+  <div class="card"><b>8 / 14</b><span>MCP servers exposing tools in this session</span></div>
+  <div class="card"><b class="good">PASS</b><span><code>omo doctor</code>: manifest, extension, LSP daemon</span></div>
+</div>
+
+<h2>Executive summary</h2>
+<p>The install is <strong>not on mainline</strong> [S1][S7]. It runs <code>omo 5.1.101</code> with engine
+<code>senpi 2026.12.6</code>; the newest published release is <strong>v5.1.106</strong>, published
+2026-12-11T11:09:46Z, and the engine channel's newest npm dist-tag is <strong>2026.12.11</strong> : five
+releases and five engine dates behind. Three of the shipped changes land directly on this fleet.</p>
+<p>The plugin surface is complete and healthy locally: the manifest, the product extension and the LSP
+daemon all PASS, and the tree carries 28 skills, a conditional-skill set, one product extension and two
+runtime SDKs. The defects are configuration- and service-shaped, not missing files [S4].</p>
+<p>Services are configured 14 MCP servers wide; only <strong>8</strong> expose tools here. The config also
+names agents this harness does not implement : <code>omo doctor</code> flags them itself.</p>
+
+<h2>1 · Mainline drift</h2>
+<table>
+<thead><tr><th>item</th><th>running</th><th>newest published</th><th>delta</th></tr></thead>
+<tbody>
+<tr><td>OmO release</td><td class="num">v5.1.101 <span class="sub">2026-12-06</span></td><td class="num bad">v5.1.106 <span class="sub">2026-12-11T11:09Z</span></td><td>5 releases</td></tr>
+<tr><td>engine channel</td><td class="num">senpi 2026.12.6</td><td class="num bad">senpi 2026.12.11</td><td>5 dates</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 900 190" role="img" aria-label="Release timeline: v5.1.96 on 2026-12-04 through v5.1.101 on 2026-12-06 and v5.1.106 on 2026-12-11; the running install sits at v5.1.101." width="100%" height="190">
+  <line x1="60" y1="140" x2="860" y2="140" stroke="#dfe4ea" stroke-width="2"/>
+  <g font-size="12" font-family="system-ui">
+    <circle cx="120" cy="140" r="5" fill="#9aa6b2"/><text x="120" y="162" text-anchor="middle" class="axis">5.1.96 · 12-04</text>
+    <circle cx="260" cy="140" r="5" fill="#9aa6b2"/><text x="260" y="162" text-anchor="middle" class="axis">5.1.99 · 12-05</text>
+    <circle cx="380" cy="140" r="5" fill="#9aa6b2"/><text x="380" y="162" text-anchor="middle" class="axis">5.1.100 · 12-06</text>
+    <circle cx="470" cy="140" r="7" fill="#b4321f"/><text x="470" y="162" text-anchor="middle" class="axis" fill="#b4321f">5.1.101 · running</text>
+    <circle cx="760" cy="140" r="7" fill="#2f6df6"/><text x="760" y="162" text-anchor="middle" class="axis" fill="#2f6df6">5.1.106 · 12-11</text>
+    <rect x="480" y="120" width="270" height="8" fill="#e7edf9"/>
+    <text x="615" y="112" text-anchor="middle" class="axis">5 releases of drift</text>
+  </g>
+</svg>
+<figcaption>Release cadence from the GitHub releases list [S2]; the install's own version from <code>omo --version</code> [S1]. The gap is five patch releases inside five days.</figcaption>
+</figure>
+
+<h3>What 5.1.102–5.1.106 change that matters here</h3>
+<ul>
+<li><strong>Thread receipts renamed.</strong> <code>thread_send</code>, <code>thread_handoff</code>, a
+<code>thread_create</code> prompt, the thread SDK's <code>send</code> and <code>omo thread send --json</code>
+now report <code>delivery.kind</code> as <code>new_turn</code> / <code>steer</code> / <code>follow_up</code>
+instead of <code>started</code> / <code>steered</code> / <code>queued</code> [S3]. Any fleet script parsing the
+old names breaks on upgrade.</li>
+<li><strong>Retired model ids removed.</strong> The multimodal-looker's last fallback, the installer's
+last-resort model and the explore model for Zen-only/Copilot-only setups no longer point at
+<code>gpt-5-nano</code>/<code>gpt-5-mini</code>; they use <code>gpt-6-luna</code> [S3] : directly relevant,
+because our catalog blacklists <code>gpt-5-nano</code> after Console disabled it.</li>
+<li><strong>Thread-call overload semantics.</strong> A call to a device updating its device service now
+answers <code>overloaded</code> with a retry delay instead of <code>scope_denied</code> [S3].</li>
+</ul>
+
+<h2>2 · Plugins and skills</h2>
+<table>
+<thead><tr><th>surface</th><th>state</th><th>evidence</th></tr></thead>
+<tbody>
+<tr><td><code>plugin/extensions/omo.js</code></td><td class="good">PASS</td><td><code>omo doctor</code></td></tr>
+<tr><td><code>plugin/runtime/lsp-daemon/dist/cli.js</code></td><td class="good">PASS</td><td><code>omo doctor</code></td></tr>
+<tr><td>skills</td><td>28 directories</td><td>tree read: ast-grep … visual-qa, incl. mass-ulw, ulw-research, browser, ultimate-browsing</td></tr>
+<tr><td>skills-conditional</td><td>present</td><td>tree read</td></tr>
+<tr><td>runtime SDKs</td><td><code>dag/sdk.js</code>, <code>agent-toolkit-sdk/sdk.js</code></td><td>directory read</td></tr>
+<tr><td>research toolchain</td><td><code>report-tools.mjs</code> + 20 modules</td><td><code>plugin/skills/ulw-research/scripts</code></td></tr>
+</tbody>
+</table>
+<div class="note"><strong>Dead config surface.</strong> <code>omo doctor</code> reports that
+<code>sisyphus</code> and <code>hephaestus</code> : and the rest of the OpenCode-edition agent block in
+<code>omo.jsonc</code> : have <em>no agent of that name</em> in this harness. Its native agent set is
+<code>explore</code>, <code>librarian</code>, <code>omo-native-code-reviewer</code>,
+<code>omo-native-gate-reviewer</code>, <code>omo-native-qa-executor</code>, <code>plan-consultant</code>,
+<code>plan-reviewer</code>; the work those names implied should route through categories [S4].</div>
+
+<h2>3 · Services</h2>
+<table>
+<thead><tr><th>MCP server</th><th>transport</th><th>tools exposed this session</th></tr></thead>
+<tbody>
+<tr><td>xerj</td><td>stdio · <code>/home/mark/bin/xerj mcp</code></td><td class="good">yes</td></tr>
+<tr><td>concat</td><td>stdio · <code>/home/mark/bin/concat --mcp</code></td><td class="good">yes</td></tr>
+<tr><td>postgres (dbhub 2.1.0)</td><td>npx</td><td class="good">yes</td></tr>
+<tr><td>strata-mcp-nest</td><td>ssh → nest</td><td class="good">yes</td></tr>
+<tr><td>exa</td><td>http · <code>mcp.exa.ai</code></td><td class="good">yes</td></tr>
+<tr><td>context7</td><td>npx</td><td class="good">yes</td></tr>
+<tr><td>sequential-thinking</td><td>npx</td><td class="good">yes</td></tr>
+<tr><td>rea</td><td>node · rea-agents 7.0.0</td><td class="good">yes</td></tr>
+<tr><td>ssh</td><td>npx</td><td>not exposed : unproven</td></tr>
+<tr><td>playwright</td><td>npx</td><td>not exposed : unproven</td></tr>
+<tr><td>filesystem</td><td>npx</td><td>not exposed : unproven</td></tr>
+<tr><td>git</td><td>uvx</td><td>not exposed : unproven</td></tr>
+<tr><td>opencode_console</td><td>http · <code>opencode.ai/console/mcp</code></td><td>not exposed : unproven</td></tr>
+<tr><td>hindsight-bench</td><td>http · <code>192.168.1.100:8899/mcp/…</code></td><td>not exposed : unproven</td></tr>
+</tbody>
+</table>
+<p>The six are <strong>unproven, not missing</strong>: their log files carry recent writes, so the harness
+knows them; they simply exposed no tools in this session. Closing the question needs one JSON-RPC
+<code>initialize</code> per server [S6].</p>
+
+<h2>4 · SDKs and tools</h2>
+<p>Both SDK roots resolve with an <code>sdk.js</code> entrypoint : <code>OMO_DAG_SDK_ROOT</code> →
+<code>plugin/runtime/dag</code>, <code>OMO_AGENT_TOOLKIT_SDK_ROOT</code> →
+<code>plugin/runtime/agent-toolkit-sdk</code> : and the CLI exposes
+<code>setup, doctor, update, daemon, thread, remote, login, logout, whoami, sync, account, telemetry</code>.
+Presence is proven; <strong>importability was not exercised</strong> in this pass, so "runs" stays
+unproven [S5][S6].</p>
+
+<h2>5 · Housekeeping</h2>
+<p>One dead TUI (<code>pid 32914</code>, "not responding"), one shard host at 2.1 GB RSS holding three
+sessions, zero recorded crashes [S4].</p>
+
+<h2>Recommendations, in leverage order</h2>
+<ol>
+<li><strong>Read the 5.1.102–5.1.106 notes before upgrading</strong>, and patch any script that parses
+<code>delivery.kind</code> : the rename is silent at runtime [S3].</li>
+<li><strong>Upgrade in a Chair window</strong>: <code>omo update</code> then <code>omo doctor</code>; the
+doctor self-check is the acceptance gate. Closing the engine gap means moving from senpi 2026.12.6 to the
+2026.12.11 channel.</li>
+<li><strong>Delete or reroute the OpenCode-edition agent block</strong> in <code>omo.jsonc</code>; doctor
+already tells us those names resolve to nothing.</li>
+<li><strong>Probe the six unproven MCP servers</strong> with one <code>initialize</code> each and record the
+result here; that converts "unproven" into a real gap or a real service.</li>
+<li><strong>Exercise both SDK imports</strong> from a cell and paste the result into the report; today the
+claim stops at "the file exists".</li>
+</ol>
+
+<h2>Sources</h2>
+<table>
+<thead><tr><th>id</th><th>source</th><th>what it establishes</th><th>access</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>GitHub releases API, <code>latest</code></td><td>newest tag v5.1.106, 2026-12-11T11:09:46Z</td><td>12:27Z</td></tr>
+<tr><td>S2</td><td>GitHub releases list (<code>per_page=5</code>)</td><td>v5.1.106, v5.1.101, v5.1.100, v5.1.99, v5.1.96 with dates</td><td>12:27Z</td></tr>
+<tr><td>S3</td><td>release body v5.1.106</td><td>thread receipt rename, retired model ids, overload semantics</td><td>12:28Z</td></tr>
+<tr><td>S4</td><td><code>omo doctor</code></td><td>manifest/extension/LSP PASS; unknown agent names; process housekeeping</td><td>12:29Z</td></tr>
+<tr><td>S5</td><td>local tree: <code>plugin/</code>, <code>package.json</code>, <code>CHANGELOG.md</code></td><td>what ships, what we run (omo 5.1.101 / senpi 2026.12.6)</td><td>12:26Z</td></tr>
+<tr><td>S6</td><td><code>~/.omo/agent/mcp.json</code> + session tool inventory</td><td>14 configured, 8 exposed</td><td>12:30Z</td></tr>
+<tr><td>S7</td><td>npm dist-tags <code>@code-yeongyu/senpi</code></td><td>engine channel latest 2026.12.11</td><td>12:27Z</td></tr>
+</tbody>
+</table>
+
+<h2>Method and limits</h2>
+<p>Team-first research was attempted: an 8-member team was created and the host refused admission for
+every member (<code>engine_refused</code>, the known admission wedge after a day of heavy spawns). The run
+fell back to direct collection by the orchestrator, which is why there is no skeptic round and no proofread
+pass: both are recorded <code>not_run</code> with that reason rather than quietly dropped. Waves: 1, below
+the mode's 2-wave floor for a multi-faceted topic : declared, not hidden.</p>
+
+<footer>Artifacts: brief.md · claim-graph.md · observation-manifest.md · intent-diff.md · SYNTHESIS.md · obs-*.txt · rel-latest.json · wave-1-*.md</footer>
+</main>
+</body>
+</html>

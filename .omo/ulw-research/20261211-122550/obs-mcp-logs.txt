@@ -1,0 +1,40 @@
+=== mcp logs present ===
+32622 /home/mark/.omo/agent/logs/mcp/_ast_grep.log
+585549 /home/mark/.omo/agent/logs/mcp/concat.log
+330735 /home/mark/.omo/agent/logs/mcp/context7.log
+16209 /home/mark/.omo/agent/logs/mcp/exa.log
+603490 /home/mark/.omo/agent/logs/mcp/filesystem.log
+12810 /home/mark/.omo/agent/logs/mcp/github-official.log
+523804 /home/mark/.omo/agent/logs/mcp/git.log
+12376 /home/mark/.omo/agent/logs/mcp/grep_app.log
+478205 /home/mark/.omo/agent/logs/mcp/hindsight-bench.log
+868373 /home/mark/.omo/agent/logs/mcp/jev.log
+70929 /home/mark/.omo/agent/logs/mcp/opencode_console.log
+59957 /home/mark/.omo/agent/logs/mcp/playwright.log
+578957 /home/mark/.omo/agent/logs/mcp/postgres.log
+171190 /home/mark/.omo/agent/logs/mcp/rea.log
+736161 /home/mark/.omo/agent/logs/mcp/sequential-thinking.log
+19139 /home/mark/.omo/agent/logs/mcp/service.log
+65631 /home/mark/.omo/agent/logs/mcp/ssh.log
+28176 /home/mark/.omo/agent/logs/mcp/strata-mcp-nest.log
+41000 /home/mark/.omo/agent/logs/mcp/xerj.log
+=== recent errors per server ===
+_ast_grep errors=2 {"timestamp":"2026-12-11T18:06:23.356Z","server":"_ast_grep","level":"info","severity":6,"
+concat errors=2715 {"timestamp":"2026-12-11T18:27:33.998Z","server":"concat","level":"debug","severity":7,"ch
+context7 errors=1480 {"timestamp":"2026-12-11T18:06:23.359Z","server":"context7","level":"info","severity":6,"c
+exa errors=9 {"timestamp":"2026-12-11T18:00:27.769Z","server":"exa","level":"info","severity":6,"channe
+filesystem errors=2657 {"timestamp":"2026-12-11T18:27:33.998Z","server":"filesystem","level":"debug","severity":7
+github-official errors=42 {"timestamp":"2026-12-11T18:29:25.664Z","server":"github-official","level":"error","severi
+git errors=141 {"timestamp":"2026-12-11T18:30:18.749Z","server":"git","level":"debug","severity":7,"chann
+grep_app errors=0 {"timestamp":"2026-12-11T18:06:23.349Z","server":"grep_app","level":"info","severity":6,"c
+hindsight-bench errors=1530 {"timestamp":"2026-12-11T18:26:42.963Z","server":"hindsight-bench","level":"warning","seve
+jev errors=64 {"timestamp":"2026-12-11T07:08:02.575Z","server":"jev","level":"info","severity":6,"channe
+opencode_console errors=0 {"timestamp":"2026-12-11T18:26:42.880Z","server":"opencode_console","level":"warning","sev
+playwright errors=161 {"timestamp":"2026-12-11T18:06:22.722Z","server":"playwright","level":"info","severity":6,
+postgres errors=461 {"timestamp":"2026-12-11T18:29:16.769Z","server":"postgres","level":"info","severity":6,"c
+rea errors=0 {"timestamp":"2026-12-11T18:30:19.376Z","server":"rea","level":"debug","severity":7,"chann
+sequential-thinking errors=3066 {"timestamp":"2026-12-11T18:27:33.998Z","server":"sequential-thinking","level":"debug","se
+service errors=14 {"timestamp":"2026-12-11T16:50:23.324Z","server":"service","level":"error","severity":3,"c
+ssh errors=145 {"timestamp":"2026-12-11T18:16:22.919Z","server":"ssh","level":"info","severity":6,"channe
+strata-mcp-nest errors=0 {"timestamp":"2026-12-11T18:00:32.624Z","server":"strata-mcp-nest","level":"info","severit
+xerj errors=1 {"timestamp":"2026-12-11T18:00:32.581Z","server":"xerj","level":"info","severity":6,"chann

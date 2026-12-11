@@ -1,0 +1,27 @@
+=== omo doctor ===
+PASS plugin manifest: plugin/package.json
+PASS extension: plugin/extensions/omo.js
+PASS lsp-daemon runtime: plugin/runtime/lsp-daemon/dist/cli.js
+INFO omo 5.1.101 (engine: senpi 2026.12.6; scheme nodef)
+INFO Update: omo update
+INFO Daemon: running pid 1288113 · engine 2026.12.6 · 0 session(s) · rss 137 MB (host 137 MB) · fds 38 · crashes 0 · product plugin: loaded
+INFO Tui t-a539c4b17245b16e pid 32914 cwd /home/mark/omo: not responding (dead; omo daemon gc reaps it once its process is gone)
+INFO Shard p-2385463945bedd9e (parent 01a2618e, 2026-12-10T20-04-24-733Z_01a2618e-981d-73db-8c33-26b64f920bfc.jsonl): running pid 2042472 · gen 0 · engine 2026.12.6 · 3 session(s) · rss 2147 MB (host 1131 MB) · fds 258 · crashes 0
+INFO Tui Not Impressed With Luna Today pid 214469 cwd /home/mark/omo
+INFO Hosts: 2 live (1 shards, 0 threads) · 1 terminal(s) · 3 session(s) · rss 2284 MB (host 1268 MB) · crashes 0 (recorded, newest 50 per endpoint)
+INFO OpenCode edition model settings Native does not use; run omo setup to carry them over, or set them in omo.jsonc: agent sisyphus: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go/iceman-contributor-free" } } }; agent hephaestus: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go-botspace/muse-ember-1.1-free" } } }; agent oracle: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go-botspace/muse-spark-1.3-contributor" } } }; agent multimodal-looker: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go-botspace/muse-ember-1.1-free" } } }; agent prometheus: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go-botspace/muse-ember-1.1-free" } } }; agent atlas: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go/iceman-contributor-free" } } }; agent sisyphus-junior: omo has no agent of that name (its agents: explore, librarian, omo-native-code-reviewer, omo-native-gate-reviewer, omo-native-qa-executor, plan-consultant, plan-reviewer); route that work through a category instead: add "[native]": { "categories": { "<category>": { "model": "opencode-go/iceman-contributor-free" } } }
+INFO config dir: /home/mark/.omo/agent
+WARN You edited /home/mark/.pi/agent/auth.json after omo moved to /home/mark/.omo/agent; omo reads /home/mark/.omo/agent/auth.json. Copy your change there (or run: omo config import-pi auth.json).
+WARN You edited /home/mark/.pi/agent/models.json after omo moved to /home/mark/.omo/agent; omo reads /home/mark/.omo/agent/models.json. Copy your change there (or run: omo config import-pi models.json).
+INFO memory identities: 1 durable, 0 transient (no repo/); transient run roots: 0
+INFO computer use: enabled=true supported=true host=linux-x64
+PASS computer use engine: ready (runtime-dir) /home/mark/.omo/binary-runtime/5.1.101/native/prebuilds/linux-x64/senpi-desktop-engine (version 0.0.0, ABI senpi-desktop/1, protocol 1)
+PASS computer use backend: wayland (wayland)
+WARN computer use permissions: capture=prompt-or-granted input=prompt-or-granted accessibility=granted
+WARN computer use display: count=0 screenLocked=false displayAsleep=false
+INFO computer use stop path: not armed until computer use starts input (checked when a session activates)
+INFO computer use stop persistence: a stop survives an engine restart only on the macOS XPC agent; a --serve daemon (--oneshot, --mcp) starts unstopped
+INFO Claude Code 2.1.337: not downloaded yet; it is fetched (integrity-checked) on the first anthropic-subscription turn
+PASS task categories: all 10 usable with your connected providers
+INFO memory runtime: omo-e4c5b6ac 431 MiB (2.0 GiB cap, 21%); no cleanup recorded
+INFO memory runtime total: 431 MiB across 1 identity
