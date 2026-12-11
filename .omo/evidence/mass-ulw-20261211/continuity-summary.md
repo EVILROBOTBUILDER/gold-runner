@@ -6,3 +6,6 @@
 - No UNITFAIL, FAIL, or RELEASE_NEW event in this window except the known gated watch units reported at direct audits.
 
 Final C4 verification remains due at 8h closure.
+
+## Inbox check 11:35Z
+- No files newer than 07:20Z in `hive/comms/inbox-robin`; no unhandled Swan/fleet message in this run window.
