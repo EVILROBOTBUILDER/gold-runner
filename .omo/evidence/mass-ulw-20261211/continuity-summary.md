@@ -9,3 +9,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Inbox check 11:35Z
 - No files newer than 07:20Z in `hive/comms/inbox-robin`; no unhandled Swan/fleet message in this run window.
+
+## Check at 12:31Z
+- Heartbeats 10, max gap 30.02 min; Swan prompts 15, fallbackUsed=false count 15.
