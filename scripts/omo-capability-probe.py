@@ -29,7 +29,9 @@ SESSION_HEADER = "ses_ulwprobe"
 DEFAULT_CONFIG = "/home/mark/projects/omo-harness-config/agent/models.json"
 CENSUS_PATH = "/home/mark/omo/.omo/evidence/omo-cutting-edge-capability-matrix/census.json"
 AUTH_PATH = "/home/mark/.omo/agent/auth.json"
-TERRITORIES = ("text", "tools", "reasoning", "stream", "identity", "image")
+TERRITORIES = ("text", "tools", "reasoning", "stream", "identity", "image", "ctx_under", "ctx_over")
+CTX_MARGIN = 4096
+FILLER = "The quick brown fox jumps over the lazy dog. "
 # Request max_tokens: reasoning models burn tokens on reasoning_details,
 # so a tiny cap can starve the visible reply.
 REQUEST_MAX_TOKENS = 512
@@ -343,13 +345,26 @@ def run_probe(args):
         return make_row(args.provider, args.model, args.territory, status,
                         "pass" if present else "fail", latency, evidence, {}, max_tokens)
 
-    payload = build_payload(args.territory, args.model, model_cfg, args.request_max_tokens)
-    serialized = json.dumps(payload)
-    if len(serialized) > args.max_prompt_tokens:
-        return make_row(args.provider, args.model, args.territory, 0, "unverified",
-                        (time.time() - started) * 1000,
-                        "serialized prompt length %d exceeds ceiling %d; call refused"
-                        % (len(serialized), args.max_prompt_tokens), {}, max_tokens)
+    if args.territory in ("ctx_under", "ctx_over"):
+        cw = model_cfg.get("contextWindow") or 0
+        if not cw or cw > args.max_prompt_tokens:
+            return make_row(args.provider, args.model, args.territory, 0, "unverified",
+                            (time.time() - started) * 1000,
+                            "declared contextWindow %s above the %d probe ceiling; unverified_ctx"
+                            % (cw, args.max_prompt_tokens), {}, max_tokens)
+        target = cw - CTX_MARGIN if args.territory == "ctx_under" else min(cw + CTX_MARGIN, args.max_prompt_tokens)
+        chars_per_token = 3.6 if args.territory == "ctx_under" else 4.0
+        content = FILLER * (int(target * chars_per_token) // len(FILLER))
+        payload = {"model": args.model, "max_tokens": 1,
+                   "messages": [{"role": "user", "content": content + "\nReply with exactly: CTXOK"}]}
+    else:
+        payload = build_payload(args.territory, args.model, model_cfg, args.request_max_tokens)
+        serialized = json.dumps(payload)
+        if len(serialized) > args.max_prompt_tokens:
+            return make_row(args.provider, args.model, args.territory, 0, "unverified",
+                            (time.time() - started) * 1000,
+                            "serialized prompt length %d exceeds ceiling %d; call refused"
+                            % (len(serialized), args.max_prompt_tokens), {}, max_tokens)
 
     if args.territory == "reasoning" and model_cfg.get("reasoning") is not True:
         # No catalog-declared reasoning knob to exercise for this model.
@@ -361,9 +376,26 @@ def run_probe(args):
 
     url = chat_url(base_url)
     stream = args.territory == "stream"
-    status, body = http_call(url, api_key, payload=payload, stream=stream)
+    status, body = http_call(url, api_key, payload=payload, stream=stream, timeout=args.timeout)
     latency = (time.time() - started) * 1000
 
+    if args.territory in ("ctx_under", "ctx_over"):
+        lowered = body.lower()
+        ctx_error = any(w in lowered for w in ("context", "token", "exceed", "too long", "maximum"))
+        if args.territory == "ctx_under":
+            passed = status == 200
+            evidence = "under-window request (declared %s) -> HTTP %s: %s" % (
+                model_cfg.get("contextWindow"), status, body[:400])
+            if not passed and ctx_error:
+                evidence = "declared window OVERSTATED - under-window request rejected: " + evidence
+        else:
+            passed = status != 200 and ctx_error
+            evidence = "over-window request (declared %s) -> HTTP %s: %s" % (
+                model_cfg.get("contextWindow"), status, body[:400])
+            if status == 200:
+                evidence = "declared window UNDERSTATED - over-window request accepted: " + evidence
+        return make_row(args.provider, args.model, args.territory, status,
+                        "pass" if passed else "fail", latency, evidence, {}, max_tokens)
     if status != 200:
         lowered = body.lower()
         verdict = "fail"
@@ -475,6 +507,8 @@ def main(argv=None):
                         help="run offline assertions and exit without network")
     parser.add_argument("--max-prompt-tokens", type=int, default=300000,
                         help="hard ceiling on serialized prompt length (default 300000)")
+    parser.add_argument("--timeout", type=int, default=120,
+                        help="HTTP client timeout seconds (default 120)")
     parser.add_argument("--max-tokens", dest="request_max_tokens", type=int,
                         default=REQUEST_MAX_TOKENS,
                         help="request max_tokens per probe (default %d)" % REQUEST_MAX_TOKENS)
