@@ -16,7 +16,7 @@ evidence. Config changes are repo-first in `~/projects/omo-harness-config`
 | D06 | OPEN — factory gate | Not changed: requires a llama-server restart | `ps` proof the resident GSQ runs `--spec-type draft-mtp --parallel 4`; iq2 crash reports are from the 02:34–04:51 window before the GSQ flip (`ttl 0`). Image-bearing sessions cannot be blocked at router level today (no per-route modality gate). |
 | D07 | OPEN — documented | `opencode/hy4-flash-free` left in place as the last rung | Its 429 carried `retryAfterMs≈19.6h`; it is last in every chain it appears in, so the waste is one hop when all above fail. Dropping it would remove the free emergency rung the Chair routes by name. |
 | D08 | FIXED (config, proven) | All six `npx` MCP servers now set `npm_config_cache=/home/mark/.omo/agent/cache/npm`; `agent/mcp.json` is versioned; validator now fails any npx server without it | Probe: `npx -y @modelcontextprotocol/server-sequential-thinking@2.2.0` with that env returns a valid `initialize` response, stderr empty; no EROFS. |
-| D09 | NO KNOB — mitigated | rea exposes no TTL env (`grep` of `rea-agents` for `REA_*TTL*` = none); mcp logs rotate at 1 MB, so churn is bounded | Removed the dead `github-official` log pair (1 MB × 2). |
+| D09 | NO KNOB — mitigated | rea exposes no TTL env (`grep` of `rea-agents` for `REA_*TTL*` = none); mcp logs rotate at 1 MB, so churn is bounded | Removed the dead `github-official` log pair; the running broker recreated a small `github-official.log` afterwards (1.8 KB), so the removal is cosmetic, not permanent. |
 | D10 | CONFIRMED, observed live | Reproduced: `change_detected … "deferred":true` for `models.json` + `omo.jsonc` at 17:28Z while children ran | Reload happens on idle; the repo remains the detail source (validator is the parse oracle). No upstream fix available locally. |
 | D11 | OPEN — Chair gate | Orphan auth entries `inceptionlabs`, `typesafe` untouched | Validator warning only; values never read or printed. |
 | D12 | CONFIRMED and FIXED (routing) | `strata-nest/qwen4-35b-a3b-compact` removed from all dam chains | nest `ss -tlnp`: Strata binds **127.0.0.1:11550 only**, so dam gets curl exit 7. The lane is healthy on nest (`{"status":"ok",…262144}`) — reachable from dam only through a tunnel or a non-loopback bind. Removing the always-failing rung also removes a wasted hop. |
@@ -51,7 +51,8 @@ highest-leverage next fix and is queued as its own task.
 
 ## Verification run
 
-- `python3 validate-omo-config.py` → PASS (1 known auth warning)
+- `python3 validate-omo-config.py` → PASS (1 known auth warning); the repo `agent/mcp.json` npx-cache check now runs in this always-on path (negative test proven: stripping `npm_config_cache` FAILs, restoring PASSes)
+- `quick` variant also moved high→low with the model swap (ember clamps to low anyway)
 - `python3 validate-omo-config.py --check-live` → PASS, live files byte-identical
 - `npx` MCP probe → valid `initialize` response, no EROFS
 - Fresh child probe after the routing fix → see task record
