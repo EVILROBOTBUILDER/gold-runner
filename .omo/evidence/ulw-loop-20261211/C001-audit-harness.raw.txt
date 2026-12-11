@@ -1,0 +1,43 @@
+== validator ==
+PASS: all config checks green
+== repo parity ==
+286f76e fix: remove duplicate GSQ fallback from quick chain (validator PASS)
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+286f76e9846cb952c0af9f42a07ef41e9fb972b0	refs/heads/main
+== route dump ==
+opencode quick primary: llama-factory/qwen4-35b-a3b-gsq-iq3xxs
+native quick first 3: ['llama-factory/qwen4-35b-a3b-gsq-iq3xxs', 'opencode-go-botspace/muse-ember-1.1-free', 'opencode-go-botspace/beam-contributor']
+botspace/default free lanes present: True True
+opencode-go-botspace muse-ember-1.1-free thinking= low map= {'high': 'low', 'xhigh': 'low', 'max': 'low'}
+openrouter meta/muse-ember-1.1:free thinking= low map= {'high': 'low', 'xhigh': 'low', 'max': 'low'}
+opencode-go-default muse-ember-1.1-free thinking= low map= {'high': 'low', 'xhigh': 'low', 'max': 'low'}
+== keeper gates ==
+fmt_rc=0
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+test_rc=0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+clippy_rc=0
+    Finished `release` profile [optimized] target(s) in 0.09s
+build_rc=0
+== keeper live ==
+active
+2
+5
+- [missing_from_listing] go/default/muse-spark-1.3-contributor — referenced by models.json:providers.opencode-go,omo.jsonc but absent from live go listing for workspace default (since 2026-12-11T06:10:46Z)
+- [missing_from_listing] zen/default/hy4-flash-free — referenced by models.json:providers.opencode,omo.jsonc but absent from live zen listing for workspace default (since 2026-12-11T06:10:46Z)
+
+## Prompt cache (llama.cpp :11452)
+
+- Latest sample 2026-12-11T06:14:30Z: hit 1.48% (3402/229646 prompt tokens, cumulative)
+- Since previous sample (2026-12-11T06:10:46Z): hit 0.12% (127 cached of 106576 new)
+== goldrunner ==
+computing gzip size...
+dist/index.html                11.54 kB │ gzip: 3.96 kB
+dist/assets/index-DHId-XSZ.js  18.42 kB │ gzip: 6.57 kB
+
+✓ built in 70ms
+build_rc=0
