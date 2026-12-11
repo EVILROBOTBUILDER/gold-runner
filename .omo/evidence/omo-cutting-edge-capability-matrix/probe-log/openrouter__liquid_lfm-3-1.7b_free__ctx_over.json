@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "territory": "ctx_over",
+  "status": 400,
+  "verdict": "pass",
+  "latency_ms": 74.3,
+  "evidence": "over-window request (declared 262144) -> HTTP 400: {\"error\":{\"message\":\"This endpoint's maximum context length is 262144 tokens. However, you requested about 266240 tokens (266239 of text input, 1 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:07:28.627604Z",
+  "session_header": "ses_ulwprobe"
+}

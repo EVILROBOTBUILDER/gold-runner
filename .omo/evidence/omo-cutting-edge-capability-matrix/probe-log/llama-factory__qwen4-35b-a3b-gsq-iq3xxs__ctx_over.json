@@ -1,0 +1,13 @@
+{
+  "provider": "llama-factory",
+  "model": "qwen4-35b-a3b-gsq-iq3xxs",
+  "territory": "ctx_over",
+  "status": 200,
+  "verdict": "fail",
+  "latency_ms": 52034.9,
+  "evidence": "declared window UNDERSTATED - over-window request accepted: over-window request (declared 262144) -> HTTP 200: {\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The\"}}],\"created\":1797026759,\"model\":\"/home/mark/models/gguf/[REDACTED]/[REDACTED].gguf\",\"system_fingerprint\":\"b13148-3a4d30417\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":236680,\"total_tokens\":236681,\"pro",
+  "usage": {},
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:05:59.803923Z",
+  "session_header": "ses_ulwprobe"
+}

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-11T21:57:59.010064+00:00",
+  "generated_at": "2026-12-11T22:13:18.264118+00:00",
   "duplicates": 0,
   "rows": 278,
   "models": {
     "llama-factory/inkling-2-mini-ud-q4xl": {
       "provider": "llama-factory",
       "model": "inkling-2-mini-ud-q4xl",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "ctx_over": "pass",
-        "ctx_under": "fail",
+        "ctx_under": "pass",
         "identity": "pass",
         "image": "pass",
         "text": "pass",
@@ -590,7 +590,7 @@
       "status": "PARTIAL",
       "territories": {
         "ctx_over": "fail",
-        "ctx_under": "fail",
+        "ctx_under": "pass",
         "identity": "pass",
         "text": "pass",
         "tools": "pass"

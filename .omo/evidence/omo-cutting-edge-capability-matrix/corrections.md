@@ -2,11 +2,9 @@
 
 | provider | model | declared | measured |
 |---|---|---|---|
-| llama-factory | inkling-2-mini-ud-q4xl | contextWindow=262144 | OVERSTATED - under-window request rejected |
 | llama-factory | qwen4-35b-a3b-iq2 | contextWindow=262144 | over-window accepted (understated or silent truncation) |
 | llama-factory | qwen4-35b-a3b-gsq-iq3xxs | contextWindow=262144 | over-window accepted (understated or silent truncation) |
-| strata-nest | qwen4-35b-a3b-compact | contextWindow=262144 | unverified_ctx - client timeout (ctx_under) |
-| strata-nest | qwen4-35b-a3b-compact | contextWindow=262144 | unverified_ctx - client timeout (ctx_over) |
+| strata-nest | qwen4-35b-a3b-compact | contextWindow=262144 | over-window accepted (understated or silent truncation) |
 | opencode-go | iceman-contributor-free | contextWindow=262144 | over-window accepted (understated or silent truncation) |
 | opencode-go-botspace | iceman-contributor-free | contextWindow=262144 | over-window accepted (understated or silent truncation) |
 | opencode-go-botspace | hy4-flash | input declares image | image probe: unsupported |

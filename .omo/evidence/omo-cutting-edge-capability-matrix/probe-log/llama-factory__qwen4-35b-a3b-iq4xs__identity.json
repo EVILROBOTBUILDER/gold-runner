@@ -1,0 +1,13 @@
+{
+  "provider": "llama-factory",
+  "model": "qwen4-35b-a3b-iq4xs",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 7.1,
+  "evidence": "GET http://127.0.0.1:8010/v1/models -> HTTP 200; model qwen4-35b-a3b-iq4xs present in listing of 5 ids: [REDACTED], qwen38-27b-ud-q4xl, [REDACTED], qwen4-35b-a3b-iq2, qwen4-35b-a3b-iq4xs",
+  "usage": {},
+  "max_tokens": null,
+  "ts": "2026-12-11T21:53:00.580939Z",
+  "session_header": "ses_ulwprobe"
+}

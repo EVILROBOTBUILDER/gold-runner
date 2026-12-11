@@ -1,0 +1,6 @@
+target: 5.1.106
+current: 5.1.106 (omo 5.1.106 (engine: senpi 2026.12.9; scheme nodef))
+action: no install performed - already newest stable
+doctor: PASS plugin manifest / extension / lsp-daemon
+acceptance: PASS (current == newest)
+negative-check: PASS (5.1.101 != 5.1.106 correctly rejected)

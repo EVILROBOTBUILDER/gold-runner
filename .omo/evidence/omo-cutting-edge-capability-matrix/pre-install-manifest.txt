@@ -1,0 +1,5 @@
+686390b11ba63b1b3a8668d3239af74c3ab35aae06d618c04a666a212726879d  /home/mark/.omo/omo.jsonc
+9f289073be8df85da99671a1a2f89c61db0f780d90059c2d0c9f5aa9ab168ebd  /home/mark/.omo/agent/models.json
+e76ae93c3107f8b34b96d55ace31257447684a0a9941b536d8bb9824ffac20c9  /home/mark/.omo/agent/settings.json
+d155ca1041519f482931034f28ac5912e6aea63a610f06c4026d2a7b5e48b246  /home/mark/.omo/agent/mcp.json
+omo 5.1.106 (engine: senpi 2026.12.9; scheme nodef)

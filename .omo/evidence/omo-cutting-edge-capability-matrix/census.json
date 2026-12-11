@@ -1,0 +1,91 @@
+{
+  "providers": {
+    "count": 8,
+    "names": [
+      "llama-factory",
+      "strata-nest",
+      "opencode-go",
+      "opencode-go-botspace",
+      "opencode",
+      "openrouter",
+      "opencode-botspace",
+      "opencode-go-default"
+    ]
+  },
+  "models": {
+    "total": 41,
+    "per_provider": {
+      "llama-factory": 5,
+      "strata-nest": 1,
+      "opencode-go": 5,
+      "opencode-go-botspace": 9,
+      "opencode": 2,
+      "openrouter": 11,
+      "opencode-botspace": 4,
+      "opencode-go-default": 4
+    }
+  },
+  "chain_primaries": {
+    "total": 33,
+    "per_bare_model_id": {
+      "muse-ember-1.1-free": 23,
+      "iceman-contributor-free": 3,
+      "beam-contributor": 2,
+      "muse-spark-1.3-contributor": 2,
+      "hy4-flash": 2,
+      "claude-haiku-5-5": 1
+    },
+    "per_full_ref": {
+      "opencode-go-botspace/muse-ember-1.1-free": 23,
+      "opencode-go/iceman-contributor-free": 3,
+      "opencode-go-botspace/beam-contributor": 2,
+      "opencode-go-botspace/muse-spark-1.3-contributor": 2,
+      "opencode-go-botspace/hy4-flash": 2,
+      "opencode-go-botspace/claude-haiku-5-5": 1
+    }
+  },
+  "share_cap": {
+    "arithmetic": "per-bare-model-id",
+    "denominator": "all chain primaries in [native]+[opencode]",
+    "cap_pct": 25,
+    "current_max_model": "muse-ember-1.1-free",
+    "current_max_share_pct": 69.697
+  },
+  "credentials": {
+    "llama-factory": "env:LLAMA_FACTORY_API_KEY",
+    "strata-nest": "env:STRATA_NEST_API_KEY",
+    "opencode-go": "auth.json",
+    "opencode-go-botspace": "auth.json",
+    "opencode": "auth.json",
+    "openrouter": "auth.json",
+    "opencode-botspace": "auth.json",
+    "opencode-go-default": "auth.json"
+  },
+  "endpoints": {
+    "http://127.0.0.1:8010/v1/models": {
+      "status": 200,
+      "ids": [
+        "inkling-2-mini-ud-q4xl",
+        "qwen38-27b-ud-q4xl",
+        "qwen4-35b-a3b-gsq-iq3xxs",
+        "qwen4-35b-a3b-iq2",
+        "qwen4-35b-a3b-iq4xs"
+      ],
+      "curl_exit": 0
+    },
+    "http://192.168.1.100:11550/v1/models": {
+      "status": 200,
+      "ids": [
+        "qwen4-35b-a3b-compact"
+      ],
+      "curl_exit": 0
+    }
+  },
+  "paths": {
+    "model-budget.md": "/home/mark/.omo/memory/agents/omo-e4c5b6ac/repo/system/model-budget.md",
+    "routing.md": "/home/mark/.omo/memory/agents/omo-e4c5b6ac/repo/system/routing.md",
+    "gsq-256k-lane-2026-12-11.md": "/home/mark/.omo/memory/agents/omo-e4c5b6ac/repo/reference/gsq-256k-lane-2026-12-11.md",
+    "harness_repo": "/home/mark/projects/omo-harness-config",
+    "evidence_dir": "/home/mark/omo/.omo/evidence/omo-cutting-edge-capability-matrix"
+  }
+}

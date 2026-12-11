@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "territory": "ctx_over",
+  "status": 400,
+  "verdict": "pass",
+  "latency_ms": 55.6,
+  "evidence": "over-window request (declared 256000) -> HTTP 400: {\"error\":{\"message\":\"This endpoint's maximum context length is 256000 tokens. However, you requested about 260097 tokens (260096 of text input, 1 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:07:21.186248Z",
+  "session_header": "ses_ulwprobe"
+}

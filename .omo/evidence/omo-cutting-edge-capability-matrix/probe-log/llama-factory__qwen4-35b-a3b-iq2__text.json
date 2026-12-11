@@ -1,0 +1,20 @@
+{
+  "provider": "llama-factory",
+  "model": "qwen4-35b-a3b-iq2",
+  "territory": "text",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 6545.8,
+  "evidence": "reply text: 'PROBEOK-1'",
+  "usage": {
+    "completion_tokens": 37,
+    "prompt_tokens": 31,
+    "total_tokens": 68,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T21:52:06.145298Z",
+  "session_header": "ses_ulwprobe"
+}

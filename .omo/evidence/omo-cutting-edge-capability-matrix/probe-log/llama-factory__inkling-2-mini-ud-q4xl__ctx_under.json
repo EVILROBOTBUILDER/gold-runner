@@ -1,0 +1,13 @@
+{
+  "provider": "llama-factory",
+  "model": "inkling-2-mini-ud-q4xl",
+  "territory": "ctx_under",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 309602.0,
+  "evidence": "under-window request (declared 262144) -> HTTP 200: {\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"<|message_model|>\"}}],\"created\":1797026640,\"model\":\"/home/mark/models/gguf/[REDACTED]/[REDACTED].gguf\",\"system_fingerprint\":\"b13148-3a4d30417\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":1,\"prompt_tokens\":247739,\"total_tokens\":247740,\"[REDACTED]\":{\"cached_token",
+  "usage": {},
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:04:00.400132Z",
+  "session_header": "ses_ulwprobe"
+}

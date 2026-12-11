@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "jev-1.14",
+  "territory": "ctx_under",
+  "status": 400,
+  "verdict": "fail",
+  "latency_ms": 324.1,
+  "evidence": "under-window request (declared 64000) -> HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"[REDACTED]\",\"message\":\"Model does not support this protocol.\"}}",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:07:33.583895Z",
+  "session_header": "ses_ulwprobe"
+}

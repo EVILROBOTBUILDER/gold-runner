@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "openrouter/free",
+  "territory": "ctx_over",
+  "status": 200,
+  "verdict": "fail",
+  "latency_ms": 6843.0,
+  "evidence": "declared window UNDERSTATED - over-window request accepted: over-window request (declared 200000) -> HTTP 200: \n         \n\n         \n\n         \n{\"id\":\"[REDACTED]\",\"object\":\"chat.completion\",\"created\":1797026824,\"model\":\"nvidia/[REDACTED]:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"length\",\"[REDACTED]\":\"length\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reas",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:07:11.498708Z",
+  "session_header": "ses_ulwprobe"
+}

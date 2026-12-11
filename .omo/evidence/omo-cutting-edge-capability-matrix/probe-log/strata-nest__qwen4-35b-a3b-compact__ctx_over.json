@@ -1,0 +1,13 @@
+{
+  "provider": "strata-nest",
+  "model": "qwen4-35b-a3b-compact",
+  "territory": "ctx_over",
+  "status": 200,
+  "verdict": "fail",
+  "latency_ms": 428676.5,
+  "evidence": "declared window UNDERSTATED - over-window request accepted: over-window request (declared 262144) -> HTTP 200: {\"id\": \"[REDACTED]\", \"object\": \"chat.completion\", \"created\": 1797026759, \"model\": \"[REDACTED]\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"The\"}, \"finish_reason\": \"length\"}], \"usage\": {\"prompt_tokens\": 236680, \"completion_tokens\": 1, \"total_tokens\": 236681, \"[REDACTED]\": {\"cached_tokens\": 0}, \"completi",
+  "usage": {},
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:13:08.548418Z",
+  "session_header": "ses_ulwprobe"
+}
