@@ -27,3 +27,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Check at 13:56Z
 - Heartbeat 13 logged at 13:54:35Z; all probe values 200; cadence unchanged.
+
+## Inbox check 14:05Z
+- No new files in `hive/comms/inbox-robin` since 07:20Z; no unhandled fleet message.
