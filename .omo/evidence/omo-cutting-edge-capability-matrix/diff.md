@@ -2,6 +2,7 @@
 
 Before: 45 models / 278 rows. After: 43 models / 271 rows.
 Same version both sides (omo 5.1.106 is the newest stable release) - the rerun proves reproducibility; bucket differences are rate-limit noise or live catalog drift, not release regressions.
+Caveat: the after run predates the harness cap fix (text probes 512 -> 2048), so text regressions such as claude-haiku-5-5 (reply 'P') are cap starvation; re-measured PASS at 2048.
 
 Bucket counts (per model+territory row):
 
@@ -26,8 +27,9 @@ Bucket counts (per model+territory row):
 
 ## Newly missing
 
-- llama-factory/qwen38-27b-ud-q4xl (present before, absent after: the live catalog removed it mid-run)
-- llama-factory/qwen4-35b-a3b-iq4xs (present before, absent after: the live catalog removed it mid-run)
+- MISSING_AFTER model: llama-factory/qwen38-27b-ud-q4xl (the live catalog no longer serves it)
+- MISSING_AFTER model: llama-factory/qwen4-35b-a3b-iq4xs (the live catalog no longer serves it)
+- MISSING_AFTER territory: strata-nest/qwen4-35b-a3b-compact ctx_over (was fail; probe not completed in the after run)
 
 ## Full bucket table
 
@@ -47,3 +49,5 @@ Bucket counts (per model+territory row):
 | openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | stream | pass -> fail | regressed |
 | openrouter/recursive/flint-v1.1:free | tools | pass -> fail | regressed |
 | strata-nest/qwen4-35b-a3b-compact | ctx_over | fail -> - | territory absent after |
+
+Chair ruling 2026-12-11: qwen38-27b-ud-q4xl and qwen4-35b-a3b-iq4xs can stay dropped from the catalog.

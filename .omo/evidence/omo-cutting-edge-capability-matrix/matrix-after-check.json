@@ -1,0 +1,579 @@
+{
+  "generated_at": "2026-12-11T22:53:51.063592+00:00",
+  "duplicates": 0,
+  "rows": 271,
+  "models": {
+    "llama-factory/inkling-2-mini-ud-q4xl": {
+      "provider": "llama-factory",
+      "model": "inkling-2-mini-ud-q4xl",
+      "status": "CERTIFIED",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "image": "unsupported",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "llama-factory/qwen4-35b-a3b-gsq-iq3xxs": {
+      "provider": "llama-factory",
+      "model": "qwen4-35b-a3b-gsq-iq3xxs",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "image": "unsupported",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "llama-factory/qwen4-35b-a3b-iq2": {
+      "provider": "llama-factory",
+      "model": "qwen4-35b-a3b-iq2",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-botspace/flint-v1.1-free": {
+      "provider": "opencode-botspace",
+      "model": "flint-v1.1-free",
+      "status": "UNVERIFIED",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "fail",
+        "reasoning": "fail",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/iceman-free": {
+      "provider": "opencode-botspace",
+      "model": "iceman-free",
+      "status": "UNVERIFIED",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "fail",
+        "reasoning": "fail",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/jev-1.13": {
+      "provider": "opencode-botspace",
+      "model": "jev-1.13",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/jev-1.13-free": {
+      "provider": "opencode-botspace",
+      "model": "jev-1.13-free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/jev-1.14": {
+      "provider": "opencode-botspace",
+      "model": "jev-1.14",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/seaglass-alpha-free": {
+      "provider": "opencode-botspace",
+      "model": "seaglass-alpha-free",
+      "status": "UNVERIFIED",
+      "territories": {
+        "identity": "fail",
+        "reasoning": "fail",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-botspace/subq-savant-1.4-free": {
+      "provider": "opencode-botspace",
+      "model": "subq-savant-1.4-free",
+      "status": "UNVERIFIED",
+      "territories": {
+        "identity": "fail",
+        "image": "fail",
+        "reasoning": "fail",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode-go-botspace/beam-contributor": {
+      "provider": "opencode-go-botspace",
+      "model": "beam-contributor",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/claude-haiku-5-5": {
+      "provider": "opencode-go-botspace",
+      "model": "claude-haiku-5-5",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/deepseek-v4.1-flash": {
+      "provider": "opencode-go-botspace",
+      "model": "deepseek-v4.1-flash",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/gpt-6-luna": {
+      "provider": "opencode-go-botspace",
+      "model": "gpt-6-luna",
+      "status": "UNVERIFIED",
+      "territories": {
+        "image": "unsupported"
+      }
+    },
+    "opencode-go-botspace/hy4-flash": {
+      "provider": "opencode-go-botspace",
+      "model": "hy4-flash",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/iceman-contributor-free": {
+      "provider": "opencode-go-botspace",
+      "model": "iceman-contributor-free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/mimo-v2.6-flash": {
+      "provider": "opencode-go-botspace",
+      "model": "mimo-v2.6-flash",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/muse-ember-1.1-free": {
+      "provider": "opencode-go-botspace",
+      "model": "muse-ember-1.1-free",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/muse-spark-1.3-contributor": {
+      "provider": "opencode-go-botspace",
+      "model": "muse-spark-1.3-contributor",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-botspace/subq-savant-1.4-free": {
+      "provider": "opencode-go-botspace",
+      "model": "subq-savant-1.4-free",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "image": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-default/beam-contributor": {
+      "provider": "opencode-go-default",
+      "model": "beam-contributor",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-default/iceman-contributor-free": {
+      "provider": "opencode-go-default",
+      "model": "iceman-contributor-free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-default/muse-ember-1.1-free": {
+      "provider": "opencode-go-default",
+      "model": "muse-ember-1.1-free",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go-default/subq-savant-1.4-free": {
+      "provider": "opencode-go-default",
+      "model": "subq-savant-1.4-free",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go/beam-contributor": {
+      "provider": "opencode-go",
+      "model": "beam-contributor",
+      "status": "CERTIFIED",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode-go/iceman-contributor-free": {
+      "provider": "opencode-go",
+      "model": "iceman-contributor-free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "reasoning": "pass",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "opencode/hy4-flash-free": {
+      "provider": "opencode",
+      "model": "hy4-flash-free",
+      "status": "UNVERIFIED",
+      "territories": {
+        "identity": "fail",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode/jev-1.13": {
+      "provider": "opencode",
+      "model": "jev-1.13",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode/jev-1.13-free": {
+      "provider": "opencode",
+      "model": "jev-1.13-free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode/jev-1.14": {
+      "provider": "opencode",
+      "model": "jev-1.14",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "opencode/text-embedding-3-small": {
+      "provider": "opencode",
+      "model": "text-embedding-3-small",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "openrouter/google/gemma-4-26b-a4b-it:free": {
+      "provider": "openrouter",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "openrouter/google/gemma-4-31b-it:free": {
+      "provider": "openrouter",
+      "model": "google/gemma-4-31b-it:free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "image": "fail",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "openrouter/liquid/lfm-3-1.7b:free": {
+      "provider": "openrouter",
+      "model": "liquid/lfm-3-1.7b:free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "fail",
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "fail"
+      }
+    },
+    "openrouter/meta/muse-ember-1.1:free": {
+      "provider": "openrouter",
+      "model": "meta/muse-ember-1.1:free",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/nvidia/nemotron-3.5-lightning:free": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/openrouter/free": {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "fail",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "image": "unsupported",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    },
+    "openrouter/recursive/flint-v1.1:free": {
+      "provider": "openrouter",
+      "model": "recursive/flint-v1.1:free",
+      "status": "PARTIAL",
+      "territories": {
+        "ctx_over": "pass",
+        "ctx_under": "pass",
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "pass",
+        "text": "pass",
+        "tools": "fail"
+      }
+    },
+    "openrouter/scaledown/toolcall:free": {
+      "provider": "openrouter",
+      "model": "scaledown/toolcall:free",
+      "status": "PARTIAL",
+      "territories": {
+        "identity": "pass",
+        "reasoning": "unverified",
+        "stream": "fail",
+        "text": "fail",
+        "tools": "pass"
+      }
+    },
+    "strata-nest/qwen4-35b-a3b-compact": {
+      "provider": "strata-nest",
+      "model": "qwen4-35b-a3b-compact",
+      "status": "CERTIFIED",
+      "territories": {
+        "ctx_under": "pass",
+        "identity": "pass",
+        "text": "pass",
+        "tools": "pass"
+      }
+    }
+  }
+}

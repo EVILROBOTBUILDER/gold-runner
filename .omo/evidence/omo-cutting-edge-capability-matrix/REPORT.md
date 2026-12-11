@@ -136,9 +136,9 @@ Every chain in omo.jsonc with its primary, ladder and justification is in `route
 
 ## Before/after diff summary
 
-- unchanged: 265
+- unchanged: 260
 - improved: 1
-- regressed: 5
+- regressed: 10
 - newly missing: 3
 
 No release delta: the rerun is a reproducibility pass; regressions are rate-limit noise or live catalog drift, each named with evidence in `diff.md`.

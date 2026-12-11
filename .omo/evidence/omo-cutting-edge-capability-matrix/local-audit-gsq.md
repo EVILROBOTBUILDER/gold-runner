@@ -1,26 +1,18 @@
 # Independent audit by the dam GSQ iq3 lane (qwen4-35b-a3b-gsq-iq3xxs)
 
 Prompt: judge the capability-matrix artifacts (routing coverage, share arithmetic, unbacked claims, open plan boxes).
-Usage: {"completion_tokens": 3000, "prompt_tokens": 5164, "total_tokens": 8164, "prompt_tokens_details": {"cached_tokens": 5160}}
+Usage: {"completion_tokens": 3747, "prompt_tokens": 5169, "total_tokens": 8916, "prompt_tokens_details": {"cached_tokens": 0}}
 
-[empty content; message fields: ['content', 'reasoning_content', 'role']]
-il for hy4-flash (botspace). So including hy4-flash in ladders contradicts "ladder carries only passed models" principle and the matrix.
+**1. Coverage & cap.** share-after.txt is internally consistent: 8+8+6+6+3+1+1 = 33 primaries; max share 24.24% < 25% cap. However, route-map.md is truncated, so full chain coverage cannot be verified from the artifacts. Visible inconsistencies: the "quick" ladder lists 6 entries while its rationale describes 7 steps (beam-default omitted); deepseek-v4.1-flash appears as a primary (count 1) though no visible chain routes to it.
 
-Also claude-haiku-5-5 text = fail (matrix). It's primary in plan-reviewer! opencode-go-botspace/claude-haiku-5-5: text fail, tools pass. So plan-reviewer primary has text fail. That's a routing defect — primary model fails text.
+**2. Unbacked claims.**
+- "savant passes tools+reasoning+image (matrix rows)" — matrix shows image **unsupported** for subq-savant-1.4-free.
+- "image passes on its openrouter mirror" for ember — matrix shows **unsupported**.
+- "4M context" for savant — no artifact states this.
+- "the live catalog removed it mid-run" — no evidence artifact.
+- "rate-limit noise or live catalog drift" — only 2 of 10 regressions cite HTTP 429; e.g., claude-haiku-5-5 text fail with reply 'P' is unexplained.
+- diff.md says "newly missing: 3" but lists only 2 models.
 
-Also deepseek-v4.1-flash text fail, and it's counted as a primary (1) in share-after. Chair says deepseek kept off judgment seats — but it's a primary somewhere (clipped). Can't verify.
+**3. Open checkboxes.** All 21 remain open. Notably 9 (re-spread) and 17 (report/rationale) appear completed by artifacts yet stay unchecked — an F1 compliance gap. 12/13 (upgrade, re-run on new release) are open while the diff asserts same-version reproducibility, and 18 (live end-to-end proof) is open despite routing being declared final.
 
-Also muse-spark-1.3-contributor text fail (matrix: opencode-go-botspace muse-spark-1.3-contributor fail). It's primary in plan-consultant! Text fail. Defect.
-
-So multiple primaries have text=fail: claude-haiku-5-5 (plan-reviewer), muse-spark-1.3-contributor (plan-consultant), and possibly deepseek-v4.1-flash.
-
-**Question 3: Which plan checkboxes remain open?** All 21 listed are open. The question asks "Which plan checkboxes remain open (listed at the end)?" — answer: all 21 listed remain open (2-18, F1-F4). Notably 9 (re-spread every chain), 17 (write report), F1-F4 audits remain open despite report/route-map existing.
-
-Now word limit: at most 250 words. Need to be concise.
-
-Let me draft:
-
-Defects:
-1. Coverage: route-map clipped; cannot confirm all chains covered. Share arithmetic internally consistent (8+8+6+6+3+1+1=33; max 24.24% < 25%) — passes.
-2. Unsupported/contradicted claims:
-- ultrabrain "savant passes ... image" vs matrix
+VERDICT: DEFECTS
