@@ -8,3 +8,6 @@ DAG `dag_e84635d2-0876-440e-b72d-bbedb8bd9d34` completed 4/4; every artifact und
 - Post-fix skill-review: dead-path findings reduced to 2 known GATED items (backup-staging by-design, fleet-web tool blind spot). Remaining ACTION NEEDED = hive-only `reverse-engineer-anything` parity and 0.36 gpu-factory/llama-factory overlap, both human-decision gates, not stale live paths.
 
 No mem0 compose deletion, no scheduler change, no service restart.
+
+## Skill-corpus gate closure (09:00Z)
+- Swan P1=a applied: REA skill copied hive to farm; parity now 56/56. Swan P2=c: keep gpu-factory/llama-factory distinct with owner/date. Remaining lint = two named gates only.

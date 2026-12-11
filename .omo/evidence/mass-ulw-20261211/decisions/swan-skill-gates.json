@@ -1,0 +1,1484 @@
+{
+  "runId": "a3d9e571-25b1-4f7a-a018-fbb6d696a827",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "P1: a + copy to farm for 56/56 parity, reversible and prevents hive-only drift\nP2: c + 0.36 is moderate overlap not duplication, keep both as distinct scopes — Swan, 2026-12-11\nDONE",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 13173,
+      "agentMeta": {
+        "sessionId": "85d081e1-b08a-429a-92a7-7790ee1df41e",
+        "sessionFile": "agent:swan:mass-ulw-20261211-skill-gates",
+        "provider": "opencode-go-botspace",
+        "model": "muse-ember-1.1-free",
+        "contextTokens": 900000,
+        "contextTokensSource": "resolved",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "profile"
+        },
+        "usage": {
+          "usageReport": {
+            "state": "available"
+          },
+          "input": 26369,
+          "output": 327,
+          "cacheRead": 116,
+          "cacheWrite": 0,
+          "reasoningTokens": 264,
+          "total": 26812,
+          "cost": {
+            "total": 0
+          }
+        },
+        "lastCallUsage": {
+          "input": 26369,
+          "output": 327,
+          "cacheRead": 116,
+          "cacheWrite": 0,
+          "cost": {
+            "total": 0
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 26485,
+            "totalTokens": 26812
+          },
+          "usageReport": {
+            "state": "available"
+          },
+          "reasoningTokens": 264,
+          "total": 26812
+        },
+        "promptTokens": 26485,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1796979651161,
+          "provider": "opencode-go-botspace",
+          "model": "muse-ember-1.1-free",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 32985,
+          "contextTokenBudget": 900000,
+          "promptBudgetBeforeReserve": 880000,
+          "reserveTokens": 20000,
+          "effectiveReserveTokens": 20000,
+          "remainingPromptBudgetTokens": 847015,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "85d081e1-b08a-429a-92a7-7790ee1df41e"
+        },
+        "codeModeEngaged": false,
+        "assistantTurns": 1,
+        "bridgeCalls": {
+          "search": 0,
+          "describe": 0,
+          "call": 0
+        },
+        "terminalReceipt": {
+          "runId": "a3d9e571-25b1-4f7a-a018-fbb6d696a827",
+          "sessionId": "85d081e1-b08a-429a-92a7-7790ee1df41e",
+          "turnId": "a3d9e571-25b1-4f7a-a018-fbb6d696a827",
+          "requested": {
+            "provider": "opencode-go-botspace",
+            "model": "muse-ember-1.1-free"
+          },
+          "effective": {
+            "provider": "opencode-go-botspace",
+            "model": "muse-ember-1.1-free",
+            "responseModel": "muse-ember-1.1-free"
+          },
+          "successfulToolNames": [],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        },
+        "costUsd": 0
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1796979641093,
+        "sessionId": "85d081e1-b08a-429a-92a7-7790ee1df41e",
+        "sessionKey": "agent:swan:mass-ulw-20261211-skill-gates",
+        "provider": "opencode-go-botspace",
+        "model": "muse-ember-1.1-free",
+        "workspaceDir": "/home/mark/.openclaw-bee-clean/workspace-swan",
+        "bootstrapMaxChars": 65536,
+        "bootstrapTotalMaxChars": 131072,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 79380,
+          "hash": "0abe38b05915443e2358f37b3c303bd57de039f8bc7c07c1484f4c234d9a2c0b",
+          "projectContextChars": 64727,
+          "nonProjectContextChars": 14653
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/home/mark/.openclaw-bee-clean/workspace-swan/AGENTS.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/home/mark/.openclaw-bee-clean/workspace-swan"
+            },
+            "missing": false,
+            "rawChars": 23843,
+            "injectedChars": 23843,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/home/mark/.openclaw-bee-clean/workspace-swan/SOUL.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/home/mark/.openclaw-bee-clean/workspace-swan"
+            },
+            "missing": false,
+            "rawChars": 3263,
+            "injectedChars": 3263,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/home/mark/.openclaw-bee-clean/workspace-swan/IDENTITY.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/home/mark/.openclaw-bee-clean/workspace-swan"
+            },
+            "missing": false,
+            "rawChars": 528,
+            "injectedChars": 528,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "/home/mark/.openclaw-bee-clean/workspace-swan/USER.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/home/mark/.openclaw-bee-clean/workspace-swan"
+            },
+            "missing": false,
+            "rawChars": 1441,
+            "injectedChars": 1441,
+            "truncated": false
+          },
+          {
+            "name": "MEMORY.md",
+            "path": "/home/mark/.openclaw-bee-clean/workspace-swan/MEMORY.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/home/mark/.openclaw-bee-clean/workspace-swan"
+            },
+            "missing": false,
+            "rawChars": 34973,
+            "injectedChars": 34973,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 2531,
+          "hash": "c912f2a663f37f7fc1f9c5862ac30dd8f337d6cb9264177439ef4e7624c3cc97",
+          "entries": [
+            {
+              "name": "agent-a2a-contact",
+              "blockChars": 21
+            },
+            {
+              "name": "ai-research",
+              "blockChars": 15
+            },
+            {
+              "name": "ann-machine",
+              "blockChars": 15
+            },
+            {
+              "name": "ann-support",
+              "blockChars": 15
+            },
+            {
+              "name": "bee-chess-lucas-chess",
+              "blockChars": 25
+            },
+            {
+              "name": "branding-image-audit",
+              "blockChars": 24
+            },
+            {
+              "name": "browser-automation",
+              "blockChars": 22
+            },
+            {
+              "name": "browser-mastery",
+              "blockChars": 19
+            },
+            {
+              "name": "business-documents",
+              "blockChars": 22
+            },
+            {
+              "name": "buzz-protocol",
+              "blockChars": 17
+            },
+            {
+              "name": "carddav-contacts",
+              "blockChars": 20
+            },
+            {
+              "name": "chrome-profile",
+              "blockChars": 18
+            },
+            {
+              "name": "clawhub",
+              "blockChars": 11
+            },
+            {
+              "name": "comfyui",
+              "blockChars": 11
+            },
+            {
+              "name": "comfyui-detached-start",
+              "blockChars": 26
+            },
+            {
+              "name": "comfyui-fleet-generate",
+              "blockChars": 26
+            },
+            {
+              "name": "comfyui-fleet-lifecycle",
+              "blockChars": 27
+            },
+            {
+              "name": "comfyui-fleet-verify",
+              "blockChars": 24
+            },
+            {
+              "name": "comfyui-image-generation",
+              "blockChars": 28
+            },
+            {
+              "name": "comfyui-ltx25-local-a2v",
+              "blockChars": 27
+            },
+            {
+              "name": "comfyui-update-dam",
+              "blockChars": 22
+            },
+            {
+              "name": "conflict-adjudication",
+              "blockChars": 25
+            },
+            {
+              "name": "control-ui",
+              "blockChars": 14
+            },
+            {
+              "name": "create-blobster",
+              "blockChars": 19
+            },
+            {
+              "name": "create-template",
+              "blockChars": 19
+            },
+            {
+              "name": "creative-project",
+              "blockChars": 20
+            },
+            {
+              "name": "cron-config-verify",
+              "blockChars": 22
+            },
+            {
+              "name": "cross-agent-context",
+              "blockChars": 23
+            },
+            {
+              "name": "dam-cdp-render-probe",
+              "blockChars": 24
+            },
+            {
+              "name": "dam-inference",
+              "blockChars": 17
+            },
+            {
+              "name": "dam-monorepo-layout",
+              "blockChars": 23
+            },
+            {
+              "name": "dam-update-and-reboot",
+              "blockChars": 25
+            },
+            {
+              "name": "deep-purge-tool",
+              "blockChars": 19
+            },
+            {
+              "name": "deepseek-ocr",
+              "blockChars": 16
+            },
+            {
+              "name": "defuddle",
+              "blockChars": 12
+            },
+            {
+              "name": "desktop-archive-cleanup",
+              "blockChars": 27
+            },
+            {
+              "name": "diagram-design",
+              "blockChars": 18
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 17
+            },
+            {
+              "name": "dual-model-cross-check",
+              "blockChars": 26
+            },
+            {
+              "name": "exec-discipline",
+              "blockChars": 19
+            },
+            {
+              "name": "fleet-atlas-verify-loop",
+              "blockChars": 27
+            },
+            {
+              "name": "fleet-ceo",
+              "blockChars": 13
+            },
+            {
+              "name": "fleet-chan-post",
+              "blockChars": 19
+            },
+            {
+              "name": "fleet-config-sweep",
+              "blockChars": 22
+            },
+            {
+              "name": "fleet-doc-sweep",
+              "blockChars": 19
+            },
+            {
+              "name": "fleet-docker-sweep",
+              "blockChars": 22
+            },
+            {
+              "name": "fleet-garbage-sweep",
+              "blockChars": 23
+            },
+            {
+              "name": "fleet-graveyard-archive-first",
+              "blockChars": 33
+            },
+            {
+              "name": "fleet-ledger-append",
+              "blockChars": 23
+            },
+            {
+              "name": "fleet-llama-serving-turing",
+              "blockChars": 30
+            },
+            {
+              "name": "fleet-map",
+              "blockChars": 13
+            },
+            {
+              "name": "fleet-mesh-comms",
+              "blockChars": 20
+            },
+            {
+              "name": "fleet-model-migration",
+              "blockChars": 25
+            },
+            {
+              "name": "fleet-monitor-visual",
+              "blockChars": 24
+            },
+            {
+              "name": "fleet-observability-victoriametrics",
+              "blockChars": 39
+            },
+            {
+              "name": "fleet-postgres-backup-fix",
+              "blockChars": 29
+            },
+            {
+              "name": "fleet-rust-lite",
+              "blockChars": 19
+            },
+            {
+              "name": "fleet-safety",
+              "blockChars": 16
+            },
+            {
+              "name": "fleet-sweep",
+              "blockChars": 15
+            },
+            {
+              "name": "fleet-unit-sweep",
+              "blockChars": 20
+            },
+            {
+              "name": "fleet-vision-qa-loop",
+              "blockChars": 24
+            },
+            {
+              "name": "fleet-web",
+              "blockChars": 13
+            },
+            {
+              "name": "gguf-inspection-fleet",
+              "blockChars": 25
+            },
+            {
+              "name": "gh-issues",
+              "blockChars": 13
+            },
+            {
+              "name": "github",
+              "blockChars": 10
+            },
+            {
+              "name": "gog",
+              "blockChars": 7
+            },
+            {
+              "name": "gog-gemini",
+              "blockChars": 14
+            },
+            {
+              "name": "gpu-factory-llama-swap",
+              "blockChars": 26
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 15
+            },
+            {
+              "name": "himalaya",
+              "blockChars": 12
+            },
+            {
+              "name": "hive-red-teaming",
+              "blockChars": 20
+            },
+            {
+              "name": "host-update",
+              "blockChars": 15
+            },
+            {
+              "name": "jev-lanes",
+              "blockChars": 13
+            },
+            {
+              "name": "json-canvas",
+              "blockChars": 15
+            },
+            {
+              "name": "keymaster",
+              "blockChars": 13
+            },
+            {
+              "name": "lane-completion-probe",
+              "blockChars": 25
+            },
+            {
+              "name": "llama-factory",
+              "blockChars": 17
+            },
+            {
+              "name": "llama-serving-perf-audit",
+              "blockChars": 28
+            },
+            {
+              "name": "llama-swap-live-config-and-oom-guard",
+              "blockChars": 40
+            },
+            {
+              "name": "local-av",
+              "blockChars": 12
+            },
+            {
+              "name": "local-llm-service-provisioning",
+              "blockChars": 34
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 14
+            },
+            {
+              "name": "morning-fleet-audit",
+              "blockChars": 23
+            },
+            {
+              "name": "mvt",
+              "blockChars": 7
+            },
+            {
+              "name": "nest-inference",
+              "blockChars": 18
+            },
+            {
+              "name": "nest-update-and-reboot",
+              "blockChars": 26
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 16
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 25
+            },
+            {
+              "name": "notion",
+              "blockChars": 10
+            },
+            {
+              "name": "obsidian-bases",
+              "blockChars": 18
+            },
+            {
+              "name": "obsidian-markdown",
+              "blockChars": 21
+            },
+            {
+              "name": "obsidian-vault-maintainer",
+              "blockChars": 29
+            },
+            {
+              "name": "openai-whisper",
+              "blockChars": 18
+            },
+            {
+              "name": "openclaw-cli",
+              "blockChars": 16
+            },
+            {
+              "name": "openclaw-config-corruption-fix",
+              "blockChars": 34
+            },
+            {
+              "name": "openclaw-fleet-audit",
+              "blockChars": 24
+            },
+            {
+              "name": "openclaw-fleet-health-check",
+              "blockChars": 31
+            },
+            {
+              "name": "openclaw-memory-embedding-config",
+              "blockChars": 36
+            },
+            {
+              "name": "opencode-go-catalog-watch",
+              "blockChars": 29
+            },
+            {
+              "name": "opencode-go-model-verification",
+              "blockChars": 34
+            },
+            {
+              "name": "opencode-session-audit",
+              "blockChars": 26
+            },
+            {
+              "name": "opencode-session-message",
+              "blockChars": 28
+            },
+            {
+              "name": "opencode-usage",
+              "blockChars": 18
+            },
+            {
+              "name": "paperclip-accounting-unblock",
+              "blockChars": 32
+            },
+            {
+              "name": "paperclip-issue-updates",
+              "blockChars": 27
+            },
+            {
+              "name": "photocraft",
+              "blockChars": 14
+            },
+            {
+              "name": "photocraft-batch-droplets",
+              "blockChars": 29
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 8852,
+          "entries": [
+            {
+              "name": "ls",
+              "summaryChars": 192,
+              "summaryHash": "90bdd7a772f66ad236d45f18e28ee873b8c795fe219804f2c19074a867423e20",
+              "schemaChars": 254,
+              "schemaHash": "ebe8d6a85b7011ec7e0d43a759b3b53b1ce96e682f54a64312b10e89260e9af9",
+              "propertiesCount": 3,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "read",
+              "summaryChars": 204,
+              "summaryHash": "9af395636d50f5922d62e70b91f9e16bcc5227d2976cb07f64f61a76d51a875a",
+              "schemaChars": 481,
+              "schemaHash": "b1b9b637dfe1dfade40f50c37cf840a298f1992b534cb9425b7470233a6b0cbb",
+              "propertiesCount": 5,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "edit",
+              "summaryChars": 130,
+              "summaryHash": "4149500b1f6501ec6450e4c048bdb6844764dd4a888a10846726cbbc7256152e",
+              "schemaChars": 501,
+              "schemaHash": "adf3140833ca927b84c66c989d6833fdcbd9de011dd2ffc59f9a2c4d3c25f127",
+              "propertiesCount": 2,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "write",
+              "summaryChars": 49,
+              "summaryHash": "f9ce3d8ac929a51498c03331b97c59bfaa2bb4d25580a5ddf0102e6a8e173aec",
+              "schemaChars": 191,
+              "schemaHash": "b61d2da23febf5fbda55e391526f36d283e9e9fb7f1a1dbadcf5c618a0632287",
+              "propertiesCount": 2,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "apply_patch",
+              "summaryChars": 71,
+              "summaryHash": "5c1173efe93d080a386a23216bc3e58db2e0033eb3ddea697eb2439938b7cae4",
+              "schemaChars": 153,
+              "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+              "propertiesCount": 1,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "exec",
+              "summaryChars": 1190,
+              "summaryHash": "f77a4241e19f9e10ef7f0f1dd4ae92834d553141e2d88ae165c81ae49eb4f9fd",
+              "schemaChars": 2318,
+              "schemaHash": "448a637262637c57bd9df9b160c43fe12cb6c05362352557675cab1909f4ed7f",
+              "propertiesCount": 14,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "process",
+              "summaryChars": 618,
+              "summaryHash": "a83670e3e25da1ed6f5955ccb8f197c8e083e90da39d9906b2795618702cd966",
+              "schemaChars": 1164,
+              "schemaHash": "6cf3281369349e15ea532e644c8ec7f94c96fa6a4e3287272c8cfe90b0960516",
+              "propertiesCount": 12,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "session_project",
+              "summaryChars": 462,
+              "summaryHash": "c038a4e22d5f4a00b401b986bb3034b545b684cfb0a40869ccb11f60ba38c1f8",
+              "schemaChars": 220,
+              "schemaHash": "3f7885a1c18b0328a5010fbb5188259c9f2f56350c854577084fe8f3b4ddd998",
+              "propertiesCount": 3,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "openclaw",
+              "summaryChars": 1439,
+              "summaryHash": "3ac3689c6790cefdad944a065caa600d0ba3cb8645dedfcb1aa6400558edcc45",
+              "schemaChars": 312,
+              "schemaHash": "133bbea117e2dbc56676670bc17097060061fad91e7db752621b638cf850c73f",
+              "propertiesCount": 3,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "progress_card",
+              "summaryChars": 1827,
+              "summaryHash": "476c7764aac3914e74f90bc89bca0e21f07e0a501db96abfdd3ca00c1b1838a8",
+              "schemaChars": 401,
+              "schemaHash": "17936a8909b680a54f70957a8468dec2db700c94ee3fd327ddcad13e4e11c32f",
+              "propertiesCount": 2,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "sessions_yield",
+              "summaryChars": 670,
+              "summaryHash": "7775d4bb7692b88eb863b0a8266815d4c5b95eb4cc37a031d09aec9f3a589fd0",
+              "schemaChars": 682,
+              "schemaHash": "cae7db7a0eacaa3c871725f74919a90b8422bd09a808d96d1dd2aa20ec7f3f88",
+              "propertiesCount": 3,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "view_image",
+              "summaryChars": 251,
+              "summaryHash": "e2376193be463d237e7adf38be13783d31bd56422917718b2dd6f3fd6ed216f2",
+              "schemaChars": 360,
+              "schemaHash": "d8118d854eb7c2cb3e6ce3b36dc55f653a1a868c02c411f95ace140807ab81a3",
+              "propertiesCount": 5,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "tool_search",
+              "summaryChars": 578,
+              "summaryHash": "12968dbcc400e0a77bd50f256ad6d45b9d83a99db1ec3c7d9b8a24ccbc86eaab",
+              "schemaChars": 1139,
+              "schemaHash": "0a78304973631f66103ff3f0c767433fdc00fb89d629bd5b12d1ada29940d382",
+              "propertiesCount": 3,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "tool_describe",
+              "summaryChars": 195,
+              "summaryHash": "315941ec801884bbab10e2c383a26d4ae3f0777c5afb566a550305f900669ca7",
+              "schemaChars": 466,
+              "schemaHash": "9462d46519dcafaf21e875401fe5fce3fa5fec8bcd201aaf004017fcb8f0343f",
+              "propertiesCount": 2,
+              "source": "openclaw",
+              "sourceName": "core"
+            },
+            {
+              "name": "dispatch_action",
+              "summaryChars": 242,
+              "summaryHash": "cf72e84848e712bf0d5ede108ce5c727df5a9e4e36febd4ed9f94122fb4dfbc6",
+              "schemaChars": 210,
+              "schemaHash": "f48bfb0705c11b32ccbdfd456b791ce458604b1f51b1e31f61bc2d7b25ae07b9",
+              "propertiesCount": 2,
+              "source": "openclaw",
+              "sourceName": "core"
+            }
+          ],
+          "deferred": {
+            "entries": [
+              {
+                "name": "claw-cli__claw_doctor",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__claw_health",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__claw_logs",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__claw_sessions_cleanup",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__claw_sessions_list",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__claw_status",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__fleet_health",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "claw-cli__jev_judge",
+                "source": "mcp",
+                "sourceName": "claw-cli",
+                "serverName": "claw-cli",
+                "schemaChars": 870
+              },
+              {
+                "name": "comfy__comfy_models",
+                "source": "mcp",
+                "sourceName": "comfy",
+                "serverName": "comfy",
+                "schemaChars": 62
+              },
+              {
+                "name": "comfy__comfy_start",
+                "source": "mcp",
+                "sourceName": "comfy",
+                "serverName": "comfy",
+                "schemaChars": 62
+              },
+              {
+                "name": "comfy__comfy_status",
+                "source": "mcp",
+                "sourceName": "comfy",
+                "serverName": "comfy",
+                "schemaChars": 62
+              },
+              {
+                "name": "comfy__comfy_stop",
+                "source": "mcp",
+                "sourceName": "comfy",
+                "serverName": "comfy",
+                "schemaChars": 62
+              },
+              {
+                "name": "comfy__image_generate",
+                "source": "mcp",
+                "sourceName": "comfy",
+                "serverName": "comfy",
+                "schemaChars": 315
+              },
+              {
+                "name": "opencode-websearch__websearch",
+                "source": "mcp",
+                "sourceName": "opencode-websearch",
+                "serverName": "opencode-websearch",
+                "schemaChars": 245
+              },
+              {
+                "name": "xerj__xerj_autoindex_remove",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 753
+              },
+              {
+                "name": "xerj__xerj_batch_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 2547
+              },
+              {
+                "name": "xerj__xerj_brain_ego",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1222
+              },
+              {
+                "name": "xerj__xerj_brain_link",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1081
+              },
+              {
+                "name": "xerj__xerj_brain_overview",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 304
+              },
+              {
+                "name": "xerj__xerj_brain_unlink",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 387
+              },
+              {
+                "name": "xerj__xerj_code_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 2269
+              },
+              {
+                "name": "xerj__xerj_corpus_feedback",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1529
+              },
+              {
+                "name": "xerj__xerj_def",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 2190
+              },
+              {
+                "name": "xerj__xerj_field_report",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1362
+              },
+              {
+                "name": "xerj__xerj_hub_ask",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1071
+              },
+              {
+                "name": "xerj__xerj_hub_def",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 844
+              },
+              {
+                "name": "xerj__xerj_hub_find",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 290
+              },
+              {
+                "name": "xerj__xerj_hybrid_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 6441
+              },
+              {
+                "name": "xerj__xerj_index_budget",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 569
+              },
+              {
+                "name": "xerj__xerj_map",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1262
+              },
+              {
+                "name": "xerj__xerj_memory_recall",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 3178
+              },
+              {
+                "name": "xerj__xerj_memory_store",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 647
+              },
+              {
+                "name": "xerj__xerj_plan",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 491
+              },
+              {
+                "name": "xerj__xerj_references",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1188
+              },
+              {
+                "name": "xerj__xerj_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 8469
+              },
+              {
+                "name": "xerj__xerj_semantic_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1972
+              },
+              {
+                "name": "xerj__xerj_sources",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 1499
+              },
+              {
+                "name": "xerj__xerj_status",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 33
+              },
+              {
+                "name": "xerj__xerj_vector_search",
+                "source": "mcp",
+                "sourceName": "xerj",
+                "serverName": "xerj",
+                "schemaChars": 2100
+              },
+              {
+                "name": "agents_list",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 33
+              },
+              {
+                "name": "agents_wait",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 400
+              },
+              {
+                "name": "ask_user",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 3027
+              },
+              {
+                "name": "computer",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 5085
+              },
+              {
+                "name": "conversations_list",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 182
+              },
+              {
+                "name": "conversations_send",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 212
+              },
+              {
+                "name": "conversations_turn",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 274
+              },
+              {
+                "name": "create_goal",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 306
+              },
+              {
+                "name": "dashboard",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 2581
+              },
+              {
+                "name": "decision_evaluate",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 3097
+              },
+              {
+                "name": "gateway",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 915
+              },
+              {
+                "name": "get_goal",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 33
+              },
+              {
+                "name": "github_identity_status",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 62
+              },
+              {
+                "name": "github_publish",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1188
+              },
+              {
+                "name": "mobile_ui",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1978
+              },
+              {
+                "name": "nodes",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 2913
+              },
+              {
+                "name": "plugins",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 947
+              },
+              {
+                "name": "portal",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 543
+              },
+              {
+                "name": "presence",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1053
+              },
+              {
+                "name": "secrets",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1211
+              },
+              {
+                "name": "session_status",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 356
+              },
+              {
+                "name": "sessions",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 5353
+              },
+              {
+                "name": "sessions_create",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 819
+              },
+              {
+                "name": "sessions_history",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 927
+              },
+              {
+                "name": "sessions_list",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1327
+              },
+              {
+                "name": "sessions_search",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 526
+              },
+              {
+                "name": "sessions_send",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 882
+              },
+              {
+                "name": "sessions_spawn",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 7555
+              },
+              {
+                "name": "skill_library",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1414
+              },
+              {
+                "name": "skills_read",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 138
+              },
+              {
+                "name": "skills_search",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 162
+              },
+              {
+                "name": "subagents",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 410
+              },
+              {
+                "name": "terminal",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 419
+              },
+              {
+                "name": "theme",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 4957
+              },
+              {
+                "name": "transcripts",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 1099
+              },
+              {
+                "name": "update_goal",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 207
+              },
+              {
+                "name": "web_fetch",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 317
+              },
+              {
+                "name": "web_search",
+                "source": "openclaw",
+                "sourceName": "core",
+                "schemaChars": 991
+              },
+              {
+                "name": "dir_fetch",
+                "source": "openclaw",
+                "sourceName": "file-transfer",
+                "schemaChars": 575
+              },
+              {
+                "name": "dir_list",
+                "source": "openclaw",
+                "sourceName": "file-transfer",
+                "schemaChars": 660
+              },
+              {
+                "name": "file_fetch",
+                "source": "openclaw",
+                "sourceName": "file-transfer",
+                "schemaChars": 545
+              },
+              {
+                "name": "file_write",
+                "source": "openclaw",
+                "sourceName": "file-transfer",
+                "schemaChars": 1028
+              },
+              {
+                "name": "github_read",
+                "source": "openclaw",
+                "sourceName": "github",
+                "schemaChars": 321
+              },
+              {
+                "name": "github_search",
+                "source": "openclaw",
+                "sourceName": "github",
+                "schemaChars": 587
+              },
+              {
+                "name": "hindsight_create_page",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 614
+              },
+              {
+                "name": "hindsight_create_page_folder",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 212
+              },
+              {
+                "name": "hindsight_get_page",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 138
+              },
+              {
+                "name": "hindsight_get_page_tree",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 33
+              },
+              {
+                "name": "hindsight_recall",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 115
+              },
+              {
+                "name": "hindsight_reflect",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 123
+              },
+              {
+                "name": "hindsight_retain",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 729
+              },
+              {
+                "name": "hindsight_search_pages",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 201
+              },
+              {
+                "name": "hindsight_update_page_node",
+                "source": "openclaw",
+                "sourceName": "hindsight-openclaw",
+                "schemaChars": 597
+              },
+              {
+                "name": "intent",
+                "source": "openclaw",
+                "sourceName": "memory-core",
+                "schemaChars": 641
+              },
+              {
+                "name": "wiki_apply",
+                "source": "openclaw",
+                "sourceName": "memory-wiki",
+                "schemaChars": 2106
+              },
+              {
+                "name": "wiki_get",
+                "source": "openclaw",
+                "sourceName": "memory-wiki",
+                "schemaChars": 421
+              },
+              {
+                "name": "wiki_lint",
+                "source": "openclaw",
+                "sourceName": "memory-wiki",
+                "schemaChars": 62
+              },
+              {
+                "name": "wiki_search",
+                "source": "openclaw",
+                "sourceName": "memory-wiki",
+                "schemaChars": 595
+              },
+              {
+                "name": "wiki_status",
+                "source": "openclaw",
+                "sourceName": "memory-wiki",
+                "schemaChars": 62
+              },
+              {
+                "name": "skill_workshop",
+                "source": "openclaw",
+                "sourceName": "skill-workshop",
+                "schemaChars": 1062
+              },
+              {
+                "name": "workboard_sessions_board_move",
+                "source": "openclaw",
+                "sourceName": "workboard",
+                "schemaChars": 386
+              },
+              {
+                "name": "workboard_sessions_board_read",
+                "source": "openclaw",
+                "sourceName": "workboard",
+                "schemaChars": 175
+              },
+              {
+                "name": "workboard_sessions_board_update",
+                "source": "openclaw",
+                "sourceName": "workboard",
+                "schemaChars": 3937
+              }
+            ],
+            "schemaChars": 121290
+          }
+        },
+        "currentTurn": {
+          "promptChars": 666,
+          "runtimeContextChars": 661,
+          "modelOnlyPromptChars": 0
+        }
+      },
+      "finalPromptText": "Swan, Board decision seat (Chair said ask you any decision). ROBIN doc sweep after repairs leaves two skill-corpus gates. Reply P1/P2/DONE only.\nP1 - skill-review parity: farm has 55 skills, hive 56; reverse-engineer-anything exists only in hive. Choose: (a) copy it to farm so parity is 56/56, or (b) accept intentional hive-only and record owner/date. One line P1: <a|b> + reason.\nP2 - skill overlap: gpu-factory-llama-swap and llama-factory score 0.36 and need a human merge decision. Choose: (c) keep both with owner/date as distinct scopes, or (d) schedule a merge review in a named window. One line P2: <c|d> + reason.\nReply DONE. No file changes until chosen.",
+      "finalAssistantVisibleText": "P1: a + copy to farm for 56/56 parity, reversible and prevents hive-only drift\nP2: c + 0.36 is moderate overlap not duplication, keep both as distinct scopes — Swan, 2026-12-11\nDONE",
+      "finalAssistantRawText": "P1: a + copy to farm for 56/56 parity, reversible and prevents hive-only drift\nP2: c + 0.36 is moderate overlap not duplication, keep both as distinct scopes — Swan, 2026-12-11\nDONE",
+      "replayInvalid": false,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "P1: a + copy to farm for 56/56 parity, reversible and prevents hive-only drift\nP2: c + 0.36 is moderate overlap not duplication, keep both as distinct scopes — Swan, 2026-12-11\nDONE"
+      },
+      "terminalReplyExpectation": "result-required",
+      "executionTrace": {
+        "winnerProvider": "opencode-go-botspace",
+        "winnerModel": "muse-ember-1.1-free",
+        "attempts": [
+          {
+            "provider": "opencode-go-botspace",
+            "model": "muse-ember-1.1-free",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "finalAssistantMessageRawText": "P1: a + copy to farm for 56/56 parity, reversible and prevents hive-only drift\nP2: c + 0.36 is moderate overlap not duplication, keep both as distinct scopes — Swan, 2026-12-11\nDONE"
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}
