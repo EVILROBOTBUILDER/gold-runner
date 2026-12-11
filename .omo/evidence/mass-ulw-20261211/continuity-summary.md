@@ -12,3 +12,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Check at 12:31Z
 - Heartbeats 10, max gap 30.02 min; Swan prompts 15, fallbackUsed=false count 15.
+
+## Check at 12:36Z
+- No user-journal errors since 12:00; six monitor-related processes observed alive.
