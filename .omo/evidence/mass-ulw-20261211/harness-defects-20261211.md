@@ -56,3 +56,11 @@ highest-leverage next fix and is queued as its own task.
 - `python3 validate-omo-config.py --check-live` → PASS, live files byte-identical
 - `npx` MCP probe → valid `initialize` response, no EROFS
 - Fresh child probe after the routing fix → see task record
+
+## D18 follow-up — memory projection trimmed 2026-12-11 (measured)
+
+Projection before: 94,878 chars across system/*.md (agreements 20,952 · routing 20,837 ·
+model-budget 11,190 · fleet-takeover 7,641). After compacting routing (3,308), model-budget (~2.9K)
+and fleet-takeover (~2.8K): **63,725 chars ≈ 15.9K tokens**, a cut of ~7.8K tokens from every child's
+baseline. agreements.md is protected by the memory tool ("agreement event receipts cannot be
+removed") and stays at full size by design. Git history holds every superseded version.
