@@ -13,3 +13,4 @@ At final closure (target 2026-12-11T15:23:17Z), run an independent gate review w
 - Security/secret proof: safety-sweep.md, mcp-registry-audit.md, decision receipts under decisions/.
 
 Final gate must verify full 8h cadence and teardown receipts before APPROVE.
+- Additional closure checks: morning-gate-cycle4.md (deterministic gated failure), monitor-inventory.md with bash_704 expanded watch, gates-ledger.md includes morning gate row.
