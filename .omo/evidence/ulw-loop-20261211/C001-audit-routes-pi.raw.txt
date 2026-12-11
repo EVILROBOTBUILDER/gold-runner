@@ -1,0 +1,4 @@
+default fp 69cc5578 http 200 models 4 has_ember True has_iceman True
+botspace fp 79e18703 http 200 models 10 has_ember True has_iceman True
+opencode-go(alias) fp 69cc5578 http 200 models 4 has_ember True has_iceman True
+== pi auth ==
