@@ -1,0 +1,17 @@
+{
+ "schema_version": 2,
+ "active_work_id": "next-steps-all-fronts",
+ "works": {
+  "next-steps-all-fronts": {
+   "work_id": "next-steps-all-fronts",
+   "active_plan": ".omo/plans/next-steps-all-fronts.md",
+   "plan_name": "next-steps-all-fronts",
+   "session_ids": [
+    "senpi:01a2618e-981d-73db-8c33-26b64f920bfc"
+   ],
+   "status": "completed",
+   "worktree_path": null,
+   "delivery": "--ship"
+  }
+ }
+}
