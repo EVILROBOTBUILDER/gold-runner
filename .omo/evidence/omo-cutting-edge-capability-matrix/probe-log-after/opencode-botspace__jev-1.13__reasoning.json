@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "jev-1.13",
+  "territory": "reasoning",
+  "status": 0,
+  "verdict": "unverified",
+  "latency_ms": 0.2,
+  "evidence": "catalog does not declare reasoning=true for jev-1.13; reasoning_effort probe not sent",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:18:14.393099Z",
+  "session_header": "ses_ulwprobe"
+}

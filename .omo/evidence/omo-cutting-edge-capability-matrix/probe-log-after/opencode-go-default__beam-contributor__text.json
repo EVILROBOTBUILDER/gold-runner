@@ -1,0 +1,37 @@
+{
+  "provider": "opencode-go-default",
+  "model": "beam-contributor",
+  "territory": "text",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 1103.3,
+  "evidence": "reply text: 'PROBEOK-1'",
+  "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 46,
+    "total_tokens": 101,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "cost": 0,
+    "opencode": {
+      "billing_source": "go-plus",
+      "list_cost": 0,
+      "allowance": 0,
+      "tokens": {
+        "input": 55,
+        "output": 46,
+        "reasoning": 34,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+      }
+    }
+  },
+  "max_tokens": 131072,
+  "ts": "2026-12-11T22:17:49.997767Z",
+  "session_header": "ses_ulwprobe"
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go-default",
+  "model": "iceman-contributor-free",
+  "territory": "ctx_over",
+  "status": 200,
+  "verdict": "fail",
+  "latency_ms": 3601.3,
+  "evidence": "declared window UNDERSTATED - over-window request accepted: over-window request (declared 262144) -> HTTP 200: {\"id\":\"[REDACTED]\",\"object\":\"chat.completion\",\"created\":1797027480,\"model\":\"[REDACTED]\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CTXOK\",\"reasoning_details\":[{\"format\":\"openai-responses-v1\",\"id\":\"[REDACTED]\",\"opencode\":{\"position\":0},\"index\":0,\"type\":\"reasoning.encrypted\",\"data\":\"[REDACTED]",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T22:18:02.739023Z",
+  "session_header": "ses_ulwprobe"
+}

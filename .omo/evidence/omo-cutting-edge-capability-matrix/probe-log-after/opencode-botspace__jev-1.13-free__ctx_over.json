@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "jev-1.13-free",
+  "territory": "ctx_over",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 338.6,
+  "evidence": "over-window request (declared 64000) -> HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:18:16.887394Z",
+  "session_header": "ses_ulwprobe"
+}

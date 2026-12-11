@@ -36,3 +36,25 @@
 | opencode-botspace | jev-1.14 | input declares image | image probe: fail |
 | opencode-go-default | iceman-contributor-free | contextWindow=262144 | over-window accepted (understated or silent truncation) |
 | opencode-go-default | muse-ember-1.1-free | input declares image | image probe: unsupported |
+
+## Context-window verdicts (declared vs measured)
+
+| model | under | over | verdict |
+|---|---|---|---|
+| flint-v1.1-free | fail | fail | inconclusive (rate-limited or protocol error) |
+| google/gemma-4-26b-a4b-it:free | fail | pass | overstated |
+| google/gemma-4-31b-it:free | fail | pass | overstated |
+| iceman-contributor-free | pass | fail | understated or silent truncation |
+| iceman-free | fail | fail | inconclusive (rate-limited or protocol error) |
+| inkling-2-mini-ud-q4xl | pass | pass | confirmed |
+| jev-1.13 | fail | fail | inconclusive (rate-limited or protocol error) |
+| jev-1.13-free | fail | fail | inconclusive (rate-limited or protocol error) |
+| jev-1.14 | fail | fail | inconclusive (rate-limited or protocol error) |
+| liquid/lfm-3-1.7b:free | fail | pass | overstated |
+| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | pass | pass | confirmed |
+| openrouter/free | pass | fail | understated or silent truncation |
+| qwen4-35b-a3b-compact | pass | fail | understated or silent truncation |
+| qwen4-35b-a3b-gsq-iq3xxs | pass | fail | understated or silent truncation |
+| qwen4-35b-a3b-iq2 | pass | fail | understated or silent truncation |
+| recursive/flint-v1.1:free | pass | pass | confirmed |
+| text-embedding-3-small | fail | fail | inconclusive (rate-limited or protocol error) |

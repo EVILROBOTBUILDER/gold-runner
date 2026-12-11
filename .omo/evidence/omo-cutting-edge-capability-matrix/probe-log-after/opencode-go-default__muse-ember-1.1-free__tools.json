@@ -1,0 +1,37 @@
+{
+  "provider": "opencode-go-default",
+  "model": "muse-ember-1.1-free",
+  "territory": "tools",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 3019.3,
+  "evidence": "tool_calls present: True; tool_calls: [{\"name\": \"echo\", \"arguments\": \"{\\\"text\\\":\\\"1\\\"}\"}]; reply text: 'Calling echo with \"1\" as requested.'",
+  "usage": {
+    "prompt_tokens": 476,
+    "completion_tokens": 119,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+      "cached_tokens": 372
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 55
+    },
+    "cost": 0,
+    "opencode": {
+      "billing_source": "go-plus",
+      "list_cost": 0,
+      "allowance": 0,
+      "tokens": {
+        "input": 104,
+        "output": 119,
+        "reasoning": 55,
+        "cache_read": 372,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+      }
+    }
+  },
+  "max_tokens": 270000,
+  "ts": "2026-12-11T22:18:05.818231Z",
+  "session_header": "ses_ulwprobe"
+}

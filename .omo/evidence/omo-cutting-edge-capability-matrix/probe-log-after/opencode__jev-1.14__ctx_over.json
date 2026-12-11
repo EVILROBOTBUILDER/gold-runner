@@ -1,0 +1,13 @@
+{
+  "provider": "opencode",
+  "model": "jev-1.14",
+  "territory": "ctx_over",
+  "status": 400,
+  "verdict": "fail",
+  "latency_ms": 395.5,
+  "evidence": "over-window request (declared 64000) -> HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"[REDACTED]\",\"message\":\"Model does not support this protocol.\"}}",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:18:22.605485Z",
+  "session_header": "ses_ulwprobe"
+}

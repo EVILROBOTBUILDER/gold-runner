@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "subq-savant-1.4-free",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "fail",
+  "latency_ms": 156.0,
+  "evidence": "GET https://opencode.ai/inference/openai/v1/models -> HTTP 200; model subq-savant-1.4-free ABSENT in listing of 5 ids: jev-1.13, jev-1.13-free, jev-1.14, gpt-6.3-astra, grok-voice-tts-1.0",
+  "usage": {},
+  "max_tokens": 4194304,
+  "ts": "2026-12-11T22:18:14.096732Z",
+  "session_header": "ses_ulwprobe"
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "opencode",
+  "model": "text-embedding-3-small",
+  "territory": "text",
+  "status": 400,
+  "verdict": "fail",
+  "latency_ms": 178.8,
+  "evidence": "POST https://opencode.ai/inference/openai/v1/chat/completions -> HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"[REDACTED]\",\"message\":\"Model does not support this protocol.\"}}",
+  "usage": {},
+  "max_tokens": 8192,
+  "ts": "2026-12-11T22:18:17.872606Z",
+  "session_header": "ses_ulwprobe"
+}

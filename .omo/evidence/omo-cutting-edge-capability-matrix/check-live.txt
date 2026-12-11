@@ -1,0 +1,8 @@
+# check-live 2026-12-11T16:18:19-06:00
+PASS: all config checks green
+
+# reload log after the 22:16 change_detected
+{"ts":"2026-12-11T22:16:03.173Z","level":"info","event":"change_detected","registrationId":"omo","paths":["/home/mark/.omo/omo.jsonc"],"deferred":true}
+{"ts":"2026-12-11T22:17:52.858Z","level":"info","event":"reload_requested","reason":"config changed","paths":["/home/mark/.omo/omo.jsonc"]}
+{"ts":"2026-12-11T22:17:53.562Z","level":"info","event":"reload_completed","durationMs":704}
+{"ts":"2026-12-11T22:17:53.563Z","level":"info","event":"registration_added","id":"omo"}

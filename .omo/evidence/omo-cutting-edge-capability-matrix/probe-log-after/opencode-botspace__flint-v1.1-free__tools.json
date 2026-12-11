@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "flint-v1.1-free",
+  "territory": "tools",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 185.0,
+  "evidence": "POST https://opencode.ai/inference/openai/v1/chat/completions -> HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}",
+  "usage": {},
+  "max_tokens": 262144,
+  "ts": "2026-12-11T22:18:10.689696Z",
+  "session_header": "ses_ulwprobe"
+}

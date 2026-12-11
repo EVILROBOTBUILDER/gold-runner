@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go-botspace",
+  "model": "muse-spark-1.3-contributor",
+  "territory": "stream",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 925.1,
+  "evidence": "stream: 3 data chunks; [DONE]=True finish_reason=True; tail: t_tokens_details\":{\"cached_tokens\":0},\"[REDACTED]\":{\"reasoning_tokens\":14},\"cost\":0,\"opencode\":{\"billing_source\":\"go-plus\",\"list_cost\":0.0000049,\"allowance\":0.0000098,\"tokens\":{\"input\":17,\"output\":16,\"reasoning\":14,\"cache_read\":0,\"cache_write_5m\":0,\"cache_write_1h\":0}}}}\n\ndata: [DONE]",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T22:17:47.071550Z",
+  "session_header": "ses_ulwprobe"
+}

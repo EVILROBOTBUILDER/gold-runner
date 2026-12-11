@@ -1,0 +1,37 @@
+{
+  "provider": "opencode-go-default",
+  "model": "subq-savant-1.4-free",
+  "territory": "tools",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 1205.8,
+  "evidence": "tool_calls present: True; tool_calls: [{\"name\": \"echo\", \"arguments\": \"{\\\"text\\\": \\\"1\\\"}\"}]; reply text: ''",
+  "usage": {
+    "prompt_tokens": 301,
+    "completion_tokens": 49,
+    "total_tokens": 350,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11
+    },
+    "cost": 0,
+    "opencode": {
+      "billing_source": "go-plus",
+      "list_cost": 0,
+      "allowance": 0,
+      "tokens": {
+        "input": 301,
+        "output": 49,
+        "reasoning": 11,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+      }
+    }
+  },
+  "max_tokens": 4194304,
+  "ts": "2026-12-11T22:18:09.285664Z",
+  "session_header": "ses_ulwprobe"
+}

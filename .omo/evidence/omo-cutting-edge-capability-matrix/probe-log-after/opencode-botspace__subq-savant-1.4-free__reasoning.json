@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-botspace",
+  "model": "subq-savant-1.4-free",
+  "territory": "reasoning",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 170.3,
+  "evidence": "POST https://opencode.ai/inference/openai/v1/chat/completions -> HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}",
+  "usage": {},
+  "max_tokens": 4194304,
+  "ts": "2026-12-11T22:18:13.878500Z",
+  "session_header": "ses_ulwprobe"
+}

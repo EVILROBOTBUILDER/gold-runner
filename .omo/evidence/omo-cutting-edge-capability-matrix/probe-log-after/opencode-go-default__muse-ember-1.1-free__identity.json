@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go-default",
+  "model": "muse-ember-1.1-free",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 163.9,
+  "evidence": "GET https://opencode.ai/inference/go/v1/models -> HTTP 200; model muse-ember-1.1-free present in listing of 4 ids: [REDACTED], beam-contributor, subq-savant-1.4-free, muse-ember-1.1-free",
+  "usage": {},
+  "max_tokens": 270000,
+  "ts": "2026-12-11T22:18:07.300507Z",
+  "session_header": "ses_ulwprobe"
+}

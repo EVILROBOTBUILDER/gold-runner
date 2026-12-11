@@ -1,0 +1,13 @@
+{
+  "provider": "opencode",
+  "model": "text-embedding-3-small",
+  "territory": "ctx_over",
+  "status": 400,
+  "verdict": "fail",
+  "latency_ms": 214.2,
+  "evidence": "over-window request (declared 8192) -> HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"[REDACTED]\",\"message\":\"Model does not support this protocol.\"}}",
+  "usage": {},
+  "max_tokens": 8192,
+  "ts": "2026-12-11T22:18:18.694020Z",
+  "session_header": "ses_ulwprobe"
+}

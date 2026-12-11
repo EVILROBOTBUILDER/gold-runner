@@ -1,0 +1,13 @@
+{
+  "provider": "opencode",
+  "model": "jev-1.13",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 168.7,
+  "evidence": "GET https://opencode.ai/inference/openai/v1/models -> HTTP 200; model jev-1.13 present in listing of 6 ids: jev-1.13, jev-1.13-free, [REDACTED], jev-1.14, gpt-6.3-astra, grok-voice-tts-1.0",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:18:19.903879Z",
+  "session_header": "ses_ulwprobe"
+}

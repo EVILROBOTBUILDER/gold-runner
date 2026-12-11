@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go",
+  "model": "iceman-contributor-free",
+  "territory": "ctx_under",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 3299.1,
+  "evidence": "under-window request (declared 262144) -> HTTP 200: {\"id\":\"[REDACTED]\",\"object\":\"chat.completion\",\"created\":1797027425,\"model\":\"[REDACTED]\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"reasoning_details\":[{\"format\":\"openai-responses-v1\",\"id\":\"[REDACTED]\",\"opencode\":{\"position\":0},\"index\":0,\"type\":\"reasoning.encrypted\",\"data\":\"[REDACTED]",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T22:17:07.880384Z",
+  "session_header": "ses_ulwprobe"
+}

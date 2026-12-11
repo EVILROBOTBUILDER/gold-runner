@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go",
+  "model": "iceman-contributor-free",
+  "territory": "stream",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 1941.2,
+  "evidence": "stream: 80 data chunks; [DONE]=True finish_reason=True; tail: okens\":82,\"[REDACTED]\":{\"cached_tokens\":0},\"[REDACTED]\":{\"reasoning_tokens\":36},\"cost\":0,\"opencode\":{\"billing_source\":\"go-plus\",\"list_cost\":0,\"allowance\":0,\"tokens\":{\"input\":30,\"output\":52,\"reasoning\":36,\"cache_read\":0,\"cache_write_5m\":0,\"cache_write_1h\":0}}}}\n\ndata: [DONE]",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T22:17:04.869172Z",
+  "session_header": "ses_ulwprobe"
+}

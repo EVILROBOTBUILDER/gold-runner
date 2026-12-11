@@ -1,0 +1,13 @@
+{
+  "provider": "opencode",
+  "model": "jev-1.13",
+  "territory": "text",
+  "status": 400,
+  "verdict": "fail",
+  "latency_ms": 170.2,
+  "evidence": "POST https://opencode.ai/inference/openai/v1/chat/completions -> HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"[REDACTED]\",\"message\":\"Model does not support this protocol.\"}}",
+  "usage": {},
+  "max_tokens": 4096,
+  "ts": "2026-12-11T22:18:19.470252Z",
+  "session_header": "ses_ulwprobe"
+}
