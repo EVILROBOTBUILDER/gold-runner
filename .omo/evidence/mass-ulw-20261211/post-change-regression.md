@@ -19,3 +19,6 @@ No new defect found. Watch for the final `reload_completed` event from the confi
 
 ## 08:26Z check
 - Heartbeats: 2 (07:54, 08:24), all 200. Provider errors since 08:00Z: 0. Failed units: only `fleet-truth-hourly.service` and `hindsight-watch.service`, both red solely on Chair-gated `xerj-backup`; no new failure.
+
+## 10:35Z journal check
+- `journalctl --user -p err --since 2026-12-11T10:00:00`: no entries (0 errors). No new user-unit failure beyond the two Chair-gated watch units.
