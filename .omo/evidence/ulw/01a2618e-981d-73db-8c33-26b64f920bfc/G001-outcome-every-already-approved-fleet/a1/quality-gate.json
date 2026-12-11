@@ -1,0 +1,149 @@
+{
+  "manualQa": {
+    "by": "main-session",
+    "status": "passed",
+    "evidence": "Validator PASS; keeper 17/0; GoldRunner build PASS; web 200 hashes; dam 200; gateway 200; Go /models both accounts; botspace lane BOTSPACE_OK; independent gate st_01a263ef APPROVE",
+    "surfaceEvidence": [
+      {
+        "id": "surface-validator",
+        "criterionRef": "C001",
+        "surface": "cli",
+        "invocation": "python3 validate-omo-config.py",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-cli"
+        ]
+      },
+      {
+        "id": "surface-keeper",
+        "criterionRef": "C001",
+        "surface": "cli",
+        "invocation": "cargo test (17 passed)",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-cli"
+        ]
+      },
+      {
+        "id": "surface-build",
+        "criterionRef": "C003",
+        "surface": "cli",
+        "invocation": "npm run build",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-cli"
+        ]
+      },
+      {
+        "id": "surface-web",
+        "criterionRef": "C001",
+        "surface": "http",
+        "invocation": "curl https://www.jumex.org/{,/otl/,/otl3d/,/goldrunner/}",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-http"
+        ]
+      },
+      {
+        "id": "surface-dam",
+        "criterionRef": "C001",
+        "surface": "http",
+        "invocation": "ssh dam curl 127.0.0.1:8010/health + /v1/models",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-http"
+        ]
+      },
+      {
+        "id": "surface-go",
+        "criterionRef": "C002",
+        "surface": "http",
+        "invocation": "GET https://opencode.ai/inference/go/v1/models (both accounts)",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-http"
+        ]
+      },
+      {
+        "id": "surface-botspace-lane",
+        "criterionRef": "C002",
+        "surface": "cli",
+        "invocation": "task st_01a263ee BOTSPACE_OK",
+        "verdict": "passed",
+        "artifactRefs": [
+          "artifact-cli"
+        ]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "adv-fake-blocker",
+        "criterionRef": "C002",
+        "scenario": "manufactured blocker on providers",
+        "expectedBehavior": "rejected with probe evidence",
+        "verdict": "not_applicable",
+        "reason": "no fake blockers; all residual items dispositioned as monitors/gates",
+        "artifactRefs": [
+          "artifact-cli"
+        ]
+      }
+    ],
+    "artifactRefs": [
+      {
+        "id": "artifact-cli",
+        "kind": "cli-transcript",
+        "description": "validator/keeper/build/web/dam/gateway/Go probes",
+        "path": ".omo/evidence/ulw/01a2618e-981d-73db-8c33-26b64f920bfc/G001-outcome-every-already-approved-fleet/a1/cli-transcript.txt"
+      },
+      {
+        "id": "artifact-data",
+        "kind": "data-diff",
+        "description": "auth map fix + goals/ledger/branch",
+        "path": ".omo/evidence/ulw/01a2618e-981d-73db-8c33-26b64f920bfc/G001-outcome-every-already-approved-fleet/a1/data-diff.txt"
+      },
+      {
+        "id": "artifact-http",
+        "kind": "http-dump",
+        "description": "web/dam/gateway/Go HTTP probe outputs",
+        "path": ".omo/evidence/ulw/01a2618e-981d-73db-8c33-26b64f920bfc/G001-outcome-every-already-approved-fleet/a1/http-dump.txt"
+      }
+    ]
+  },
+  "gateReview": {
+    "by": "category:deep-high",
+    "recommendation": "APPROVE",
+    "reportPath": ".omo/evidence/ulw/01a2618e-981d-73db-8c33-26b64f920bfc/G001-outcome-every-already-approved-fleet/a1/gate-review.md",
+    "evidence": "Independent reviewer st_01a263ef: 5/5 PASS; evidence consistent across C001-C003; no fake blockers; both Go accounts evidenced; only auth mapping fixed.",
+    "blockers": [],
+    "notes": [
+      "C003 essential=false but passed"
+    ]
+  },
+  "iteration": {
+    "fullRerun": true,
+    "status": "passed",
+    "rerunCommands": [
+      "python3 validate-omo-config.py",
+      "cargo test",
+      "npm run build",
+      "web HTTP probes",
+      "dam /health + /v1/models",
+      "gateway /health",
+      "Go /models both accounts"
+    ],
+    "evidence": "C003-repeat-qa.md + raw; independent gate APPROVE"
+  },
+  "criteriaCoverage": {
+    "totalCriteria": 3,
+    "passCount": 3,
+    "originalIntent": "Re-audit every approved fleet/OmO workstream on live surfaces, fix in-scope defects at root cause, re-verify end-to-end with durable evidence.",
+    "desiredOutcome": "No genuine task left merely claimed; all named surfaces probed; both Go accounts verified; auth map fixed and re-proved.",
+    "userOutcomeReview": "Chair: no fake blockers, no stopping; evidence branch pushed; monitors named.",
+    "adversarialClassesCovered": [
+      "fake-blocker",
+      "provider-misattribution",
+      "stale-config",
+      "missing-modality"
+    ]
+  }
+}
