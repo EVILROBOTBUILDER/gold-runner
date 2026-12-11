@@ -1,0 +1,27 @@
+== run paid-before 2026-12-11T21:46:58.334777+00:00
+row opencode-go-botspace/claude-haiku-5-5 identity prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/claude-haiku-5-5 reasoning prompt=24 completion=1 cost=$0.00000290
+row opencode-go-botspace/claude-haiku-5-5 stream prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/claude-haiku-5-5 text prompt=24 completion=1 cost=$0.00000290
+row opencode-go-botspace/claude-haiku-5-5 tools prompt=374 completion=46 cost=$0.00006040
+row opencode-go-botspace/deepseek-v4.1-flash identity prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/deepseek-v4.1-flash reasoning prompt=40 completion=1 cost=$0.00000660
+row opencode-go-botspace/deepseek-v4.1-flash stream prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/deepseek-v4.1-flash text prompt=40 completion=1 cost=$0.00000660
+row opencode-go-botspace/deepseek-v4.1-flash tools prompt=296 completion=38 cost=$0.00006720
+row opencode-go-botspace/hy4-flash identity prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/hy4-flash reasoning prompt=30 completion=1 cost=$0.00000238
+row opencode-go-botspace/hy4-flash stream prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/hy4-flash text prompt=30 completion=1 cost=$0.00000238
+row opencode-go-botspace/hy4-flash tools prompt=189 completion=13 cost=$0.00001688
+row opencode-go-botspace/mimo-v2.6-flash identity prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/mimo-v2.6-flash reasoning prompt=16 completion=1 cost=$0.00000252
+row opencode-go-botspace/mimo-v2.6-flash stream prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/mimo-v2.6-flash text prompt=16 completion=1 cost=$0.00000252
+row opencode-go-botspace/mimo-v2.6-flash tools prompt=88 completion=33 cost=$0.00002156
+row opencode-go-botspace/muse-spark-1.3-contributor identity prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/muse-spark-1.3-contributor reasoning prompt=17 completion=16 cost=$0.00000490
+row opencode-go-botspace/muse-spark-1.3-contributor stream prompt=0 completion=0 cost=$0.00000000
+row opencode-go-botspace/muse-spark-1.3-contributor text prompt=17 completion=16 cost=$0.00000490
+row opencode-go-botspace/muse-spark-1.3-contributor tools prompt=543 completion=280 cost=$0.00011030
+TOTAL=0.00031495 ceiling=0.25 within=yes

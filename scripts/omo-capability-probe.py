@@ -203,17 +203,17 @@ def colour_for_model(model):
     return COLOURS[int(digest[:8], 16) % len(COLOURS)]
 
 
-def build_payload(territory, model, model_cfg):
+def build_payload(territory, model, model_cfg, request_max_tokens=REQUEST_MAX_TOKENS):
     """Request payload for the chat-shaped territories."""
     payload = {"model": model}
     if territory == "text":
         payload["messages"] = [{"role": "user", "content": "Reply with exactly: PROBEOK-1"}]
-        payload["max_tokens"] = REQUEST_MAX_TOKENS
+        payload["max_tokens"] = request_max_tokens
     elif territory == "tools":
         payload["messages"] = [
             {"role": "user", "content": 'Call the echo tool with text "1".'}
         ]
-        payload["max_tokens"] = REQUEST_MAX_TOKENS
+        payload["max_tokens"] = request_max_tokens
         payload["tools"] = [
             {
                 "type": "function",
@@ -231,11 +231,11 @@ def build_payload(territory, model, model_cfg):
         payload["tool_choice"] = "auto"
     elif territory == "reasoning":
         payload["messages"] = [{"role": "user", "content": "Reply with exactly: PROBEOK-1"}]
-        payload["max_tokens"] = REQUEST_MAX_TOKENS
+        payload["max_tokens"] = request_max_tokens
         payload["reasoning_effort"] = "low"
     elif territory == "stream":
         payload["messages"] = [{"role": "user", "content": "Reply with exactly: PROBEOK-1"}]
-        payload["max_tokens"] = REQUEST_MAX_TOKENS
+        payload["max_tokens"] = request_max_tokens
         payload["stream"] = True
     elif territory == "image":
         colour = colour_for_model(model)
@@ -249,7 +249,7 @@ def build_payload(territory, model, model_cfg):
                 ],
             }
         ]
-        payload["max_tokens"] = REQUEST_MAX_TOKENS
+        payload["max_tokens"] = request_max_tokens
     return payload
 
 
@@ -343,7 +343,7 @@ def run_probe(args):
         return make_row(args.provider, args.model, args.territory, status,
                         "pass" if present else "fail", latency, evidence, {}, max_tokens)
 
-    payload = build_payload(args.territory, args.model, model_cfg)
+    payload = build_payload(args.territory, args.model, model_cfg, args.request_max_tokens)
     serialized = json.dumps(payload)
     if len(serialized) > args.max_prompt_tokens:
         return make_row(args.provider, args.model, args.territory, 0, "unverified",
@@ -475,6 +475,9 @@ def main(argv=None):
                         help="run offline assertions and exit without network")
     parser.add_argument("--max-prompt-tokens", type=int, default=300000,
                         help="hard ceiling on serialized prompt length (default 300000)")
+    parser.add_argument("--max-tokens", dest="request_max_tokens", type=int,
+                        default=REQUEST_MAX_TOKENS,
+                        help="request max_tokens per probe (default %d)" % REQUEST_MAX_TOKENS)
     args = parser.parse_args(argv)
 
     if args.selftest:
