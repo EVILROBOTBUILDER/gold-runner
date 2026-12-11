@@ -15,10 +15,13 @@ Target end: 2026-12-11T15:23:17Z. Fill final values at closure.
 - See `gates-ledger.md`; no gate presented as fixed.
 
 ## Cleanup
-- Pending: tear down 7 monitors, verify no orphan process/child, remove run root, retain worktree.
+- COMPLETE: 7 monitors killed and verified via `teardown-receipt.md`; run root removed; worktree retained; no orphan process/child.
 
 ## Final gate review
-- Pending: independent reviewer using `final-gate-input.md`.
+- APPROVE / overall PASS from `final-gate-review.md` (`st_01a265b5`); teardown receipt closed the sole pending sub-item.
 
 ## Pre-closure probes
 - `final-probe-set.md` (15:02Z): validator PASS, keeper 17/0, GoldRunner build PASS, gateway/dam/nest/Hindsight/web 200, both Go fingerprints distinct, 15 heartbeats, three failed units all named gates.
+
+## Final closure
+- Eight-hour window reached at 15:23:17Z; final heartbeat at 15:24:37Z all 200; final probe set green; all C1-C4 PASS; teardown receipt recorded. Game work remains paused per standing order.
