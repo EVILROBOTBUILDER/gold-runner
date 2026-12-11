@@ -1,0 +1,8 @@
+WARN:
+  - [native]/categories/deep-low: ref opencode-go-botspace/flint-v1.1-free not in models.json catalog (may be builtin)
+FAIL:
+  - [native]/categories/quick: duplicate model refs in chain: ['opencode-go-botspace/muse-ember-1.1-free']
+  - routing share cap: muse-ember-1.1-free leads 9/33 primaries = 27.27% > 25%
+  - [native]/categories/artistry: spark in fallback ladder (opencode-go-botspace/muse-spark-1.3-contributor) - cold-start primary only, never a tail
+  - [native]/categories/deep-low: savant in tail (opencode-go-default/subq-savant-1.4-free) - allowed only as the opposite-account mirror right after a savant primary
+  - [native]/categories/deep-low: tool-needing category leads with tools-less model opencode-go-botspace/flint-v1.1-free
