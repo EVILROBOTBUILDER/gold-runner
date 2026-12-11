@@ -1,0 +1,8 @@
+# Continuity summary through 2026-12-11T11:00Z
+
+- Heartbeat events: 7 (07:54, 08:24, 08:54, 09:24, 09:54, 10:24, 10:54), gaps <=30.02 min, all gateway/dam/nest/web=200.
+- Swan check-in prompts observed: 12, last 2026-12-11T11:00:05Z; OK replies: 12; fallbackUsed=false: 12; fallbackUsed=true: 0.
+- Watches alive: heartbeat, 8h service failure, ledger tail, config reload, release watch, repaired-unit watch, Swan check-ins (7 total).
+- No UNITFAIL, FAIL, or RELEASE_NEW event in this window except the known gated watch units reported at direct audits.
+
+Final C4 verification remains due at 8h closure.
