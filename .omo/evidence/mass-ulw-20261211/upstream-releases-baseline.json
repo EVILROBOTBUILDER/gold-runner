@@ -1,0 +1,42 @@
+{
+  "ts": "2026-12-11T07:39:25Z",
+  "repos": {
+    "oh-my-openagent": {
+      "slug": "code-yeongyu/oh-my-openagent",
+      "tag": "v5.1.101",
+      "published": "2026-12-06T14:29:53Z",
+      "status": 200
+    },
+    "strata": {
+      "slug": "Niko1221/Strata",
+      "tag": "v0.2.29",
+      "published": "2026-12-08T06:29:11Z",
+      "status": 200
+    },
+    "llama-swap": {
+      "slug": "mostlygeek/llama-swap",
+      "tag": "v281",
+      "published": "2026-12-11T06:27:18Z",
+      "status": 200,
+      "error": "HTTP Error 404: Not Found"
+    },
+    "llama.cpp": {
+      "slug": "ggml-org/llama.cpp",
+      "tag": "v1.1.1",
+      "published": "2026-12-04T08:21:49Z",
+      "status": 200
+    },
+    "openclaw": {
+      "slug": "openclaw/openclaw",
+      "tag": "v2026.12.8",
+      "published": "2026-12-10T21:49:18Z",
+      "status": 200
+    },
+    "hermes-agent": {
+      "slug": "NousResearch/hermes-agent",
+      "tag": "v1.0.1",
+      "published": "2026-12-11T00:41:13Z",
+      "status": 200
+    }
+  }
+}
