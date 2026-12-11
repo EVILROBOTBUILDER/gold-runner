@@ -10,6 +10,7 @@
 | Four listing-only catalog rows (default Go paid models, Zen hy4-free) | Chair | routing review | capability-mismatch-audit.md | Named, not routed |
 | Four gateway default-spark fallback refs | Chair | live-service restart window | C2 lane matrix | Named, not changed |
 | gpu-factory-llama-swap / llama-factory overlap 0.36 | Swan | 2026-12-11 decision | Swan P2 receipt | Keep both, distinct scopes |
+| Fleet morning gate red on gated items | Chair/Swan | next 05:45 cycle | morning-gate-cycle4.md; morning-report.md | Expected while xerj/backup gate open |
 | Historical gateway delivery failure (`outbound-prepared-v1: 1`) | gateway owner | informational | claw-gateway-health-cycle3.md | Not queued; current Swan checks OK |
 | Cold bundles RETIRED | fleet owner | informational | fleet-doctor-cycle3.md | No action |
 
