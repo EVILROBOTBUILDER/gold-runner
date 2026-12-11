@@ -19,3 +19,6 @@
 - Teardown all 7 monitors from monitor-inventory.md; verify no orphan process/child.
 - Remove run root /tmp/tmp.1bTsGn6RNg; retain worktree /home/mark/omo-wt/ulw-loop-G001.
 - Write closure report with cleanup receipts and commit/push.
+
+## Check 2026-12-11T11:20:47.350799+00:00
+- Elapsed 237.5 min; remaining 242.5 min. Heartbeats and Swan check-ins ongoing; no new in-scope defect since last gate review.
