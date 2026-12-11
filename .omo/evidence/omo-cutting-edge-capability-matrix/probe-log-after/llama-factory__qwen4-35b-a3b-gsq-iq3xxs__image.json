@@ -1,0 +1,20 @@
+{
+  "provider": "llama-factory",
+  "model": "qwen4-35b-a3b-gsq-iq3xxs",
+  "territory": "image",
+  "status": 200,
+  "verdict": "unsupported",
+  "latency_ms": 184.9,
+  "evidence": "expected colour green (deterministic from model id); reply text: ''",
+  "usage": {
+    "completion_tokens": 4,
+    "prompt_tokens": 43,
+    "total_tokens": 47,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:25:37.893309Z",
+  "session_header": "ses_ulwprobe"
+}

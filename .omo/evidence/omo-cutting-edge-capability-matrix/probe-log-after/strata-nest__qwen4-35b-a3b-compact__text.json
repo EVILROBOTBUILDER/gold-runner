@@ -1,0 +1,23 @@
+{
+  "provider": "strata-nest",
+  "model": "qwen4-35b-a3b-compact",
+  "territory": "text",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 1253.4,
+  "evidence": "reply text: 'PROBEOK-1'",
+  "usage": {
+    "prompt_tokens": 31,
+    "completion_tokens": 40,
+    "total_tokens": 71,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:26:24.568468Z",
+  "session_header": "ses_ulwprobe"
+}

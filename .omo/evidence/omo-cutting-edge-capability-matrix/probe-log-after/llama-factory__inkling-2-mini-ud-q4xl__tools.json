@@ -1,0 +1,20 @@
+{
+  "provider": "llama-factory",
+  "model": "inkling-2-mini-ud-q4xl",
+  "territory": "tools",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 515.7,
+  "evidence": "tool_calls present: True; tool_calls: [{\"name\": \"echo\", \"arguments\": \"{\\\"text\\\":\\\"1\\\"}\"}]; reply text: ''",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 107,
+    "total_tokens": 156,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:19:33.229081Z",
+  "session_header": "ses_ulwprobe"
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "territory": "tools",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 33.9,
+  "evidence": "POST https://openrouter.ai/api/v1/chat/completions -> HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-min. \",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"20\",\"[REDACTED]\":\"0\",\"X-RateLimit-Reset\":\"1797027540000\"},\"limit_source\":\"[REDACTED]\",\"remedy_hint\":\"Slow down requests to free models, or retry after the per-minute window resets.\",\"provider_name\":null}},\"user_id\":\"[REDACTED]\"}",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:18:58.683375Z",
+  "session_header": "ses_ulwprobe"
+}

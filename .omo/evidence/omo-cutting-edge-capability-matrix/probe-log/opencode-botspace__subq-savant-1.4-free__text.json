@@ -4,10 +4,10 @@
   "territory": "text",
   "status": 429,
   "verdict": "fail",
-  "latency_ms": 160.6,
+  "latency_ms": 150.1,
   "evidence": "POST https://opencode.ai/inference/openai/v1/chat/completions -> HTTP 429: {\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}",
   "usage": {},
   "max_tokens": 4194304,
-  "ts": "2026-12-11T21:44:33.025077Z",
+  "ts": "2026-12-11T22:43:20.079780Z",
   "session_header": "ses_ulwprobe"
 }

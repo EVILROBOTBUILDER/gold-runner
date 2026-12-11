@@ -1,0 +1,20 @@
+{
+  "provider": "llama-factory",
+  "model": "inkling-2-mini-ud-q4xl",
+  "territory": "image",
+  "status": 200,
+  "verdict": "unsupported",
+  "latency_ms": 238.5,
+  "evidence": "expected colour green (deterministic from model id); reply text: ''",
+  "usage": {
+    "completion_tokens": 4,
+    "prompt_tokens": 29,
+    "total_tokens": 33,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:19:33.599869Z",
+  "session_header": "ses_ulwprobe"
+}

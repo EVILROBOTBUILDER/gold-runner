@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 33.4,
+  "evidence": "GET https://openrouter.ai/api/v1/models -> HTTP 200; model google/gemma-4-31b-it:free present in listing of 434 ids: openai/gpt-6.3-astra, openai/gpt-6.3-astra:batch, google/[REDACTED], meta/muse-ember-1.1:free, qwen/qwen4-35b-a3b, qwen/qwen4-35b-a3b:tee, minimax/minimax-m4, ~recursive/flint-latest:free, recursive/flint-v1.1:free, z-ai/glm-5.4, amazon/ergo-1.0, amazon/ergo-1.0:tee, scaledown/toolcall:free, ~google/[REDACTED], ~google/[REDACTED], ~google/gemini-neon-latest, ~moonshotai/kimi-pro-latest, stepfun/step-5, inclusionai/lingsante-3.1-air-vl, inclusionai/ling-3.2-air",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:18:58.792223Z",
+  "session_header": "ses_ulwprobe"
+}

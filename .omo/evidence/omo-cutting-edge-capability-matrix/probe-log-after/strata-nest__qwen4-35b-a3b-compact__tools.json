@@ -1,0 +1,23 @@
+{
+  "provider": "strata-nest",
+  "model": "qwen4-35b-a3b-compact",
+  "territory": "tools",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 813.5,
+  "evidence": "tool_calls present: True; tool_calls: [{\"name\": \"echo\", \"arguments\": \"{\\\"text\\\":\\\"1\\\"}\"}]; reply text: ''",
+  "usage": {
+    "prompt_tokens": 173,
+    "completion_tokens": 41,
+    "total_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    }
+  },
+  "max_tokens": 16384,
+  "ts": "2026-12-11T22:26:25.449055Z",
+  "session_header": "ses_ulwprobe"
+}

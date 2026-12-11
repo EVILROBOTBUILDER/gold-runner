@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "territory": "ctx_under",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 387.5,
+  "evidence": "under-window request (declared 262144) -> HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"liquid/lfm-3-1.7b:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Liquid\",\"is_byok\":false,\"provider_error_code\":\"model_unavailable\",\"limit_source\":\"[REDACTED]\",\"remedy_hin",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:19:05.546905Z",
+  "session_header": "ses_ulwprobe"
+}

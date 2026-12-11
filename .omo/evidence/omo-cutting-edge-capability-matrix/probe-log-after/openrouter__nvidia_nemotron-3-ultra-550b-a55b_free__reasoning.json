@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "territory": "reasoning",
+  "status": 0,
+  "verdict": "unverified",
+  "latency_ms": 0.3,
+  "evidence": "catalog does not declare reasoning=true for nvidia/[REDACTED]:free; reasoning_effort probe not sent",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:18:44.532409Z",
+  "session_header": "ses_ulwprobe"
+}

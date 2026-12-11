@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:13:18.264118+00:00",
+  "generated_at": "2026-12-11T22:43:50.710688+00:00",
   "duplicates": 0,
   "rows": 278,
   "models": {
@@ -174,26 +174,26 @@
     "opencode-go-botspace/claude-haiku-5-5": {
       "provider": "opencode-go-botspace",
       "model": "claude-haiku-5-5",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "identity": "pass",
         "image": "unsupported",
         "reasoning": "pass",
         "stream": "pass",
-        "text": "fail",
+        "text": "pass",
         "tools": "pass"
       }
     },
     "opencode-go-botspace/deepseek-v4.1-flash": {
       "provider": "opencode-go-botspace",
       "model": "deepseek-v4.1-flash",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "identity": "pass",
         "image": "unsupported",
         "reasoning": "pass",
         "stream": "pass",
-        "text": "fail",
+        "text": "pass",
         "tools": "pass"
       }
     },
@@ -208,13 +208,13 @@
     "opencode-go-botspace/hy4-flash": {
       "provider": "opencode-go-botspace",
       "model": "hy4-flash",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "identity": "pass",
         "image": "unsupported",
         "reasoning": "pass",
         "stream": "pass",
-        "text": "fail",
+        "text": "pass",
         "tools": "pass"
       }
     },
@@ -235,13 +235,13 @@
     "opencode-go-botspace/mimo-v2.6-flash": {
       "provider": "opencode-go-botspace",
       "model": "mimo-v2.6-flash",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "identity": "pass",
         "image": "unsupported",
         "reasoning": "pass",
         "stream": "pass",
-        "text": "fail",
+        "text": "pass",
         "tools": "pass"
       }
     },
@@ -261,13 +261,13 @@
     "opencode-go-botspace/muse-spark-1.3-contributor": {
       "provider": "opencode-go-botspace",
       "model": "muse-spark-1.3-contributor",
-      "status": "PARTIAL",
+      "status": "CERTIFIED",
       "territories": {
         "identity": "pass",
         "image": "unsupported",
         "reasoning": "pass",
         "stream": "pass",
-        "text": "fail",
+        "text": "pass",
         "tools": "pass"
       }
     },

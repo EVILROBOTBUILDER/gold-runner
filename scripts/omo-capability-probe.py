@@ -33,8 +33,9 @@ TERRITORIES = ("text", "tools", "reasoning", "stream", "identity", "image", "ctx
 CTX_MARGIN = 4096
 FILLER = "The quick brown fox jumps over the lazy dog. "
 # Request max_tokens: reasoning models burn tokens on reasoning_details,
-# so a tiny cap can starve the visible reply.
-REQUEST_MAX_TOKENS = 512
+# so a tiny cap can starve the visible reply (measured: 512 starved text
+# replies on haiku/spark/hy4/deepseek; 2048 produced PROBEOK-1 on all four).
+REQUEST_MAX_TOKENS = 2048
 
 # 4x4 solid-colour PNGs (RGB), embedded so the harness needs no image libs.
 PNG_4X4 = {

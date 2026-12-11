@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "territory": "stream",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 2975.1,
+  "evidence": "stream: 76 data chunks; [DONE]=True finish_reason=True; tail: :{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"[REDACTED]\":0,\"[REDACTED]\":0,\"[REDACTED]\":0},\"[REDACTED]\":{\"reasoning_tokens\":183,\"image_tokens\":0,\"audio_tokens\":0}}}\n\ndata: [DONE]",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T22:18:44.392475Z",
+  "session_header": "ses_ulwprobe"
+}
