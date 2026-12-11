@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "territory": "tools",
+  "status": 429,
+  "verdict": "fail",
+  "latency_ms": 140.8,
+  "evidence": "POST https://openrouter.ai/api/v1/chat/completions -> HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false,\"provider_error_code\":\"429\",\"limit_source\":\"[REDACTED]\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\"}},\"user_id\":\"[REDACTED]\"}",
+  "usage": {},
+  "max_tokens": 32768,
+  "ts": "2026-12-11T21:44:47.386228Z",
+  "session_header": "ses_ulwprobe"
+}

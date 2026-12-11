@@ -1,0 +1,37 @@
+{
+  "provider": "opencode-go",
+  "model": "beam-contributor",
+  "territory": "tools",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 937.1,
+  "evidence": "tool_calls present: True; tool_calls: [{\"name\": \"echo\", \"arguments\": \"{\\\"text\\\": \\\"1\\\"}\"}]; reply text: ''",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 35,
+    "total_tokens": 118,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17
+    },
+    "cost": 0,
+    "opencode": {
+      "billing_source": "go-plus",
+      "list_cost": 0,
+      "allowance": 0,
+      "tokens": {
+        "input": 83,
+        "output": 35,
+        "reasoning": 17,
+        "cache_read": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0
+      }
+    }
+  },
+  "max_tokens": 131072,
+  "ts": "2026-12-11T21:43:48.673755Z",
+  "session_header": "ses_ulwprobe"
+}

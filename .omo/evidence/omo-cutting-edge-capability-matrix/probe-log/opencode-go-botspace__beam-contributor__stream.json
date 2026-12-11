@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go-botspace",
+  "model": "beam-contributor",
+  "territory": "stream",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 7536.4,
+  "evidence": "stream: 11 data chunks; [DONE]=True finish_reason=True; tail: okens\":98,\"[REDACTED]\":{\"cached_tokens\":0},\"[REDACTED]\":{\"reasoning_tokens\":38},\"cost\":0,\"opencode\":{\"billing_source\":\"go-plus\",\"list_cost\":0,\"allowance\":0,\"tokens\":{\"input\":55,\"output\":43,\"reasoning\":38,\"cache_read\":0,\"cache_write_5m\":0,\"cache_write_1h\":0}}}}\n\ndata: [DONE]",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T21:44:10.472704Z",
+  "session_header": "ses_ulwprobe"
+}

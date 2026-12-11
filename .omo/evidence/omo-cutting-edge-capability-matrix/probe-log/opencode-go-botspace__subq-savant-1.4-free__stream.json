@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go-botspace",
+  "model": "subq-savant-1.4-free",
+  "territory": "stream",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 831.8,
+  "evidence": "stream: 23 data chunks; [DONE]=True finish_reason=True; tail: okens\":62,\"[REDACTED]\":{\"cached_tokens\":0},\"[REDACTED]\":{\"reasoning_tokens\":14},\"cost\":0,\"opencode\":{\"billing_source\":\"go-plus\",\"list_cost\":0,\"allowance\":0,\"tokens\":{\"input\":40,\"output\":22,\"reasoning\":14,\"cache_read\":0,\"cache_write_5m\":0,\"cache_write_1h\":0}}}}\n\ndata: [DONE]",
+  "usage": {},
+  "max_tokens": 4194304,
+  "ts": "2026-12-11T21:44:09.503194Z",
+  "session_header": "ses_ulwprobe"
+}

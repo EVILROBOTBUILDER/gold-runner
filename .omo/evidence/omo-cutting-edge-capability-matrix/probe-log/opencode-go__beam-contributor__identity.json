@@ -1,0 +1,13 @@
+{
+  "provider": "opencode-go",
+  "model": "beam-contributor",
+  "territory": "identity",
+  "status": 200,
+  "verdict": "pass",
+  "latency_ms": 167.3,
+  "evidence": "GET https://opencode.ai/inference/go/v1/models -> HTTP 200; model beam-contributor present in listing of 4 ids: [REDACTED], beam-contributor, subq-savant-1.4-free, muse-ember-1.1-free",
+  "usage": {},
+  "max_tokens": 131072,
+  "ts": "2026-12-11T21:43:54.095336Z",
+  "session_header": "ses_ulwprobe"
+}
