@@ -18,3 +18,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Check at 12:56Z
 - Heartbeat 11 logged at 12:54:35Z; all probe values 200; cadence unchanged.
+
+## Unit check 13:01Z
+- Failed units unchanged: fleet-morning-gate, fleet-truth-hourly, hindsight-watch — all recorded as deterministic/gated in gates-ledger.md. Heartbeat count 11.
