@@ -13,3 +13,7 @@ No paid MCP calls; no key values in this report.
 
 ## Closure (M1=a)
 - Stale OpenCode env wrapper removed from OmO MCP postgres config; exact dbhub TOML config verified; JSON parse PASS; no process orphan from the probe; no credential rotation. Owner/date for any future credential change remains Chair/Mark.
+
+## Final MCP cleanup (09:20Z)
+- Removed dead github-official, jev, and stale Hindsight auth header from OmO MCP after Swan G1=a and read-only checks. Remaining OmO servers: 13, all with resolvable commands/URLs; gateway claw MCP registry unchanged (5 servers).
+- `mcp.json` JSON parse PASS; no removed-OpenCode paths; `validate-omo-config.py --check-live` PASS. No credential rotation.
