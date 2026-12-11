@@ -30,3 +30,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Inbox check 14:05Z
 - No new files in `hive/comms/inbox-robin` since 07:20Z; no unhandled fleet message.
+
+## Check at 14:43Z
+- User journal clean since 14:00 (0 errors). Awaiting final two heartbeats and Swan check-in before closure.
