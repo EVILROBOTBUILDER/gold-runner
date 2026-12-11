@@ -130,7 +130,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `feat(probe): add the omo capability probe harness`
   Recommended task executor category: unspecified-high — one script every later probe depends on, needs care
 
-- [ ] 2. Probe every free model (text, tools, reasoning, identity)
+- [x] 2. Probe every free model (text, tools, reasoning, identity)
   What to do / Must NOT do: run the harness across every `cost.output == 0` model in `opencode-go`, `opencode-go-botspace`, `opencode-go-default`, `opencode-botspace`, `opencode` (Zen) and `openrouter`-free, territories `text`, `tools`, `reasoning`, `stream`, `identity`. A tools probe must require an actual `tool_calls` array in the response (not a prose mention); a stream probe requires two or more SSE chunks plus a terminator. Must NOT include paid models in this batch.
   Closes: GAP-3
   Parallelization: Wave 1 | Blocked by: 1 | Blocks: 7
@@ -140,7 +140,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): free-model capability rows`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 3. Probe the paid models inside the Chair's envelope
+- [x] 3. Probe the paid models inside the Chair's envelope
   What to do / Must NOT do: same harness for `deepseek-v4.1-flash`, `hy4-flash`, `mimo-v2.6-flash`, `muse-spark-1.3-contributor`, `claude-haiku-5-5` only (`cost.output <= 0.60`). Each probe is `max_tokens=1`. Must NOT probe `gpt-*`, `luna`, `gemini`, `kimi`, `glm`, `minimax` or anything priced above $0.60.
   Closes: GAP-3
   Parallelization: Wave 1 | Blocked by: 1 | Blocks: 7
@@ -150,7 +150,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): paid-model capability rows within the envelope`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 4. Probe image input for every model that declares it
+- [x] 4. Probe image input for every model that declares it
   What to do / Must NOT do: send a 4x4 PNG whose colour is chosen per run (base64, inline data URL) plus "name the colour" with `max_tokens=4`, matching todo 1's predicate to every model whose catalog `input` includes `image`. Record `pass` only if the HTTP status is 200 and the reply is non-empty; record `fail` when the provider answers "image input is not supported" (llama.cpp's mmproj hint) and `unsupported` for a 400 validation error. Must NOT send large images.
   Closes: GAP-3
   Parallelization: Wave 1 | Blocked by: 1 | Blocks: 7
@@ -160,7 +160,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): image-input capability rows`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 5. Probe the declared context boundary
+- [x] 5. Probe the declared context boundary
   What to do / Must NOT do: for each model with `contextWindow <= 300000`, send one request just under the declared window and one just over it, using a generated filler prompt with `max_tokens=1`; record `pass` when under-declared succeeds and over-declared returns a context error. Skip models whose declared window is 1M and mark them `unverified_ctx` explicitly in `corrections.md`. The QA's regression reference is the *current* measured ceiling: 262144 per slot with two concurrent 120K requests returning 200, and a request above the declared window returning the provider's context error (`reference/gsq-256k-lane-2026-12-11.md`), not the older 131072 figure. The harness enforces a hard per-probe prompt-token ceiling (300000) and records `usage` on every row; at most three models per provider are probed, and the running total is added to `spend.txt`.
   Closes: GAP-3
   Parallelization: Wave 2 | Blocked by: 1, 2 | Blocks: 7
@@ -170,7 +170,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): context-boundary rows`
   Recommended task executor category: deep-low — mechanical, single-file pattern
 
-- [ ] 6. Probe the local lanes
+- [x] 6. Probe the local lanes
   What to do / Must NOT do: run the harness territories `text`, `tools`, `identity` against `llama-factory` models through `http://127.0.0.1:8010/v1` (swap) and `strata-nest` through `http://192.168.1.100:11550/v1`. Record the ~60K child baseline and the per-slot ceiling as notes, not failures. Must NOT load a second model or restart any lane.
   Closes: GAP-3
   Parallelization: Wave 1 | Blocked by: 1 | Blocks: 7
@@ -180,7 +180,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): local lane capability rows`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 7. Merge the rows into one matrix and one CSV
+- [x] 7. Merge the rows into one matrix and one CSV
   What to do / Must NOT do: merge every `probe-log/*.json` into `matrix-before.json` and `matrix-before.csv` (columns: provider, model, territory, verdict, evidence, latency_ms), compute per-model status (`CERTIFIED`, `PARTIAL`, `UNVERIFIED`), and list every catalog mismatch (declared vs measured) in `corrections.md`. Must NOT edit `models.json` here.
   Closes: GAP-3, GAP-4
   Parallelization: Wave 2 | Blocked by: 2,3,4,5,6 | Blocks: 8,9,10
@@ -190,7 +190,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `feat(probe): merged capability matrix`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 8. Correct the catalog where measurement disagrees
+- [x] 8. Correct the catalog where measurement disagrees
   What to do / Must NOT do: apply only the `corrections.md` rows to `/home/mark/projects/omo-harness-config/agent/models.json` (input arrays, reasoning flags, contextWindow, maxTokens), run the validator, commit. Must NOT sync live (todo 11 is the single sync point), Must NOT change cost fields, add models, or touch `omo.jsonc` here.
   Closes: GAP-3, IS-3
   Parallelization: Wave 3 | Blocked by: 7 | Blocks: 11
@@ -200,7 +200,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `fix(catalog): align declared capabilities with measured probes`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 9. Re-spread every chain from the matrix
+- [x] 9. Re-spread every chain from the matrix
   What to do / Must NOT do: rewrite `omo.jsonc` chains so that (a) no model is primary on more than 25% of chain primaries, (b) a category's fallback ladder never repeats the same provider twice in a row, (c) a model that failed a territory is not primary for a category that needs it (tools-less model never leads a tool-heavy category), (d) `quick` keeps the Chair's free-lineup rule, (e) local models are eligible only where they passed and never lead a fan-out category. Must NOT add savant or spark to any `fallback_models` tail (they poison mid-session takeover), and Must NOT invent a category.
   Closes: GAP-2, IS-2, IS-5
   Parallelization: Wave 4 | Blocked by: 7 | Blocks: 11
@@ -210,7 +210,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `feat(routing): measured spread with a 25% share cap`
   Recommended task executor category: deep-high — mechanical, single-file pattern
 
-- [ ] 10. Make the validator enforce the new rules
+- [x] 10. Make the validator enforce the new rules
   What to do / Must NOT do: extend `validate-omo-config.py` with (a) a share-cap check on chain primaries, (b) a "no savant/spark in fallback tails" check, (c) a "primary capability matches the category's declared need" table (e.g. a category flagged as needing tools must not lead with a `tools-less` model). Must NOT weaken an existing check; Must NOT require network access.
   Closes: IS-2, IS-5, GAP-2
   Parallelization: Wave 4 | Blocked by: 7 | Blocks: 11
@@ -220,7 +220,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `feat(validator): share cap and capability gates`
   Recommended task executor category: unspecified-high — validator change with negative tests
 
-- [ ] 11. Sync live and prove it
+- [x] 11. Sync live and prove it
   What to do / Must NOT do: copy `omo.jsonc`, `agent/models.json` (and `agent/mcp.json` if touched) to `~/.omo`, run `--check-live`, then watch `~/.omo/agent/logs/config-reload.log` until a `reload_completed` event appears with zero `validation_rejected` lines since the copy (the README sync procedure). Must NOT restart the harness here; spawn behaviour is proven in todo 18.
   Closes: IS-3, GAP-2
   Parallelization: Wave 5 | Blocked by: 8,9,10 | Blocks: 12
@@ -230,7 +230,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `chore(config): sync the measured routing live`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 12. Upgrade to the newest release
+- [x] 12. Upgrade to the newest release
   What to do / Must NOT do: write `pre-install-manifest.txt` (sha256 of `~/.omo/omo.jsonc`, `agent/models.json`, `agent/settings.json`, `agent/mcp.json` plus `omo --version`), record `omo update --dry-run`'s newest version as the target, run `curl -fsSL https://get.omo.dev/install.sh | bash`, then verify `omo --version` equals that captured target and `omo doctor` PASSes with the plugin-manifest, extension and LSP-daemon lines. Must NOT run any other upgrade path, Must NOT restart unrelated units, and if the installer fails mid-way, stop and report the exact output without attempting a rollback.
   Closes: GAP-1, GAP-7, IS-4, IS-8
   Parallelization: Wave 6 | Blocked by: 11 | Blocks: 13
@@ -240,7 +240,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: N (runtime state, not repo) | evidence only
   Recommended task executor category: deep-high — mechanical, single-file pattern
 
-- [ ] 13. Re-run the same matrix on the new release
+- [x] 13. Re-run the same matrix on the new release
   What to do / Must NOT do: rerun todos 2–6's command set unchanged, writing `matrix-after.json`/`.csv`. Must NOT change the harness to make results pass; if a probe needs a fix, record it as a finding and rerun both sides.
   Closes: IS-6, GAP-5, GAP-8, IS-9
   Parallelization: Wave 7 | Blocked by: 12 | Blocks: 14
@@ -250,7 +250,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `test(probe): post-upgrade matrix`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 14. Diff the two matrices
+- [x] 14. Diff the two matrices
   What to do / Must NOT do: produce `diff.md` listing per model and territory: unchanged, improved, regressed, newly missing. Must NOT soften a regression into a note; a regression is a routing input.
   Closes: IS-6, GAP-5
   Parallelization: Wave 8 | Blocked by: 7,13 | Blocks: 15,17
@@ -260,7 +260,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `docs(probe): before/after capability diff`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 15. Repair routing where the upgrade changed behaviour
+- [x] 15. Repair routing where the upgrade changed behaviour
   What to do / Must NOT do: diff `doctor-models-after.txt` against `route-map.md` to catch ids the new release retired, and demote or repoint any chain primary that no longer resolves; if nothing regressed, record `no repair needed` with the diff hash. Must NOT re-spread everything again. Must NOT re-spread everything again.
   Closes: IS-5, IS-9
   Parallelization: Wave 8 | Blocked by: 14 | Blocks: 17
@@ -270,7 +270,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `fix(routing): demote regressed models after the upgrade`
   Recommended task executor category: unspecified-low — small conditional repair
 
-- [ ] 16. Record the six unproven MCP servers
+- [x] 16. Record the six unproven MCP servers
   What to do / Must NOT do: probe each with one JSON-RPC `initialize` (`ssh`, `playwright`, `filesystem`, `git`, `opencode_console`, `hindsight-bench`) and record READY or the exact failure. Must NOT install, repair, or restart anything.
   Closes: GAP-6
   Parallelization: Wave 7 | Blocked by: 12 | Blocks: 17
@@ -280,7 +280,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `docs(mcp): measured server status`
   Recommended task executor category: quick — mechanical, single-file pattern
 
-- [ ] 17. Write the matrix report and the routing rationale
+- [x] 17. Write the matrix report and the routing rationale
   What to do / Must NOT do: write `.omo/evidence/omo-cutting-edge-capability-matrix/REPORT.md` with: version before/after, the per-model table (verdict per territory), the corrections applied, the route map with each chain's justification citing a matrix row, the diff summary, the MCP status, and an explicit UNVERIFIED list. Must NOT claim a capability without citing the row.
   Closes: IS-1, IS-6
   Parallelization: Wave 8 | Blocked by: 14,15,16 | Blocks: 18
