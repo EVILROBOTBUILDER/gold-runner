@@ -26,7 +26,7 @@ except Exception as e:
 PYIN
 )
   if [ -f "$MASS/waves/baseline/baseline-matrix.md" ]; then
-    last=$(tail -n 2 "$MASS/waves/baseline/baseline-matrix.md" | tr '\n' ' ' | cut -c1-180)
+    last=$(head -n 1 "$MASS/waves/baseline/baseline-matrix.md" | cut -c1-180)
   elif [ -f "$MASS/heartbeat.jsonl" ]; then
     last=$(tail -n 1 "$MASS/heartbeat.jsonl" | cut -c1-180)
   else

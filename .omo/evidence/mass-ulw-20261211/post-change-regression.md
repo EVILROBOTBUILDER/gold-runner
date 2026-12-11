@@ -16,3 +16,6 @@ No new defect found. Watch for the final `reload_completed` event from the confi
 ## Continuity events
 - 2026-12-11T07:54:31Z first 30-min audit heartbeat: gateway=200 dam=200 nest=200 web=200.
 - Config-reload watcher logged `change_detected` at 07:55:23Z, `reload_requested` 07:56:34Z, and `reload_completed` 2026-12-11T08:00:34Z (durationMs=2673); no `validation_rejected` after 07:35Z.
+
+## 08:26Z check
+- Heartbeats: 2 (07:54, 08:24), all 200. Provider errors since 08:00Z: 0. Failed units: only `fleet-truth-hourly.service` and `hindsight-watch.service`, both red solely on Chair-gated `xerj-backup`; no new failure.
