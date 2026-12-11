@@ -1,0 +1,14 @@
+## R10 (delta) always-on npx-cache gate — 2026-12-11
+
+Command (in `/home/mark/projects/omo-harness-config`):
+
+    1. python3 validate-omo-config.py                       -> PASS (1 known auth warning)
+    2. strip env.npm_config_cache from mcpServers.filesystem in agent/mcp.json
+       python3 validate-omo-config.py                       -> FAIL
+         - mcp server filesystem runs npx without npm_config_cache (EROFS in spawned sessions)
+    3. restore agent/mcp.json
+       python3 validate-omo-config.py                       -> PASS (1 known auth warning)
+    4. python3 validate-omo-config.py --check-live           -> PASS (repo == live)
+
+Observed: the plain (pre-commit) path now catches a stripped cache before commit;
+exit 1 on the negative case, exit 0 after restore. Commit e7af75b.
