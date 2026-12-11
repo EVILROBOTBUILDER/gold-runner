@@ -33,3 +33,6 @@ Final C4 verification remains due at 8h closure.
 
 ## Check at 14:43Z
 - User journal clean since 14:00 (0 errors). Awaiting final two heartbeats and Swan check-in before closure.
+
+## Check 2026-12-11T15:07:48.298943+00:00
+- Heartbeats 15, max gap 30.02 min; Swan prompts 20, OK 20, fallback=false 20.
