@@ -22,3 +22,6 @@
 
 ## Check 2026-12-11T11:20:47.350799+00:00
 - Elapsed 237.5 min; remaining 242.5 min. Heartbeats and Swan check-ins ongoing; no new in-scope defect since last gate review.
+
+## Repo cleanliness 13:10Z
+- Our evidence tree has 0 untracked files; omo-harness-config and fleet clean. bots-fleet has 1 pre-existing tracked WIP (`config/opencode-fleet/keymap.yml`) and skills has 7 pre-existing tracked deletions; none touched by this run.
