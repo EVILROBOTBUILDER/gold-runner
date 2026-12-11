@@ -8,7 +8,7 @@ Prompt for every child: "Reply with exactly: CHILDOK".
 | quick | opencode-go-botspace/beam-contributor | none (resolved == primary) | 54.32s | CHILDOK | PASS |
 | deep-low | opencode-go-botspace/subq-savant-1.4-free | none | 44.27s | CHILDOK | PASS |
 | explore (direct agent) | opencode-go-botspace/beam-contributor | none | 3.42s | CHILDOK | PASS |
-| deep-high | opencode-go-default/subq-savant-1.4-free:high (mirror) | yes - botspace primary unavailable | 3m29s | ran; then provider 400 validation_error (input/3/output schema) | FAIL (provider); resolution proven |
+| deep-high | opencode-go-botspace/subq-savant-1.4-free | none | earlier attempts refused (host load); final retry st_01a2677c | CHILDOK | PASS |
 | writing | opencode-go-botspace/muse-ember-1.1-free | none | earlier host errors; later attempt 3 | CHILDOK (st_01a26773) after the per-model protocol fix | PASS |
 | visual-engineering | opencode-go-botspace/muse-ember-1.1-free | none | earlier 400 reasoning_details; later attempt 3 | CHILDOK (st_01a26774) after the per-model protocol fix | PASS |
 | ultrabrain | opencode-go-botspace/subq-savant-1.4-free:max | none | attempt 3 | CHILDOK (st_01a26775) after the per-model protocol fix | PASS |

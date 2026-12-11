@@ -1,0 +1,141 @@
+{
+ "slug": "lighttrail",
+ "name": "lighttrail",
+ "url": "http://127.0.0.1:5204/",
+ "started_at": "2026-12-11T17:03:00+00:00",
+ "duration_s": 8.0,
+ "timeout_s": 20.0,
+ "console": [],
+ "page_errors": [],
+ "failed_responses": [],
+ "load_error": null,
+ "verdict": "PASS",
+ "notes": [],
+ "title_state": {
+  "title": "Light Trail \u2014 Original Arcade Duel",
+  "text": "AN ORIGINAL-CODE ARCADE HOMAGE\n\nLIGHT TRAIL\n\nTwo runners. One arena. Leave a wall of light behind you and make the other rider hit it. Five round wins takes the match.\n\nVS BOT\nLOCAL DUEL\nWATCH DEMO\nW\nA\nS\nD\nP1 turn \u00a0\u00b7\u00a0\n\u2190\n\u2191\n\u2193\n\u2192\nP2 turn\n90\u00b0 turns only \u00a0\u00b7\u00a0\nP\npause \u00a0\u00b7\u00a0\nM\nmute \u00a0\u00b7\u00a0\nENTER\nrestart\nTouch: tap the left half to bank left, right half to bank right (P1)\n\nCABINET RECORD \u2014 BOT 0-0 \u00b7 DUEL 0-0",
+  "buttons": [
+   "\u266a",
+   "II",
+   "VS BOT",
+   "LOCAL DUEL",
+   "WATCH DEMO",
+   "RESUME",
+   "REMATCH",
+   "TITLE"
+  ]
+ },
+ "overflow_title": {
+  "innerWidth": 390,
+  "docScrollW": 390,
+  "bodyScrollW": 390,
+  "overflow": []
+ },
+ "favicon_link": {
+  "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'",
+  "type": "image/svg+xml"
+ },
+ "shot_title": {
+  "bytes": 659845,
+  "sha256": "23569be0aec55e1051f5a4215e7695c8951600bc76a2c5696681bc911d22ddd9",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 4055,
+  "mean_luma_small": 30.7,
+  "std_luma_small": 45.88
+ },
+ "start_info": {
+  "via": "touch-tap-button",
+  "button": {
+   "x": 104.3828125,
+   "y": 491.4375,
+   "text": "vs bot",
+   "w": 116.671875,
+   "h": 47.625,
+   "reachable": true
+  },
+  "touch_reachable": true
+ },
+ "state_after_start": {
+  "title": "Light Trail \u2014 Original Arcade Duel",
+  "text": "CYAN RUNNER\n0\nROUND 2\nSPEED 11.2 \u00b7 FIRST TO 5\nROSE RUNNER\n2\n\u266a\nII\nROSE RUNNER TAKES ROUND\n\n0 \u2014 2 \u00b7 NEXT ROUND 3\n\nTAP LEFT / RIGHT TO TURN",
+  "buttons": [
+   "\u266a",
+   "II",
+   "VS BOT",
+   "LOCAL DUEL",
+   "WATCH DEMO",
+   "RESUME",
+   "REMATCH",
+   "TITLE"
+  ]
+ },
+ "state_mid": {
+  "title": "Light Trail \u2014 Original Arcade Duel",
+  "text": "CYAN RUNNER\n0\nROUND 4\nSPEED 12.4 \u00b7 FIRST TO 5\nROSE RUNNER\n3\n\u266a\nII\nROUND 4\n\nFIRST TO FIVE\n\nTAP LEFT / RIGHT TO TURN",
+  "buttons": [
+   "\u266a",
+   "II",
+   "VS BOT",
+   "LOCAL DUEL",
+   "WATCH DEMO",
+   "RESUME",
+   "REMATCH",
+   "TITLE"
+  ]
+ },
+ "state_end": {
+  "title": "Light Trail \u2014 Original Arcade Duel",
+  "text": "MATCH COMPLETE\n\nROSE RUNNER WINS\nCYAN\n0\nROSE\n5\nREMATCH\nTITLE\n\nCABINET RECORD \u2014 BOT 0-1 \u00b7 DUEL 0-0",
+  "buttons": [
+   "\u266a",
+   "II",
+   "VS BOT",
+   "LOCAL DUEL",
+   "WATCH DEMO",
+   "RESUME",
+   "REMATCH",
+   "TITLE"
+  ]
+ },
+ "overflow_end": {
+  "innerWidth": 390,
+  "docScrollW": 390,
+  "bodyScrollW": 390,
+  "overflow": []
+ },
+ "shot_mid": {
+  "bytes": 496310,
+  "sha256": "db0045b54ab62841c3c0bae1a8394ec0d555872a65cbfe47bfcff3bc8cd09bf8",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 1788,
+  "mean_luma_small": 23.9,
+  "std_luma_small": 38.67
+ },
+ "shot_end": {
+  "bytes": 200427,
+  "sha256": "4d5574607e39bb881b4bcb5c2dc7a95d1a7937bdf42a135cf93caabcb32f3a7e",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 1903,
+  "mean_luma_small": 21.3,
+  "std_luma_small": 43.28
+ },
+ "diff_title_end": 0.3513,
+ "diff_mid_end": 0.2787,
+ "diff_title_mid": 0.346,
+ "failed_responses_real": [],
+ "elapsed_s": 15.63,
+ "dom_changed_title_end": true,
+ "finished_at": "2026-12-11T17:03:16+00:00",
+ "capture_title": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-lighttrail/lighttrail__title.png",
+ "capture_mid": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-lighttrail/lighttrail__mid.png",
+ "capture_end": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-lighttrail/lighttrail__end.png"
+}

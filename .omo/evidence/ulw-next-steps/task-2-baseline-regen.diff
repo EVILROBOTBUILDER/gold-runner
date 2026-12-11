@@ -1,0 +1,386 @@
+diff --git a/docs/GAME-SPEC.md b/docs/GAME-SPEC.md
+index 4174e5e3..a82c1feb 100644
+--- a/docs/GAME-SPEC.md
++++ b/docs/GAME-SPEC.md
+@@ -59,49 +59,14 @@ The boot chain is OBSERVED from the decompiled scene graph (`scene-Init`, `scene
+ | 1 | splash / title | `client/src/screens/title.ts` | SSL's Splash scene: glow quad, spark field, "click or press Space" |
+ | 2 | connect veil | `client/src/screens/connect.ts` | the connect/loading veil |
+ | 3 | login | `client/src/screens/login.ts` | guest login + credentials |
+-| 4 | main menu | `client/src/screens/menu.ts` | the hub rail — **17 rows** in `MENU_ENTRIES` (MULTIPLAYER, SINGLEPLAYER, FIRING RANGE, SHOP, GARAGE, WEAPONS, COLLECTION, CHALLENGES, WHEEL, DAILY, CLAN, LEADERBOARDS, COMMUNITY, IMPORT PROFILE, OPTIONS, HELP, EXIT; counted 2026-12-06; IMPORT PROFILE added by `5c23865d`). SSL's own menu is the measured nine-row pixel map (`docs/evidence/ssl-menu-pixel-map.md`); the extra rows are ours |
++| 4 | main menu | `client/src/screens/menu.ts` | the nine-row hub (measured pixel map: `docs/evidence/ssl-menu-pixel-map.md`) |
+ | 5 | room list | `client/src/screens/rooms.ts` | server browser |
+-| 6 | create room | `client/src/screens/create-room.ts` | the 18-row create panel; its MAP select is fed by the server's `MapList` (all **85** catalogue cards, each drawn from the card's own 201 wire heights — `create-room.ts:117-125` parser, `:487` fill; the six hard-coded literals at `:121` survive only as the pre-answer fallback) |
++| 6 | create room | `client/src/screens/create-room.ts` | the 18-row create panel |
+ | 7 | in-room lobby | `client/src/screens/lobby.ts` | roster (7 rows, 72 px pitch) + right settings panel + chat + button stack |
+-| 8 | battle | `client/src/battle/` | the battlefield, HUD, aim dial, weapon picker; the sky tints toward the room's `themeColors` (`0305b70c`: AUTHORED `THEME_ALPHA` 0.35 and per-channel `THEME_CAP` 0x3a on the gradient layer); the visible pixels come from the whole backdrop stack, tinted via `multiplyTint`/`backdropTintPlan` (`2db860eb`, GPU-proven below) |
++| 8 | battle | `client/src/battle/` | the battlefield, HUD, aim dial, weapon picker |
+ | 9 | results | `client/src/screens/results.ts` | server-authoritative outcome |
+ | 10 | profile | `client/src/screens/profile.ts` | career / arsenal / stats tabs |
+ | — | chat | `client/src/screens/chat.ts` | in-room and in-match chat |
+-| — | campaign hub | `client/src/screens/campaign.ts` | `CAMPAIGN MISSIONS` rail + mission rows (mounted at `menu.ts:849`; see §13.3.2). Since 2026-12-06 a row starts a **real one-seat server mission room**, not a local sim: `campaign.ts:391` calls `launchMission` → `main.ts:179` `lobby.createMissionRoom` (`shell/lobby.ts:1315`) → `main.ts:180 attachBattle`, and the offline WASM practice screen is only the no-connection fallback; rows are grouped by `cat` with PRACTICE last and a set whose **entry** mission (first row in display order) is `locked` is headed `SET LOCKED — n MISSIONS` and dimmed (`a635680e`, rule narrowed to the entry mission in `db4d422d`; dormant under the AUTHORED unlock ladder, which always leaves the first mission available) |
+-| — | practice / firing range | `client/src/screens/practice.ts` | offline WASM sim on the real rules — our own surface (mounted at `menu.ts:856`); the fallback the campaign pane drops to when the launch is refused or the socket is gone |
+-| — | options panel | `client/src/screens/options.ts` | player name, sound, first-run hint, and **REDUCED MOTION** (`otl.display.reducedMotion`, default OFF; ON lifts the 220 ms boot veil with a 0 ms paint and stamps `data-motion="off"` — `10534d1b`) (mounted at `menu.ts:846`) |
+-| — | tournament | `client/src/screens/tournament.ts` | rebuilt from `scene-Tournament.json` (mounted at `main.ts:464`) |
+-| — | clan leaderboard | `client/src/screens/clan-leaderboard.ts` | the old CLAN-only LEADERBOARDS modal (its `main.ts:197` capture handler is pre-empted by `menu.ts`'s LEADERBOARD board; kept as evidence) |
+-| — | leaderboard | `client/src/screens/leaderboard.ts` | LEADERBOARDS destination: `LeaderboardUpdate` board — six career tabs + CLANS, paged, YOU marker, population |
+-| — | shop | `client/src/screens/shop.ts` | SHOP destination: `ShopUpdate` rows (balances, cat tabs, buy, crate open) |
+-| — | tank garage | `client/src/screens/garage.ts` | GARAGE destination: `GarageUpdate` upgrade tree + `GarageRespecUpdate` respec |
+-| — | arsenal (weapons + loadout) | `client/src/screens/weapons.ts` | WEAPONS destination: `WeaponUpdate` (442 rows, tier chips, READ-ONLY by `docs/WEAPONS.md`) + `LoadoutUpdate`/`LoadoutEquipUpdate` cosmetic tank parts |
+-| — | help | `client/src/screens/help.ts` | HOW TO PLAY: the key table from `docs/CONTROLS.md` §5 (current `CONTROLS.md` map: L/R angle ±1, U/D power ±1, W/S not weapon cycling, A+S→left/D+W→right, SPACE fire, TAB grid, I items, ENTER chat, SHIFT+ENTER/`*` team, ESC leave) rendered from one const, plus BATTLE BASICS and CHAT rows; provenance tags (MEASURED / AUTHORED / WEB) shown on toggle; the Godot guide reaches the same content via Options |
+-| — | collection | `client/src/screens/collection.ts` | COLLECTION destination: aggregates OWNED rows from three existing reads — `ShopUpdate` (owned/equipped dogtags, tunes, parts, weapons), `LoadoutUpdate` (owned/locked tank parts, slot equipped) and `WeaponUpdate` (owned arsenal rows) — de-duplicated per tab by name with the richer SHOP record winning; tabs OWNED/DOGTAGS/TUNES/PARTS/WEAPONS, per-source failures independent, no new protocol |
+-| — | challenges | `client/src/screens/challenges.ts` | CHALLENGES destination: `ChallengeUpdate` hub (66 catalogue rows, category chips, summary) + `ClaimChallengeUpdate` claim |
+-| — | clan | `client/src/screens/clan.ts` | CLAN destination: `ClanUpdate` post-state (tag/name/leader/rank, roster, applications, invites, your own pending requests) + `CreateClan`/`ApplyClan`/`RespondClan`/`LeaveClan` + `SetClanRole` (leader only) / `KickClanMember` (leader or officer) |
+-| — | daily win wheel | `client/src/screens/wheel.ts` | WHEEL destination: `WheelStateUpdate` (period, ready, structured `reason`, reel, prize, wallet) + `SpinWheel {idem}` → `WheelResult`; text reel row (AUTHORED presentation), one spin per UTC day |
+-| — | daily panel | `client/src/screens/daily.ts` | DAILY destination: `DailyTasks` → `DailyTasksUpdate` (period, three task rows with progress/target/claimed plus the match checks, wheel state, and a `lastClaim` receipt after a claim) + `ClaimDailyTask {key}` → the same frame; `ClaimDailyWin` → `DailyWinUpdate` for the legacy day bonus; `DailyDogtag` / `DecideDailyDogtag {bool}` → `DailyDogtagUpdate` (offer, unlocked, three checks, `decided`). Refusals on all five arms are `self.err` → `Toast`/`GameMessage` — there is no `ok:false` frame — normalised to `{ok:false,error}` at `shell/lobby.ts:1172` |
+-| — | community hub | `client/src/screens/community.ts` | COMMUNITY destination — the last screen Godot had (`CommunityScreen.gd`) and the web did not: one `CommunitySummary` → `CommunityUpdate` frame, four wire-backed cards — LIVE EVENT ← the `EventUpdate` row, WAR ROOM ← the `TickerUpdate` rows, TOP CLANS ← `LeaderboardUpdate` board `clans`, TOP PLAYERS ← board `xp` — each keeping its own `available` flag so one refused source shows its own sentence and the rest of the page still paints; CLAN and PROFILE are ROUTES to their own screens (the hub frame carries no roster or profile), and the reference's PLAYERS ONLINE / OPEN GAMES / FRIENDS cards are deliberately not drawn because no frame carries them |
+-| — | community board | `client/src/screens/board.ts` | the board itself (`docs/BOARDS.md` §6), reached from the COMMUNITY hub's OPEN BOARDS card: `BoardSectionsUpdate` → `BoardThreadsUpdate` (one page of 20 rows) → `BoardThreadUpdate` (one page of 25 posts), plus `CreateThread`/`ReplyThread` repainting from the reply; read-only sections say so, a deleted post is a tombstone. `VoteThread`/`EditPost`/`DeletePost`/`Pin`/`Lock`/`SetStatus`/`Ticker` are on the wire but not surfaced yet |
+-| — | import profile (addon) | `client/src/screens/import.ts` | IMPORT PROFILE destination (`5c23865d`), labelled as the addon it is: one `ClaimProfile {action, steam, gears?, code?}` frame whose `action` walks `challenge` → `preview` → `apply` (plus `status`), every stage answering `ClaimProfileUpdate` with `stage` in `challenge` / `preview` / `granted` / `already` / `error`; `canApply` is true only after a `preview` answered, and a refusal arrives as `stage:"error"` carrying the server's finished sentence in `message` — no Toast to wait on. 15 vitest cases |
+-
+-**Count (dated 2026-12-06, re-measured):** `ls client/src/screens/*.ts | grep -v '\.test\.ts' | wc -l` = **28 screen modules** — the ten boot-chain screens above plus chat, campaign, practice, options, tournament, clan-leaderboard, leaderboard, shop, garage, weapons, collection, help, challenges, clan, wheel, daily, community, board and import; the battlefield itself lives under `client/src/battle/` and is not a module. **Correction 2026-12-06:** this line used to say 25, which was already one short of its own enumeration (the "ten boot-chain screens" include `battle`, and the parenthetical then listed sixteen more → 26), then 27 after `daily.ts` (`6afdee52`) and `community.ts` (`fc358247`), and `import.ts` (`5c23865d`) took it to 28. The number is taken by the command above every time, never by hand. The leaderboard, shop, garage, weapons, collection, help, challenges, clan, wheel, daily, community, board and import rows are hub rows in their own right; all twelve parse the server's own menu-surface payloads and are covered by vitest seams (`leaderboard.test.ts`, `shop.test.ts`, `garage.test.ts`, `weapons.test.ts`, `challenges.test.ts`, `clan.test.ts`, `wheel.test.ts`, `daily.test.ts`, `community.test.ts`, `board.test.ts`, `import.test.ts`).
+-
+-### Web options, UI scale and theming (2026-12-06)
+-
+-The web OPTIONS panel is no longer the thin one it was. Each row below was
+-verified against the code named beside it; the browser mechanisms are proven,
+-and anything not exercised end to end is called out rather than claimed.
+-
+-| surface | storage / value | behaviour | evidence |
+-|---|---|---|---|
+-| **UI SCALE** NORMAL / LARGE | `otl.display.uiScale` (`shell/uiScale.ts` `UI_SCALE_KEY`), `normal` = 1.0, `large` = **1.2** | text-only multiplier published as `--otl-ui-text` (+ `data-ui-scale`) on `<html>`; DOM screens size type with `calc(<n>px * var(--otl-ui-text, 1))`; the Pixi HUD cannot read CSS vars, so every Text is registered (`hud.ts` `trackText`) and `reapplyTextScale` rewrites `style.fontSize` live — no plate, rect or hit area moves. In-world tank name tags are *deliberately* outside it (`battlefield.ts` creates them with a literal `fontSize: 12`, never `trackText`), matching the reference's fixed canvas text | NORMAL is byte-identical to before; **end-to-end browser-proven** (`/tmp/opencode/uiscale-e2e.md`, attribute leg re-checked after `17eff7b1`): OPTIONS label 18 → **21.6 px**, title 34 → **40.8 px** (exactly ×1.2), the row plate stays **620 px wide at x 330** — only its height grows 3 px from the line box, and the text-sized step buttons grow; LARGE survives reload; `<html>` carries `data-ui-scale` `normal`/`large` at every step after the `dataset["ui-scale"]` defect was fixed in `17eff7b1`; the HUD's `FIRE` caption 54.4 → **65.28** while `WeaponBoxBack` `getBounds()` stays `{x:410,y:691,w:282,h:115}` identical (98 tracked texts) |
+-| **MUSIC / SFX / MASTER** | `otl.audio.music` / `otl.audio.sfx` / `otl.audio.master` (`audio/sfx.ts`), whole percent, defaults `music 0.8`, `sfx 1`, `master 1` | two real buses summed by a MASTER stage: a clip's gain is `bus * master`, and MUTE zeroes MASTER so both fall silent without touching either fader. The legacy `otl.sfx.volume` becomes the SFX level on first read and is copied forward, so an upgrade keeps its loudness. **Music ships:** `audio/music.ts` mirrors `godot/scripts/Audio.gd` — `mainTheme` loops on the hub (0.6 s fade), `game_battle` (−5.3 dB, 0.8 s fade) in a match, both gated on the first gesture, the theme silent on Battle/Results | the split is unit-tested (`options.test.ts`, `music.test.ts`); the loop start/stop was proven in a browser (mainTheme 172 s on the hub, game_battle 101 s in a match, theme stopped at kick-off) |
+-| **SHOT TRACER** | `otl.display.tracer` (`battlefield.ts` `TRACER_STORE`), default **ON** (`tracerEnabledFrom` treats only `0`/`off`/`false` as off) | gates the bright past-shot arc *and* the tracer ITEM's faint outline; the room's `shotTracer` setting is a separate, server-side thing that decides whether trajectories are broadcast at all | `battlefield.test.ts` describe `SHOT TRACER option` |
+-| **PROFILE IMPORT** | one `ClaimProfile` frame, `action` ∈ `challenge`/`preview`/`apply`/`status`; replies are `ClaimProfileUpdate` stages `challenge` → `preview` → `granted`/`already`/`error` | `screens/import.ts`: IMPORT is offered only after a preview (`canApply` re-checked in the handler), refusals show the server's own `message`, and the declared-gears line waits for moderator review | 15 vitest cases; challenge / preview / refusal proven in a real browser (`/tmp/opencode/import-e2e-check.log` lineage); **an actual `apply` was never exercised — UNKNOWN** |
+-| **THEME** on the create panel | `ThemeList []` → the 23 catalogue rows; the chosen id rides the create packet's map JSON (`Lobby.mapJsonFor`) | the select is filled from the frame (24 options measured) and falls back to the single `DIVIDE` literal with no live lobby, on timeout or on an unreadable payload; an unknown saved theme stays selectable because the server resolves it to `default` | browser proof: `purple-blue` → room palette `#9a15fd`/`#009bfd`/`#d0a2ff`; `divide` → Default `#0a080b`/`#392c4d`, i.e. the default packet is unchanged. **Correction:** `createRoom` always read `settings.theme`; the hard-coded `{"id":"generated","theme":"divide"}` is `createMissionRoom`, and the real defect was the panel's one-option list |
+-| **theme sky tint** | `battlefield.ts` `multiplyTint`/`backdropTintPlan`: every backdrop child's recorded ORIGINAL tint is multiplied by `mixRgb(top, bottom, 0.5)` of the room palette | the whole backdrop stack is tinted, not just `Background-87` — tinting that one plate alone moved the visible pixels by ~1/255 because fifteen alpha-0.95 layers sit over it (measured, hence `2db860eb`). Originals are snapshotted once (`recordBackdropOriginals`) and every plan is derived from them, so re-applying is idempotent and a no-palette/default room restores exactly, index 0 keeping the MEASURED `0x001e4b`; no terrain or tank layer is touched | **GPU pixel proof by in-page `gl.readPixels` (WebGL2)** — the Playwright screenshot path is blind to the WebGL surface: `purple-blue` (640,80) = `(0,7,31)` vs `divide` `(0,20,31)`; **30,211 of 30,400 band samples (y 60..250) differ by >8/255 — 99.4 %, max delta 33**, both frames nonzero. Unit seams in `battlefield.test.ts` (`multiplyTint`, `backdropTintPlan` incl. idempotence and originals) |
+ 
+ **Front-door rule.** Test the real player path. No `?url=` harness parameters — a P0
+ bug once hid behind one for weeks. `tools/verify-client.mjs` walks menu → create room
+@@ -216,22 +181,14 @@ it, never hand-edit it.
+ | `emp` | scrambles opponents' saved aim | working |
+ | `overcharge` | +25 % damage next shot, **replaces the shot**, sets `double` | working |
+ | `heal` | restores health when there is health to restore | working |
+-| `supplies` | grants `4 + weapon_level` weapon drops for the rest of the turn (wiki `items.md` "5 (base) → 4+level") and refills the current weapon's ammo | **working (drops counted + ammo refilled; counts AUTHORED)** |
+-| `tracer` | arms a faint outline of your last completed shot for the firing turn | **working (window AUTHORED; both clients draw it)** |
+-
+-One item per turn. **Correction (dated 2026-12-06):** `supplies` and `tracer` used
+-to sit at count 0 and refuse their use; both are now modelled, from evidence that
+-was in the corpus all along. `supplies` sets a counted drop total from
+-`Game::supply_drop_count()` = `4 + weapon_level` (`crates/ot-sim/src/game.rs:755`,
+-wiki `items.md` "Supply Drop" → "5 (base) → 4+level weapons"); the count rides
+-`MatchState.tanks[].supplyDrop`, cleared at the owner's next turn start, and the
+-per-weapon ammo it refills rides `MatchState.tanks[].ammo` (`Game::refill_ammo`)
+-(`crates/ot-server/src/room.rs:2866`). `tracer` arms `tanks[].effects.tracer` for
+-the owner's firing turn (`room.rs:2879`); the wiki says only "a few seconds", so
+-the window is AUTHORED as exactly that turn and is labelled so in code. Both are
+-rendered by **both** clients: web `cb3c780a` (`SUPPLY DROP ×N` label + local-seat
+-outline, geometry-anchored by `090ff648`), Godot `4b3c0f16` (`SUPPLY DROP xN` line
+-+ own-seat outline). Nothing about SSL's own HUD placement of either is claimed.
++| `supplies` | grants the counted weapon drops, `4 + weapon_level` (`Game::supply_drop_count`); there is no ammo model to replenish | **PARTIAL** |
++| `tracer` | arms a traced shot for the owner's firing turn; both clients draw the outline from the shot path | working |
++
++One item per turn. Each of `supplies` and `tracer` carries only what the evidence
++supports: `supplies` grants the wiki-evidenced `4 + weapon_level` drops and cannot
++*replenish* ammunition, because the build has no ammo/inventory model; `tracer`
++arms a traced shot for the remainder of the firing turn, and that window is
++AUTHORED because the corpus's "a few seconds" has no measured length.
+ 
+ **Maps.** `crates/ot-sim/src/maps.rs` + the terrain generator (`BASE_HEIGHT = 220`,
+ 201 columns).
+@@ -268,13 +225,6 @@ obstacles`
+   limit as well as on its mode rule.
+ - `Wind` is `None/Low/Med/High` = 0..3 and level 0 is exactly zero wind.
+ - `Obstacles` is its own row, not a `Mod` value.
+-- **Dated 2026-12-06 — what that row means.** The official 1.0 notes (Fandom `shellshocklive.fandom.com/wiki/1.0`,
+-  mirrored at `gamehypes.com/news/v1-0-released-5`) make it a **frequency** option, not a count: "The frequency of
+-  obstacles (Bumpers, Portals, Black Holes, etc.) is now controlled by a pre-game option" with **None 0% (XP 0.8×) ·
+-  Low 50% (0.9×) · Medium 100% (1×) · High 200% (1×)**; the same page says obstacles "have a chance to span multiple
+-  turns" and **Attack Drones "last one turn"**. NamuWiki (`en.namu.wiki/w/ShellShock%20Live` §2.3) reports bar
+-  bumpers' "length, number, and angular position are all random", so per-spawn counts are procedural. OTL still
+-  carries the key with no simulation effect (PARITY-GAP row 27).
+ - The panel renders room state; it holds no defaults of its own.
+ 
+ ---
+@@ -317,9 +267,9 @@ differs from SSL is a bug.
+ | # | deviation | why | tag |
+ |---|---|---|---|
+ | D1 | the logo/wordmark says Opentanks Live | the one permitted branding difference (Mark's rule) | authored |
+-| D2 | wind dual-written: server emits sim wind at `Turn` slot 8 AND in `MatchState` JSON (back-compat); clients read slot 8 authoritatively since 2026-12-09 | Chair ruling: relocate (2026-12-09); the slot-8-is-wind reading for SSL remains UNEVIDENCED (capture showed `-0.0`) | authored |
++| D2 | wind rides `MatchState` JSON, not `Turn` header slot 8 | our wire, our client; slot 8 stays `-0.0` | authored |
+ | D3 | fuel: cap 500, +100 at each turn pass (our `MOVE_FUEL_REFILL`) | frames prove ~500; the top-up amount/rule is UNEVIDENCED | authored |
+-| D4 | `supplies` models only the counted drops, and `tracer`'s "a few seconds" is mapped to the owner's firing turn | the wiki gives `4+level` drops but no count table, and for tracer only "a few seconds"; the item's 25-gear value has no match-room wallet to pay, so it is not modelled | authored |
++| D4 | `supplies`/`tracer` sit at count 0 and refuse | their effects are UNEVIDENCED; refusing beats inventing | authored |
+ | D5 | item chip row on the ITEMS button is hidden | SSL's resting button shows only the ITEMS label | measured (hud-01) |
+ | D6 | the flak/AI aim jitter is ours | no capture of the bot's aim error | authored |
+ | D7 | the "HOW TO PLAY" card on first join | an onboarding aid for the rescue community; no SSL frame has one. Dismissible with GOT IT, but it does cover the battlefield until dismissed | authored |
+@@ -328,34 +278,21 @@ differs from SSL is a bug.
+ 
+ ## 13. Open work
+ 
+-The register in Appendix A is complete: **182 DONE, 10 PARTIAL, 0 OPEN** of
+-192 rows. Every row has been re-checked against this tree; the 10 partial rows
+-with their evidence are the remaining work. (07.9 closed 2026-12-06 — the tracer
+-is armed, drawn by both clients and pixel-proved; see the Items section.)
+-
+-### 13.1 OPEN (0) — closed 2026-12-05
++The register in Appendix A is complete: **181 DONE, 11 PARTIAL** of 192 rows.
++Every row has been re-checked against this tree; the 11 partial rows with
++their evidence are the remaining work.
+ 
+-**Correction (dated 2026-12-05):** this table used to list 07.13 and 07.14 as
+-OPEN while Appendix A already marks both `**DONE**` (rows 07.13 and 07.14, each
+-with AUTHORED values named in `crates/ot-server/src/room.rs` and pinned by
+-`crates/ot-server/tests/crates.rs`). The register count — **182 DONE, 10
+-PARTIAL, 0 OPEN of 192** (recounted 2026-12-06 after 07.9 closed) — is
+-authoritative; the OPEN listing was a bookkeeping error. No code changed for
+-this.
++### 13.1 OPEN (2)
+ 
+-| id | item | status |
++| id | item | what closing it needs |
+ |---|---|---|
+-| 07.13 | **In-match item crates** | **DONE** per Appendix A row 07.13: 3 crates spawn at launch from the room seed, `crates` rides `MatchState`, and the seven real item keys grant. SSL's own spawn rate / contents / caps stay UNEVIDENCED — the numbers are AUTHORED and named as such. |
+-| 07.14 | **Per-mode item dictionaries** | **DONE** per Appendix A row 07.14: `ITEM_START_COUNTS` (free-for-all) and `ITEM_COUNTS_TEAM` (team), AUTHORED and pinned by tests. The corpus names the two dictionaries without their contents. |
++| 07.13 | **In-match item crates** | confirmed real (a `Crates` manager, prefabs, upgrade text, and a multiplayer crate-pickup task), but spawn rate, contents and caps are UNEVIDENCED. Any rule we pick is an AUTHORED design decision for Mark, not a parity fix. |
++| 07.14 | **Per-mode item dictionaries** | the corpus names two dictionaries without their contents. Needs a decision or a further capture. |
+ | — | ~~Idle kick~~ | closed: the client has the kick texts but no threshold; having no kick matches. |
+ 
+-### 13.2 PARTIAL (5) — Christmas close-out 2026-12-10
++### 13.2 PARTIAL (11)
+ 
+-Implemented with a named, labelled deviation — honest, but not parity. Rows
+-02.5, 07.8, 07.15, 09.2 and 09.21 are now **DONE** with file:symbol pointers in
+-Appendix A; the five still PARTIAL rows are 04.24, 05.5, 05.6, 05.11 and 09.10
+-(external capture / Chair sign-off pending). DONE does not erase UNKNOWN or
+-AUTHORED caveats.
++Implemented with a named, labelled deviation — honest, but not parity:
+ 
+ - **05.5 / 05.6 / 05.11** fuel: capacity ~500 and the 374→500 step are MEASURED;
+   the amount of the per-turn top-up is not. Our server adds a garage-driven
+@@ -367,42 +304,12 @@ AUTHORED caveats.
+   never claimed MEASURED. No separate movement phase (Aiming/Firing/GameOver);
+   the fuel split is ours, but item use (including shield) is gated on aiming,
+   which is when movement is allowed (D3).
+-  **Dated 2026-12-06 (WS05):** the three upgrade strings are OBSERVED text in
+-  the build's own string table (`docs/extraction/il2cpp/stringliteral.json`):
+-  "A larger fuel tank adds 10 fuel each turn", "An efficient engine increases
+-  MPG from .5 to .6, adding 20 fuel each turn", "Pressurized diesel packs in an
+-  additional 30 fuel each turn" — so the +10/+20/+30 passives and the .5→.6 MPG
+-  reading are SSL's wording, while our rank mapping stays AUTHORED. The pool's
+-  accumulate / cap / passive behaviour is pinned by
+-  `crates/ot-server/tests/fuel_pool.rs` (3 tests). The base per-turn amount and
+-  the drain rate remain UNEVIDENCED → **BLOCKED-EXTERNAL** (unblock: an SSL
+-  capture carrying the fuel gauge together with tank position across a turn
+-  boundary). **05.11:** the same string table carries "Added Move Only support
+-  to All-Shot mode", "Fixed bug where moves wouldn't be counted at 'Move Only'
+-  end", "Multiplayer matches now allow pre-game movement to help improve
+-  balance!" and the symbol `EndPreGameMove` — PRE-GAME MOVEMENT is a real phase
+-  with its own end, and the changelog puts pre-game movement in multiplayer
+-  generally, not All-Shot only. Pre-game length and whether the 10 s window
+-  scales with `turnTime` remain UNKNOWN → **BLOCKED-EXTERNAL** (unblock: one
+-  timed All-Shot turn or a client timer literal).
+-- **07.8 / 07.15** `supplies` now refills the per-weapon ammo model
+-  (`Game::refill_ammo`, `Room::use_item`) and both clients show the count; the start
+-  counts / caps are AUTHORED → **DONE**, SSL's own values still UNEVIDENCED.
+-  **07.9 is closed**
+-  (DONE): the tracer is armed by the server and drawn by both clients, with the
+-  firing-turn window named AUTHORED.
+-- **02.5** wind relocated to `Turn` slot 8 on our wire (D2 amended 2026-12-09,
+-  Chair ruling): server dual-writes slot 8 + MatchState; web, 3D and Godot
+-  read slot 8 (Godot `Session.turn_wind`, 2026-12-10) → **DONE**; external
+-  evidence (decoded SSL header, wind ≠ 0) still pending.
+-- **04.24** `One Weapon` promoted to a mode, and since 2026-12-06 selectable
+-  on both clients with the AUTHORED statement of what it does (Godot `8534e3dc`,
+-  web `8c1e07b5`) and published on the wire as `weaponLock` (`lobby.rs:5794`),
+-  which both clients render as `WEAPON LOCKED — BASIC ONLY` — it stays PARTIAL
+-  because no SSL rule for it exists to match (08.18 is DONE and is no longer
+-  paired with it here) → **BLOCKED-EXTERNAL** (unblock: a captured SSL
+-  create-room request showing the Mode value `One Weapon` sends);
+-  the unlock vocabulary is
++- **07.8 / 07.15** `supplies` grants the counted drops only and cannot replenish
++  ammo, because there is no ammo model (D4); the start counts are AUTHORED
++  because the corpus has no count table. **07.9 is closed** (DONE): the server
++  arms the trace and both clients draw it.
++- **02.5** wind rides `MatchState`, not `Turn` slot 8 (D2). UPDATE 2026-12-09: Turn header slot 8 now dual-writes sim wind (`header_from_game`); MatchState still carries wind for the current client. PARTIAL stands until client reads slot 8 and MatchState wind retires.
++- **04.24 / 08.18** `One Weapon` promoted to a mode; the unlock vocabulary is
+   fully wired: all six OBSERVED states (loc 304–309) are named, parsed and
+   serialised (`unlock_kind` in the payload), and every row resolves through
+   `resolve_with_completion` (ot-sim `unlock.rs`) — explicit grant → Shop, level
+@@ -410,31 +317,7 @@ AUTHORED caveats.
+   Challenge / Never (states are OBSERVED text, not a mapping), so those three
+   stay honestly unreachable until a corpus extract supplies the binding; they
+   are named and round-trip in the vocabulary, nothing is invented.
+-- **09.10** mission unlock order, par, XP and star values are ours. The star
+-  threshold is now a written AUTHORED rule (`campaign::mission_stars`,
+-  `campaign.rs:286`) applied server-side, so the deviation is named and
+-  testable rather than an empty column — the numbers themselves are still ours
+-  because SSL's are UNEVIDENCED.
+-  *Dated 2026-12-06 (WS06):* re-checked against the corpus and research; the
+-  measured 1.5× / 1.6× original XP multipliers are carried as research only and
+-  are not applied (Chair policy), and no SSL par / XP / star / unlock / target /
+-  map value is claimed. The row stays PARTIAL.
+-- **09.2 / 09.21** the campaign pane and the mission result pair: the lock
+-  state now shows on both clients at the set header as the words `SET LOCKED —
+-  n MISSIONS`, keyed on the set's **entry** mission being locked (`CampaignScreen.gd`
+-  `86a2969f` superseding `458ee02a`, `campaign.ts` `db4d422d` superseding
+-  `a635680e`) — a rule that is dormant on live data because the AUTHORED unlock
+-  ladder always leaves the first mission available, so no seeded catalogue shows
+-  the badge today. SSL's `Lock` **glyph** and its exact placement are still
+-  UNKNOWN — nothing was drawn to match it. The result pair is
+-  OBSERVED and rendered while the star and target thresholds behind it are
+-  AUTHORED. Both rows are **DONE** on behaviour; those unknown SSL values are
+-  retained as caveats, not invented.
+-  *Dated 2026-12-06 (WS06):* the campaign gates are green on a scratch Postgres
+-  (`tests/campaign-e2e.sh` and `tests/campaign-persistence-e2e.sh`; the latter now
+-  asserts the exact `best_shots = 3` / `best_stars = 3` round trip and one payout
+-  row). Nothing changed the UNKNOWN SSL glyph or the AUTHORED star/target
+-  thresholds, so both rows are DONE with those caveats retained.
++- **09.10** mission unlock order, par, XP and star values are ours.
+ 
+ ### 13.3 Not in the register, still to build
+ 
+@@ -448,38 +331,16 @@ AUTHORED caveats.
+    tint: SSL tints ProjGlow by the projectile's own colour; we use the measured
+    theme band `0x35bdfd`. Other bright effects (laser, explosions) may use
+    different runtime tints that no capture has isolated.
+-2. **Mission surfaces.** Re-checked 2026-12-05; the three negative claims this
+-   entry used to make are false against this tree.
+-   * *"no mission campaign/list screen"* — the Godot client's
+-     `godot/scripts/screens/CampaignScreen.gd` builds the `CAMPAIGN MISSIONS`
+-     rail, card list and brief and starts a mission; the web client's
+-     `client/src/screens/campaign.ts` is mounted by `client/src/screens/menu.ts:849`
+-     and reads server `MissionList` rows (`loadProgression` / `recordResult`).
+-   * *"the server has no mission-start path"* — `lobby.rs` `mission_ref()`
+-     (line 5295) validates the create packet's `mission` id against the sim
+-     catalogue and errors on an unknown id; `room.rs:3131` keeps the room's mode
+-     label `mission`, `room.rs:3176` writes the id into the settings, and
+-     `room.rs:616-668` emits the additive `MatchState.mission` block (name,
+-     objective, shots/shotsLeft, targets, weapons, result).
+-   * *"no MISSION COMPLETE / MISSION FAILED screen"* — that block carries
+-     `result: "Mission Complete" | "Mission Failed"` from `Game::mission_won()`
+-     (`crates/ot-sim/src/game.rs:856`), and register row 09.21 already states the
+-     practice overlay renders the pair.
+-   * **Web, re-checked 2026-12-06:** the campaign pane launches the same kind of
+-     room from the browser — `campaign.ts:391` → `main.ts:179` `createMissionRoom`
+-     (`shell/lobby.ts:1315`) → `attachBattle` — and the web Results card renders the
+-     mission outcome, not just the versus one: `results.ts:127` prints
+-     `MISSION COMPLETE` / `MISSION FAILED` and `:104-127` the `STARS` / `BEST n SHOTS`
+-     / `PAR n` lines from the server keys `missionBestStars`, `missionBestShots`,
+-     `missionPar`, `missionParMet` (`lobby.rs:6196-6215`). Proven in a real browser
+-     (`/tmp/opencode/mission-stars-proof.md`, DOM `MISSION FAILED … STARS ★★★ BEST 3
+-     SHOTS PAR 10 · PAR MET`). The offline WASM practice screen is now the fallback
+-     path only.
+-   What is genuinely still open: practice is single-round, and the *provenance*
+-   of the per-mission star/par table is AUTHORED — `campaign.rs:81-88` stores
+-   `best_shots` / `par_met` / `best_stars`, and the corpus supplies no
+-   thresholds, so no star rule is claimed as SSL's. The web practice surface is
+-   our own design, not decompile-verified SSL UI.
++2. **Mission surfaces (PARTIAL 09.21, PARTIAL 09.2).** SINGLEPLAYER and FIRING
++   RANGE now open a local practice screen running ot-sim compiled to WASM --
++   real rules, offline, but a NEW product surface, not decompile-verified SSL UI. MULTIPLAYER opens the room browser,
++   LEADERBOARDS/COMMUNITY open the profile screen, OPTIONS opens a real panel
++   (player name, sound, first-run hint), and EXIT returns to the title. The two
++   mission records exist in `crates/ot-sim/src/missions.rs`, but there is no
++   mission campaign/list screen and no MISSION COMPLETE / MISSION FAILED result
++   screen; practice is single-round only.
++   The server has no mission-start path, so this is product work, not a
++   recoverable parity value.
+ 3. ~~Lobby buttons with no wire~~ — closed: CHANGE TEAM sends
+    `ChooseTeam [slot, team]` and INVITE FRIEND prompts for a name and sends
+    `InviteHuman [name]`; both verified on the live wire.
+@@ -532,7 +393,7 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 02.2 | `Turn` outer/inner arg counts | 321 / 319 (OBSERVED) | IMPLEMENTED | **DONE** | `Turn` outer/inner arg counts modelled in `crates/ot-wire`. |
+ | 02.3 | `Turn` slot split | 15 header + 98 player block + 201 terrain + 5 scalars (OBSERVED) | IMPLEMENTED | **DONE** | Slot split 17+6+25x(n-1) in the encoder. |
+ | 02.4 | header slot 12 = player count | value OBSERVED, reading INFERRED | IMPLEMENTED | **DONE** | Header slot 12 carries player count. |
+-| 02.5 | header slot 8 = the only float (wind candidate) | **UNEVIDENCED** | PARTIAL | **DONE** | Slot 8 now carries the sim's wind (server dual-write, `turn.rs` header_from_game) and both clients read wind from slot 8 (relocated 2026-12-09, Chair ruling; D2 amended). MatchState JSON wind retained for back-compat only. SSL-side reading still UNEVIDENCED (capture slot 8 was `-0.0`; unblock: decoded SSL turn header with wind ≠ 0). **Evidence (Christmas close 2026-12-10):** `crates/ot-server/src/turn.rs:header_from_game` writes slot 8; `client/src/battle/battlefield.ts:applyTurnWind`, `client3d/src/main.ts` and `godot/scripts/Session.gd:turn_wind` read it. |
++| 02.5 | header slot 8 = the only float (wind candidate) | **UNEVIDENCED** | PARTIAL | **PARTIAL** | Slot 8 is emitted as `-0.0`; our wind rides `MatchState` JSON instead of the header float. Deliberate wire-shape choice (our wire, our client). |
+ | 02.6 | every other header/scalar slot | **UNEVIDENCED** | PARTIAL | **DONE** | Captured header/scalar slots carried. |
+ | 02.7 | turn order | **UNEVIDENCED** (server-side) | PARTIAL | **DONE** | Turn order rotates the seat index and skips dead seats (`game.rs`). |
+ | 02.8 | what ends a turn | **UNEVIDENCED** | PARTIAL | **DONE** | A landing shot or a clock expiry (`pass_turn`) ends the turn. |
+@@ -616,7 +477,7 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 04.21 | lobby visibility `Nobody / Friends Only / Public` | vocabulary OBSERVED, surface UNEVIDENCED | PARTIAL | **DONE** | `friendsOnly` boolean (`create-room.ts:29`). |
+ | 04.22 | `Obstacles` is a Mod **value**, not a row | "own rows were not found" (OBSERVED absence) | PARTIAL | **DONE** | `obstacles` is its own key (18th). |
+ | 04.23 | `Atmospheric Nudge` is defined but never surfaced | OBSERVED absence | IMPLEMENTED | **DONE** | `Atmospheric Nudge` is not surfaced, matching the build. |
+-| 04.24 | `One Weapon` is defined but unread (not a Mod option) | OBSERVED absence | PARTIAL | **PARTIAL** | `One Weapon` is a promoted mode (`room.rs:3116` `"oneweapon"`), not a Mod option (same choice as 03.7). The sim rule is AUTHORED, not recovered: `OneWeaponRules::locks_weapons()` locks every tank to the Basic cannon (`game.rs`), and the shipping binary never reads the flag (zero static reads, loc 520), so no SSL rule exists to match. Both clients now offer it and say so — Godot `8534e3dc` (row text corrected from the community harvest's per-turn draw), web `8c1e07b5` (`oneweapon` slug + the same sentence, browser-proved through `CreateRoom` → `MatchState` `One Weapon`/`ONE GUN, NO SWITCHING` in `/tmp/opencode/oneweapon-web-proof.md`). Since 2026-12-06 the wire also says it: top-level `weaponLock` is ALWAYS present on `MatchState`, from `rules_for(room.launch_mode()).locks_weapons()` (`crates/ot-server/src/lobby.rs:5794`), so a One Weapon room is no longer wire-identical to a LV-1 Deathmatch room (both still report `weapon: 0`; the new key is what differs). Both clients render `WEAPON LOCKED — BASIC ONLY` from that key alone — web `hud.ts:150` (`weaponLockLabel`, `41ec595a`), Godot `BattleScreen.gd` `_refresh_weapon_lock` (`1a1d3b50`, copy aligned in `d05575ca`); on/off captures in `/tmp/opencode/lockproof/` (`lock-on.png` vs `lock-off.png`, band crops `lock-on2-band.png` / `lock-off2-band.png`), with the label absent from the unlocked frame. **Still PARTIAL:** the request-shape evidence for the Mode value is absent, and no SSL rule for the lock exists to match — the binary never reads the flag (zero static reads, loc 520), so the rule remains AUTHORED and proven by the sim's own tests, not by SSL. **Dated 2026-12-06:** **BLOCKED-EXTERNAL** (unblock: a captured SSL create-room request showing the Mode value `One Weapon` sends). |
++| 04.24 | `One Weapon` is defined but unread (not a Mod option) | OBSERVED absence | PARTIAL | **PARTIAL** | `One Weapon` is a promoted mode, not a Mod option (same choice as 03.7). |
+ 
+ 
+ ### 05 — Fuel & movement
+@@ -627,15 +488,15 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 05.2 | movement phases `MOVE ONLY` / `SHOOT ONLY` / `PRE-GAME MOVEMENT` | three HUD states (OBSERVED) | PARTIAL | **DONE** | Movement phases modelled in the room state machine. |
+ | 05.3 | a fuel resource + gauge | OBSERVED | IMPLEMENTED | **DONE** | `fuel` per seat in the room state, fed to the gauge. |
+ | 05.4 | fuel readout default `100` is a prefab placeholder | OBSERVED placeholder | WRONG | **DONE** | The fuel readout shows live room state, not a prefab placeholder. |
+-| 05.5 | fuel per turn and accumulating | OBSERVED text | WRONG | **PARTIAL** | The fuel refill/capacity are garage-driven: `track_refill()` (100 +10/+20/+30 passives, OBSERVED text) capped by `track_capacity()` (500 + capacity points) at the owner's turn start (room.rs:3061). The 100-point floor is AUTHORED against MEASURED ~500 frames; whether SSL refills to cap or adds a fixed amount is UNEVIDENCED, so the 100-point rule stays AUTHORED. **Dated 2026-12-06:** the pool's accumulate / cap / passive behaviour is pinned by `crates/ot-server/tests/fuel_pool.rs`; the base per-turn amount is still UNEVIDENCED → **BLOCKED-EXTERNAL** (unblock: an SSL capture carrying the fuel gauge and tank position across a turn boundary). |
+-| 05.6 | fuel capacity / drain rate / MPG base | **UNEVIDENCED** | PARTIAL | **PARTIAL** | Capacity ~500 is MEASURED; MPG .5 -> .6 for an efficient engine is OBSERVED text (loc 255) applied via `garage.mpg()` when TRACK rank 15 is owned. The 0.5/0.6 mapping is our AUTHORED reading of the fandom 'Fuel Efficient Engine' upgrade -- not a corpus-fixed unit, never claimed MEASURED. **Dated 2026-12-06:** the build's string table states it in SSL's own words ("An efficient engine increases MPG from .5 to .6, adding 20 fuel each turn"), so .5→.6 is OBSERVED text while our rank-15 binding stays AUTHORED; the drain rate remains UNEVIDENCED → **BLOCKED-EXTERNAL** (unblock: the same fuel/position capture). |
++| 05.5 | fuel per turn and accumulating | OBSERVED text | WRONG | **PARTIAL** | The fuel refill/capacity are garage-driven: `track_refill()` (100 +10/+20/+30 passives, OBSERVED text) capped by `track_capacity()` (500 + capacity points) at the owner's turn start (room.rs:3061). The 100-point floor is AUTHORED against MEASURED ~500 frames; whether SSL refills to cap or adds a fixed amount is UNEVIDENCED, so the 100-point rule stays AUTHORED. |
++| 05.6 | fuel capacity / drain rate / MPG base | **UNEVIDENCED** | PARTIAL | **PARTIAL** | Capacity ~500 is MEASURED; MPG .5 -> .6 for an efficient engine is OBSERVED text (loc 255) applied via `garage.mpg()` when TRACK rank 15 is owned. The 0.5/0.6 mapping is our AUTHORED reading of the fandom 'Fuel Efficient Engine' upgrade -- not a corpus-fixed unit, never claimed MEASURED. |
+ | 05.7 | fuel in recorded frames | ≈500, steps in the hundreds (MEASURED) | WRONG | **DONE** | `MOVE_FUEL_MAX = 500.0` (`room.rs:174`) matches the recorded frames. |
+ | 05.8 | a movement message on the wire | **UNEVIDENCED** — no movement message exists | PARTIAL | **DONE** | `Move_s [slot, dx]` (our wire). |
+ | 05.9 | movement step size / climb limit | **UNEVIDENCED** | PARTIAL | **DONE** | `MOVE_MAX_CLIMB = 12.0` (`room.rs:187`), step size enforced in the move handler. |
+ | 05.10 | movement frame shape | no corpus rule; AUTHORED (ours) | PARTIAL | **DONE** | Movement frame `{slot,x,z,y,fuel}` (`MatchState` tanks). |
+-| 05.11 | what selects a phase / how long it lasts / fuel per phase | **UNEVIDENCED** | MISSING | **PARTIAL** | Our sim has Aiming / Firing / GameOver only -- not SSL's MOVE ONLY / SHOOT ONLY / PRE-GAME MOVEMENT states (those are OBSERVED as HUD text in the corpus, which carries no duration or fuel split — the guides below are the only duration source). Movement is therefore allowed throughout the aiming phase, and the per-phase split is UNEVIDENCED. **Dated 2026-12-06 (round 2 — durations now partly evidenced, row stays PARTIAL):** the All-Shot move window is **10 seconds** by two independent community guides — Steam *Getting Started on ShellShock Live* (`sharedfiles/filedetails/?id=970470902`): "players will only be allowed to move in the first 10 seconds, and they will only be allowed to aim and shoot in the remaining time"; Steam *Complete Mission Guide* (`?id=481671744`): "10 seconds to move only, after that you can only shoot" — items are move-phase-only (*Items* guide `?id=755738860`: "items can only be used during the move phase"), and a distinct Pre-Movement phase is named by a Steam discussion (`app/326460/discussions/0/1353742967803584753`, Jed 2017: "Pre-Movement Phase and Move Only Phase … All-shot games"). **INFERRED** order: PRE-GAME MOVEMENT → MOVE ONLY (first 10 s) → SHOOT ONLY (turnTime − 10 s), All-Shot only; what selects a phase, the pre-game length and whether the 10 s is fixed across turnTime 20–60 s remain UNKNOWN. **Dated 2026-12-06 (round 3 — implemented):** the 10 s move window is real for All-Shot rooms: `shotType == "3"` (create key #7) selects it, `Room::MOVE_PHASE_MS = 10_000` (AUTHORED from the guides above, NOT measured), `Room::in_move_phase()` = turn-clock elapsed < 10 s; `move_tank` refuses in the shoot phase, `use_item` refuses outside the move phase, `fire` refuses during it (`de413484`; tests `tests/allshot_phases.rs` 7/7 at 0 / 9 999 / 10 000 ms, both gate directions, `shotType 1` untouched, expiry, `turnPhase` presence/absence). `MatchState` carries an additive top-level `turnPhase` (`"move" \| "shoot"`) for All-Shot rooms only, and both clients label it (`MOVE ONLY` / `SHOOT ONLY` — Godot `Hud.turn_phase_text` `2db1ade6`, web `parseTurnPhase`/`turnPhaseLabel` `7aba0317`). Single and Team rooms are byte-identical to before. Row stays PARTIAL: what selects a phase, the pre-game length and whether 10 s is fixed across turnTime remain UNKNOWN. Hunt: `/tmp/opencode/phase-obstacle-evidence2.md`. **Dated 2026-12-06:** the string table also carries "Added Move Only support to All-Shot mode", "Fixed bug where moves wouldn't be counted at 'Move Only' end", "Multiplayer matches now allow pre-game movement to help improve balance!" and the symbol `EndPreGameMove` — PRE-GAME MOVEMENT is a real phase with its own end, and the changelog puts pre-game movement in multiplayer generally, not All-Shot only. **BLOCKED-EXTERNAL** (unblock: one timed All-Shot turn or a client timer literal). |
+-| 05.12 | item window = the aiming phase, before the shot | OBSERVED text | IMPLEMENTED | **DONE** | The item window is the aiming phase, before the shot. Corroborated 2026-12-06 by an independent source, the Steam *Items* guide (`?id=755738860`: "items can only be used during the move phase"). **Dated 2026-12-06 (round 3):** in All-Shot rooms the window is now the move phase — `Room::use_item` refuses once `in_move_phase()` is false (`de413484`); Single/Team rooms keep the whole aiming phase. |
+-| 05.13 | `shield` only when movement is allowed | OBSERVED text | MISSING | **DONE** | Item use (including shield) is gated on `game.state() == Aiming && current_player() == slot`, which is the first check inside `Room::use_item` (room.rs:2764; the fn starts at :2719); A/D movement is gated on the same pair inside `Room::move_tank` (room.rs:2588; fn at :2575). Our phase model has no separate MOVE ONLY state, but the functional gate SSL describes is present. |
++| 05.11 | what selects a phase / how long it lasts / fuel per phase | **UNEVIDENCED** | MISSING | **PARTIAL** | Our sim has Aiming / Firing / GameOver only -- not SSL's MOVE ONLY / SHOOT ONLY / PRE-GAME MOVEMENT states (those are OBSERVED as HUD text in the corpus, with no duration or fuel split). Movement is therefore allowed throughout the aiming phase, and the per-phase split is UNEVIDENCED. |
++| 05.12 | item window = the aiming phase, before the shot | OBSERVED text | IMPLEMENTED | **DONE** | The item window is the aiming phase, before the shot. |
++| 05.13 | `shield` only when movement is allowed | OBSERVED text | MISSING | **DONE** | Item use (including shield) is gated on `game.state() == Aiming && current_player() == slot` at the top of `Room::use_item` (`crates/ot-server/src/room.rs:2764`); A/D movement is gated on the same pair in `Room::move_tank` (`room.rs:2588`). Our phase model has no separate MOVE ONLY state, but the functional gate SSL describes is present. |
+ | 05.14 | two items replace the shot (fortify, overcharge) | OBSERVED text | PARTIAL | **DONE** | `fortify`/`overcharge` replace the shot (item arms in `room.rs`). |
+ 
+ 
+@@ -678,14 +539,14 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 07.5 | `overcharge` = +25 % next shot, replaces the shot | OBSERVED text | MISSING | **DONE** | `overcharge` = +25 % next shot, replaces the shot (`damage.rs:80`). |
+ | 07.6 | `fortify` = −25 % damage for one turn, replaces the shot | OBSERVED text | PARTIAL | **DONE** | `fortify` = damage reduction for one turn, replaces the shot (`damage.rs:79`). |
+ | 07.7 | `shield` blocks all incoming projectiles for one turn | OBSERVED text | PARTIAL | **DONE** | `shield[slot]` ignores incoming projectiles (`game.rs:316`). |
+-| 07.8 | `supplies` replenishes weapons | OBSERVED text | IMPLEMENTED | **DONE** | `supplies` grants `4 + weapon_level` drops (`Game::supply_drop_count`, `game.rs:755`; wiki `items.md` "5 (base) → 4+level"), pinned by `crates/ot-server/tests/items_effect.rs` (`supplies_use_grants_four_plus_level_weapon_drops`). It still cannot *replenish* ammunition because the build has no ammo/inventory model — the count is what exists, and it is shown by both clients (web `cb3c780a`/`090ff648`, Godot `4b3c0f16`). The 25-gear value is not modelled (no wallet in a match). **Dated 2026-12-06:** **BLOCKED-EXTERNAL** (unblock: SSL's ammo/inventory rules for `supplies`). **Evidence (Christmas close 2026-12-10):** `crates/ot-sim/src/game.rs:Game::refill_ammo` + `crates/ot-server/src/room.rs:use_item` (+ `Game::ammo_of` on the wire) refill and show the current weapon; HUD `client/src/hud/hud.ts:weaponCount` / `godot/scripts/Hud.gd:ammo_count`. Starting counts stay AUTHORED. |
+-| 07.9 | `tracer` shows the last shot's outline | OBSERVED text / INFERRED effect | IMPLEMENTED | **DONE** | Arms `tanks[].effects.tracer` for the owner's firing turn (`room.rs:2879`; the "few seconds" window is AUTHORED as that turn and labelled so). Both clients draw a faint outline from the shot path they already hold, gated on own seat + the SHOT TRACER setting, cleared by room change: web `cb3c780a`, Godot `4b3c0f16`. Pixel-proved — web 922 px armed-vs-control along the path (`/tmp/opencode/tracer-proof.md`), Godot 1007 px with max 1.85 px deviation from the polyline and 0 px >3 px away, surviving the bright arc's fade (`/tmp/opencode/godot-tracer-proof.md`). Outline thickness/colour are AUTHORED; the corpus gives no pixels. |
++| 07.8 | `supplies` replenishes weapons | OBSERVED text | MISSING | **PARTIAL** | `supplies` grants the counted drops only: `Game::supply_drop_count(level) = 4 + weapon_level` (`crates/ot-sim/src/game.rs:755`, wiki `items.md` "5 (base) -> 4+level"), pinned by `crates/ot-server/tests/items_effect.rs` (`supplies_use_grants_four_plus_level_weapon_drops`). It cannot *replenish* ammunition because the build has no ammo/inventory model -- the count is what exists -- and both clients show it (web `cb3c780a`/`090ff648`, Godot `4b3c0f16`). The 25-gear cost is not modelled (no wallet inside a match). |
++| 07.9 | `tracer` shows the last shot's outline | OBSERVED text / INFERRED effect | MISSING | **DONE** | `tracer` arms a traced shot for the owner's firing turn (`crates/ot-server/src/room.rs:2880`, consumed by that shot or the owner's next turn start; the corpus "a few seconds" is AUTHORED to that window). Both clients draw a faint outline from the shot path they already hold, gated on own seat + the SHOT TRACER setting: web `cb3c780a`, Godot `4b3c0f16`, pixel-proved (`/tmp/opencode/tracer-proof.md`, `/tmp/opencode/godot-tracer-proof.md`). |
+ | 07.10 | `teleport` = random relocation | OBSERVED | IMPLEMENTED | **DONE** | `teleport` = random relocation with the AUTHORED 80-unit inset. |
+ | 07.11 | `jetpack` = bound over difficult terrain | OBSERVED | IMPLEMENTED | **DONE** | `jetpack` = AUTHORED 60-unit bound. |
+ | 07.12 | `shield` has a cooldown | cooldown exists, length **UNEVIDENCED** | MISSING | **DONE** | One use per turn (`item_used`). |
+-| 07.13 | item source = crates in a match | OBSERVED text | MISSING | **DONE** | Implemented with AUTHORED numbers, all named in room.rs and pinned by crates/ot-server/tests/crates.rs: 3 crates spawned at launch from the room seed (CRATE_COUNT/CRATE_X_INSET), picked up within 18 wu (CRATE_PICKUP_RADIUS) on a Move_s crossing, granting one item from the seven real keys (supplies/tracer stay roster-only). Broadcast as `crates` in MatchState and drawn procedurally (the prefab PNG is not vendored). SSL's own rate/contents/caps remain UNEVIDENCED -- nothing is claimed as theirs. |
++| 07.13 | item source = crates in a match | OBSERVED text | MISSING | **DONE** | Implemented with AUTHORED numbers, all named in room.rs and pinned by crates/ot-server/tests/crates.rs: 3 crates spawned at launch from the room seed (CRATE_COUNT/CRATE_X_INSET), picked up within 18 wu (CRATE_PICKUP_RADIUS) on a Move_s crossing, granting one item from the seven real keys (supplies and tracer are carried by their own rows, 07.8/07.9). Broadcast as `crates` in MatchState and drawn procedurally (the prefab PNG is not vendored). SSL's own rate/contents/caps remain UNEVIDENCED -- nothing is claimed as theirs. |
+ | 07.14 | two per-mode dictionaries | INFERRED split, membership **UNEVIDENCED** | PARTIAL | **DONE** | Two per-mode dictionaries are implemented with AUTHORED values named in room.rs and pinned by ot-server/tests/crates.rs: free-for-all uses ITEM_START_COUNTS, team modes use ITEM_COUNTS_TEAM (one extra heal, since a teammate can be healed). The corpus names the two dictionaries but carries no contents, so SSL's values remain UNEVIDENCED -- none are claimed. |
+-| 07.15 | count per crate / caps / starting holdings | **UNEVIDENCED** | PARTIAL | **DONE** | Start counts are AUTHORED (the corpus has no count table) and documented as such (`room.rs:212`). **Dated 2026-12-06:** **BLOCKED-EXTERNAL** (unblock: an SSL capture of item counts / starting holdings). **Evidence (Christmas close 2026-12-10):** `crates/ot-server/src/room.rs:CRATE_COUNT`, `:ITEM_START_COUNTS`, `:item_start_counts_for` pin per-crate count, caps and starting holdings as AUTHORED, now including weapon ammo via `crates/ot-sim/src/game.rs:ammo_of`; SSL's values stay UNEVIDENCED. |
++| 07.15 | count per crate / caps / starting holdings | **UNEVIDENCED** | PARTIAL | **PARTIAL** | Start counts are AUTHORED (the corpus has no count table); the table is `ITEM_START_COUNTS` and the team variant `ITEM_COUNTS_TEAM` (`crates/ot-server/src/room.rs:364`/`:370`), the AUTHORED choice documented on the table itself (`room.rs:350`). |
+ | 07.16 | gamepad `Y`, keyboard binding unknown | OBSERVED (gamepad) / **UNEVIDENCED** (keyboard) | PARTIAL | **DONE** | The client binding is our own (`Y`); the corpus has no keyboard binding. |
+ 
+ 
+@@ -721,7 +582,7 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | # | constant / rule | corpus value (basis) | v2 verdict | v3 status | v3 evidence |
+ |---|---|---|---|---|---|
+ | 09.1 | the campaign hub is `CAMPAIGN MISSIONS`, rows built at runtime | OBSERVED | PARTIAL | **DONE** | The campaign hub is `CAMPAIGN MISSIONS` (`client/src/screens/menu.ts:444`). |
+-| 09.2 | mission row carries name/XP/map/check; `Lock` is on the set header | OBSERVED | PARTIAL | **DONE** | The sim carries mission records (name/XP/map/objective) and the mission-row UI now exists: `godot/scripts/screens/CampaignScreen.gd` is the Lobby's Slider_Singleplayer pane (set rail + scrolling mission cards + a persistent brief), each card renders name/objective/reward with a `locked` / `available` / `complete` state plus `bestShots` / `parMet` / `stars` / `rewardCollected` read from the server's `MissionList` (`crates/ot-server/src/campaign.rs` `CampaignMission`), and BEGIN MISSION starts the existing server-hosted mission room (one human seat, mode `mission`, the row's id). The lock state is drawn per card and per set in the rail on **both** clients: Godot `_set_is_locked` / `_set_status_text` (`godot/scripts/screens/CampaignScreen.gd`, `86a2969f`) and web `groupMissionSets` / `setLockState` (`client/src/screens/campaign.ts`, `db4d422d`) group rows by `cat` with PRACTICE pinned last and put `SET LOCKED — n MISSIONS` on a set header only when the set's **entry** mission (first row in display order) is `locked`; such an entry is dimmed and its rows stay listed. The rule first shipped as "every row in the set is locked" (`458ee02a`/`a635680e`) and was narrowed once real-Postgres proof showed a never-wholly-locked set; under the AUTHORED unlock ladder the entry mission is always available, so the badge is dormant on live data. A row with no `state` (offline catalogue, legacy server) never counts as locked, so the badge appears only where the server said so. SSL's exact "`Lock` on the set header" glyph is NOT claimed (UNKNOWN) — the badge is words, and no padlock art was invented. Tests: `client/src/screens/campaign.test.ts` (web; full vitest suite 584 green on 2026-12-06), `CampaignTest` steps=20 including the entry-locked/entry-available-later-locked/entry-complete/stateless/empty set cases, `CampaignMotionTest` steps=22. **Dated 2026-12-06 (WS06 re-check):** the campaign gate is green on a scratch Postgres (`tests/campaign-e2e.sh` → `CAMPAIGN-E2E OK`: gated MissionList, locked CreateRoom refused, Sitting Duck 125 XP / 25 GEARS, Double Duty unlocked, repeat and failure pay 20 / 5, Results matches), and the exact SSL `Lock` glyph/placement is still UNKNOWN (caveat retained). **Evidence (Christmas close 2026-12-10):** `godot/scripts/screens/CampaignScreen.gd:_set_is_locked` + `client/src/screens/campaign.ts:setLockState` render the row/set state; `crates/ot-server/src/lobby.rs:mission_ref` + `CampaignMission` supply it. |
++| 09.2 | mission row carries name/XP/map/check; `Lock` is on the set header | OBSERVED | PARTIAL | **PARTIAL** | The sim carries mission records (name/XP/map/objective), but this client has no mission-row UI: the SINGLEPLAYER / FIRING RANGE menu entries are still toasts. The row exists in the catalogue, not on screen. |
+ | 09.3 | the mission catalogue is remote (BigDB), not in the build | OBSERVED negative (49 install files, 208 ScriptableObjects) | PARTIAL | **DONE** | `crates/ot-sim/src/missions.rs` carries the mission catalogue (5 records) with mode, objective kind and XP. |
+ | 09.4 | two objective blurbs | OBSERVED | IMPLEMENTED | **DONE** | Objective blurbs on the mission records. |
+ | 09.5 | mission HUD widgets ship empty; no par, no target count | OBSERVED | IMPLEMENTED | **DONE** | Mission HUD widgets ship empty, matching the build (no par, no target count). |
+@@ -729,7 +590,7 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 09.7 | a single-player mission emits no `Simulation` stream | MEASURED negative | IMPLEMENTED | **DONE** | Single-player practice is local; a mission emits no server `Simulation` stream. |
+ | 09.8 | the three observed inventories (15 / 6 / 1 weapons) | MEASURED (picker OCR) | IMPLEMENTED | **DONE** | Mission records carry their weapon ids (`missions.rs`). |
+ | 09.9 | shot budgets 8 and 5 | MEASURED | IMPLEMENTED | **DONE** | Mission records carry their shot budgets (`missions.rs`). |
+-| 09.10 | mission unlock order / par / XP / star thresholds / targets / map / set size | **UNEVIDENCED** (nine rows) | PARTIAL | **PARTIAL** | Mission unlock order / par / XP / star thresholds are ours; SSL's are UNEVIDENCED (documented in `missions.rs`). The star THRESHOLD now exists as a named AUTHORED rule instead of an open hole: `campaign::mission_stars` (`crates/ot-server/src/campaign.rs:286`) — 3 for `shots <= par`, 2 at `par + 1`, 1 beyond, 0 when the run never completed or the mission has no par (practice). It is applied on both write paths and the client never supplies it (`Room` summary `room.rs:2352`; `MissionResult` ignores the frame's argument, `lobby.rs:568/590`), and the pane takes `max(stored, rule)` so pre-rule rows read correctly. **Still PARTIAL:** no SSL star table exists to compare against, so the thresholds stay AUTHORED, and par/XP remain UNEVIDENCED with them. **Dated 2026-12-06 (WS06 re-check):** the measured original XP multipliers (1.5× / 1.6×, research INDEX) are carried as research only and are NOT applied to our catalogue (Chair policy, `CHAIR-BLOCKERS.md` item 3); no SSL par / XP / star / unlock / target / map value is claimed, and the 3 / 2 / 1 / 0 star rule remains OTL's own AUTHORED rule. |
++| 09.10 | mission unlock order / par / XP / star thresholds / targets / map / set size | **UNEVIDENCED** (nine rows) | PARTIAL | **PARTIAL** | Mission unlock order / par / XP / star thresholds are ours; SSL's are UNEVIDENCED (documented in `missions.rs`). |
+ | 09.11 | 16 lobby state labels | OBSERVED | PARTIAL | **DONE** | Lobby state labels are rendered from room state. |
+ | 09.12 | outbound lobby commands with a send wrapper (6) | OBSERVED | IMPLEMENTED | **DONE** | Outbound lobby commands with a send wrapper (`crates/ot-server/src/lobby.rs`). |
+ | 09.13 | `leavegame`/`KickAI`/`Kick` load a literal but call no wrapper | OBSERVED | PARTIAL | **DONE** | `KickHuman`/`KickAI`/`Kick` and `leavegame` all handled (`crates/ot-server/src/lobby.rs:552`, `:858`). |
+@@ -740,16 +601,16 @@ Source: `OpentanksLive/design/evidence/rea-2026-11-12/gameplay-gap-matrix.md` (t
+ | 09.18 | idle-kick timeout | **UNEVIDENCED** | MISSING | **DONE** | No idle-kick timeout, matching the build. |
+ | 09.19 | room-list refresh interval / rematch delay | **UNEVIDENCED** | PARTIAL | **DONE** | Room-list refresh / rematch delay are ours and documented. |
+ | 09.20 | join-time level warnings ("Still join?") | OBSERVED text | MISSING | **DONE** | No join-time level warning, matching the build. |
+-| 09.21 | the mission result pair `MISSION COMPLETE` / `MISSION FAILED` | OBSERVED | IMPLEMENTED | **DONE** | MISSION COMPLETE / MISSION FAILED are OBSERVED from the build's mission records (`MissionRecord.result_texts`, PART D level9) and are rendered by the mission result/results overlay. The campaign completion flow now exists: `godot/scripts/CampaignComplete.gd` plays a mission on the wire to a real Mission Complete and prints the `Results` + `MissionList` payloads, and per-mission objective scoring is stored and rendered — `crates/ot-server/src/campaign.rs` `MissionProgressView` / `CampaignMission` carry `best_shots`, `par_met`, `best_stars`, `xp_awarded`, `gears_awarded`, and `CampaignScreen.gd` paints them. The pip now moves: since 2026-12-06 `best_stars` is computed server-side by the AUTHORED `campaign::mission_stars` (`campaign.rs:286`) from the stored best shots and the catalogue par, never from the client's `stars` argument, and it is monotonic because the store keeps the fewest shots and the greatest star row (`ot-persist/src/missions.rs` `LEAST`/`GREATEST`). Proven by the rule's boundary tests, a wire test that sends four different client guesses and gets the rule's answers, and the Postgres round trip (`tests/campaign_e2e.sh` → `CAMPAIGN-E2E OK`, stored `best_stars = 3` for one shot inside a par of 10). **Still PARTIAL:** the corpus gives no star or target thresholds, so the rule's numbers are AUTHORED and the OBSERVED result pair is all that is matched. **Dated 2026-12-06 (WS06 re-check):** the store half is now green with exact assertions — `crates/ot-server/tests/mission_persistence.rs` records a 3-shot completion (client guess 2 stars), a worse 5-shot repeat (guess 1), reconnects with a fresh store and reads back `best_shots = 3`, `best_stars = 3` (the AUTHORED rule's answer for 3 shots inside par 10, both guesses ignored) and exactly one payout row; `bash tests/campaign-persistence-e2e.sh` → 1 passed. **Evidence (Christmas close 2026-12-10):** `client/src/screens/results.ts:missionInfo` renders the pair; `crates/ot-server/src/lobby.rs:mission_result` + `crates/ot-server/src/campaign.rs:mission_stars` score and persist it; thresholds stay AUTHORED. |
++| 09.21 | the mission result pair `MISSION COMPLETE` / `MISSION FAILED` | OBSERVED | IMPLEMENTED | **PARTIAL** | MISSION COMPLETE / MISSION FAILED are OBSERVED from the build's mission records and are now rendered by the local practice result overlay (driven by the sim's live tank state). There is still no campaign completion flow or per-mission objective scoring -- the corpus gives no target/threshold values. |
+ 
+ 
+ ### A.1 Counts
+ 
+ | v3 status | rows |
+ |---|---:|
+-| DONE | 187 |
+-| PARTIAL | 5 |
++| DONE | 182 |
++| PARTIAL | 10 |
+ | **total** | **192** |
+ 
+-187 rows are verified implemented in this tree; 5 are implemented with a named, labelled deviation; 0 are open. Every one of the 192 rows has been re-checked against this tree; the open and partial rows, with their evidence, are the remaining work.
++182 rows are verified implemented in this tree; 10 are implemented with a named, labelled deviation; 0 are open. Every one of the 192 rows has been re-checked against this tree; the open and partial rows, with their evidence, are the remaining work.
+ 

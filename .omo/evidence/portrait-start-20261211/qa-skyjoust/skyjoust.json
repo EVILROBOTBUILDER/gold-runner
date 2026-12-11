@@ -1,0 +1,145 @@
+{
+ "slug": "skyjoust",
+ "name": "skyjoust",
+ "url": "http://127.0.0.1:5214/",
+ "started_at": "2026-12-11T17:04:40+00:00",
+ "duration_s": 8.0,
+ "timeout_s": 20.0,
+ "console": [],
+ "page_errors": [],
+ "failed_responses": [],
+ "load_error": null,
+ "verdict": "PASS",
+ "notes": [],
+ "title_state": {
+  "title": "Sky Joust \u2014 Original Arcade Flapping Mount Arena",
+  "text": "AN ORIGINAL-CODE ARCADE HOMAGE\n\nSKY JOUST\n\nClimb on your winged mount. Strike from above with your lance.\nEggs hatch into hunters \u2014 smash them before they take flight.\n\n1 PLAYER\n2 PLAYERS\nHOW TO PLAY\nW\nflap / hold for lift \u00b7\nA\nD\nsteer \u00b7\nS\ndive \u2014 Player 1\nUP\nflap / hold for lift \u00b7\nLEFT\nRIGHT\nsteer \u00b7\nDOWN\ndive \u2014 Player 2\nTouch: hold to flap; steer by where you hold (left half = P1, right half = P2)\nP\npause \u00b7\nM\nmute \u00b7\nENTER\nstart \u00b7 side edges wrap\nSCORE TABLE\nRIDER\n100\nHUNTER\n200\nEGG SMASH\n50\nWAVE CLEAR\n250\n2P LIVES\nSHARED 3",
+  "buttons": [
+   "\u266a",
+   "II",
+   "1 PLAYER",
+   "2 PLAYERS",
+   "HOW TO PLAY",
+   "BACK",
+   "FLY AGAIN",
+   "TITLE",
+   "RESUME"
+  ]
+ },
+ "overflow_title": {
+  "innerWidth": 390,
+  "docScrollW": 390,
+  "bodyScrollW": 390,
+  "overflow": []
+ },
+ "favicon_link": {
+  "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'",
+  "type": "image/svg+xml"
+ },
+ "shot_title": {
+  "bytes": 578319,
+  "sha256": "5b4393c6661ade793b34f78c693ba748339ab27e73940f8cabadf1eae18f04d8",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 4629,
+  "mean_luma_small": 41.2,
+  "std_luma_small": 46.24
+ },
+ "start_info": {
+  "via": "touch-tap-button",
+  "button": {
+   "x": 113.90625,
+   "y": 433.5625,
+   "text": "1 player",
+   "w": 131.46875,
+   "h": 47.625,
+   "reachable": true
+  },
+  "touch_reachable": true
+ },
+ "state_after_start": {
+  "title": "Sky Joust \u2014 Original Arcade Flapping Mount Arena",
+  "text": "SCORE\n0\nWAVE\n1\nBEST\n0\n\u2665\u2665\u2665\n\u266a\nII\nHOLD TO FLAP \u00b7 STEER BY WHERE YOU HOLD",
+  "buttons": [
+   "\u266a",
+   "II",
+   "1 PLAYER",
+   "2 PLAYERS",
+   "HOW TO PLAY",
+   "BACK",
+   "FLY AGAIN",
+   "TITLE",
+   "RESUME"
+  ]
+ },
+ "state_mid": {
+  "title": "Sky Joust \u2014 Original Arcade Flapping Mount Arena",
+  "text": "SCORE\n100\nWAVE\n1\nBEST\n100\n\u2665\u2665\n\u266a\nII\nHOLD TO FLAP \u00b7 STEER BY WHERE YOU HOLD",
+  "buttons": [
+   "\u266a",
+   "II",
+   "1 PLAYER",
+   "2 PLAYERS",
+   "HOW TO PLAY",
+   "BACK",
+   "FLY AGAIN",
+   "TITLE",
+   "RESUME"
+  ]
+ },
+ "state_end": {
+  "title": "Sky Joust \u2014 Original Arcade Flapping Mount Arena",
+  "text": "SCORE\n300\nWAVE\n1\nBEST\n300\n\u2665\n\u266a\nII\nRIDER DOWN\n\nLAST LIFE\n\nHOLD TO FLAP \u00b7 STEER BY WHERE YOU HOLD",
+  "buttons": [
+   "\u266a",
+   "II",
+   "1 PLAYER",
+   "2 PLAYERS",
+   "HOW TO PLAY",
+   "BACK",
+   "FLY AGAIN",
+   "TITLE",
+   "RESUME"
+  ]
+ },
+ "overflow_end": {
+  "innerWidth": 390,
+  "docScrollW": 390,
+  "bodyScrollW": 390,
+  "overflow": []
+ },
+ "shot_mid": {
+  "bytes": 157834,
+  "sha256": "a21daf8cc11d7995185f0a335cc40f0cfd5f84e6e86ff20170367723bbdcabc7",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 1860,
+  "mean_luma_small": 37.56,
+  "std_luma_small": 28.69
+ },
+ "shot_end": {
+  "bytes": 160515,
+  "sha256": "0cb242ab1f47908e22d0e39c6dc3c9d543be83b09bc24e0af6e616352b5c4e05",
+  "size": [
+   780,
+   1688
+  ],
+  "unique_colors_small": 1804,
+  "mean_luma_small": 37.6,
+  "std_luma_small": 28.71
+ },
+ "diff_title_end": 0.648,
+ "diff_mid_end": 0.0248,
+ "diff_title_mid": 0.6469,
+ "failed_responses_real": [],
+ "elapsed_s": 14.2,
+ "dom_changed_title_end": true,
+ "finished_at": "2026-12-11T17:04:54+00:00",
+ "capture_title": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-skyjoust/skyjoust__title.png",
+ "capture_mid": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-skyjoust/skyjoust__mid.png",
+ "capture_end": "/home/mark/omo/.omo/evidence/portrait-start-20261211/qa-skyjoust/skyjoust__end.png"
+}

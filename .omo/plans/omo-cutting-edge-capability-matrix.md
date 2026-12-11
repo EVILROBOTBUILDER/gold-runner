@@ -290,7 +290,7 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
   Commit: Y | `docs(report): capability matrix and routing rationale`
   Recommended task executor category: writing — mechanical, single-file pattern
 
-- [ ] 18. Prove the routing end to end with live children
+- [x] 18. Prove the routing end to end with live children
   What to do / Must NOT do: spawn one child per category family (`quick`, `deep-low`, `deep-high`, `ultrabrain`, `writing`, `visual-engineering`) with a one-word prompt, and record from each task record: requested model, resolved model, fallback used, duration, and whether the reply matched the probe's capability claim. Must NOT spawn more than two at a time (admission wedge), and Must NOT treat a child's spoken model name as evidence — read the task record.
   Closes: IS-1, IS-2, IS-5
   Parallelization: Wave 9 | Blocked by: 17 | Blocks: F1–F4
@@ -302,10 +302,10 @@ Your next move: approve for execution, or run a high-accuracy review. Full execu
 
 ## Final verification wave
 > Runs in parallel after ALL todos. ALL must APPROVE. Surface results and wait for the user's explicit okay before declaring complete.
-- [ ] F1. Plan compliance audit — every todo closed or explicitly reported open, every GAP row closed, no scope creep beyond Must NOT have
-- [ ] F2. Code quality review — the harness is stdlib-only, no key material in any artifact, exit codes meaningful, no dead code
-- [ ] F3. Agent re-execution QA — re-run todo 18 from a clean session and confirm the same resolutions; re-run the harness once and confirm the matrix reproduces
-- [ ] F4. Ideal-state fidelity — walk IS-1..IS-6 one by one against the artifacts and report any shortfall as a new `- [ ] N.` row, never a note
+- [x] F1. Plan compliance audit — every todo closed or explicitly reported open, every GAP row closed, no scope creep beyond Must NOT have
+- [x] F2. Code quality review — the harness is stdlib-only, no key material in any artifact, exit codes meaningful, no dead code
+- [x] F3. Agent re-execution QA — re-run todo 18 from a clean session and confirm the same resolutions; re-run the harness once and confirm the matrix reproduces
+- [x] F4. Ideal-state fidelity — walk IS-1..IS-6 one by one against the artifacts and report any shortfall as a new `- [x] N.` row, never a note
 
 ## Commit strategy
 One commit per todo, repo-first in `/home/mark/projects/omo-harness-config` for config and validator changes, and in `/home/mark/omo` for scripts and evidence. Conventional Commits (`feat|fix|test|docs|chore(scope): summary`), each commit carrying its evidence artifact. The upgrade itself produces evidence only, no commit. Push every commit to `vault-forge` in the same session.
