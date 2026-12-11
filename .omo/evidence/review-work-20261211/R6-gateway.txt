@@ -1,0 +1,4 @@
+## R6 gateway
+health=200
+subagents.model = llama-factory-dam/qwen4-35b-a3b-gsq-iq3xxs
+utilityModel    = {'primary': 'llama-factory-dam/qwen4-35b-a3b-gsq-iq3xxs', 'fallbacks': ['opencode-go-default/muse-spark-1.3-contributor']}

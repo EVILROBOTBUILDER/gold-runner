@@ -1,0 +1,8 @@
+## R1 validator (repo worktree)
+WARN:
+  - auth.json entries without catalog provider: ['inceptionlabs', 'typesafe'] (Chair-gated credential cleanup)
+PASS: all config checks green (1 warnings)
+## R2 validator --check-live
+WARN:
+  - auth.json entries without catalog provider: ['inceptionlabs', 'typesafe'] (Chair-gated credential cleanup)
+PASS: all config checks green (1 warnings)

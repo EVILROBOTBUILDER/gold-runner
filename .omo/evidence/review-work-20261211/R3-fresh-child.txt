@@ -1,0 +1,5 @@
+## R3 fresh child on final tree (post 14cf95d)
+task st_01a26631 category=quick resolved=opencode-go-botspace/muse-ember-1.1-free
+duration=11.56s tokens=63353 tools=0 tps=223
+result="HEALTHY"
+note: baseline cost of a trivial child == ~60K tokens (matches D18 finding)

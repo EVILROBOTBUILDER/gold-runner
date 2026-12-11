@@ -1,0 +1,6 @@
+cmd: npx -y @modelcontextprotocol/server-sequential-thinking@2.2.0
+env.npm_config_cache: /home/mark/.omo/agent/cache/npm
+initialize OK: {'name': 'sequential-thinking-server', 'version': '2.2.0'}
+tools: 1 ['sequentialthinking']
+stderr: npm notice run gold-runner@1.0.0 npx npm notice run 'mcp-server-sequential-thinking' Sequential Thinking MCP Server running on stdio 
+EROFS in stderr: False

@@ -1,0 +1,6 @@
+## R8 nest Strata bind (from nest)
+LISTEN 0      256        127.0.0.1:11550      0.0.0.0:*    users:(("python3.12",pid=2259316,fd=18))
+local_health=200
+## from dam
+dam_to_nest=000
+curl_exit=7

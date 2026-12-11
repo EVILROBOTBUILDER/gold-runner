@@ -1,0 +1,22 @@
+## R9 chain hygiene (repo worktree)
+-- savant/spark inside fallback_models:
+NONE
+-- strata-nest refs:
+0
+-- quick chain order:
+"quick": {
+        "models": [
+          {
+            "model": "opencode-go-botspace/muse-ember-1.1-free"
+          },
+          {
+            "model": "llama-factory/qwen4-35b-a3b-gsq-iq3xxs"
+          },
+          {
+            "model": "opencode-go-botspace/beam-contributor"
+          },
+          {
+            "model": "opencode-go-default/iceman-contributor-free"
+          },
+          {
+            "model": "o

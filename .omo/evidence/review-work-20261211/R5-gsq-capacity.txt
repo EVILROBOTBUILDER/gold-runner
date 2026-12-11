@@ -1,0 +1,8 @@
+concurrent 3x~8K: [('OK', 200, 3.7), ('OK', 200, 3.7), ('OK', 200, 3.5)]
+chars: 176824 ~tokens: 44206
+single ~140K: ('OK', 200, 6.4)
+chars: 624024 ~tokens: 156006
+RESULT ERR HTTP Error 400: Bad Request {"error":{"code":400,"message":"request (144009 tokens) exceeds the available context size (131072 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":144009,"n_ctx":131072}} 0.0
+concurrent 2x~84K (total ~168K > 131072):
+  ('A', 'OK', 200, 22.7)
+  ('B', 'OK', 200, 13.9)
