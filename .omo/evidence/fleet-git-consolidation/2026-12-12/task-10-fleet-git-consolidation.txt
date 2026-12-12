@@ -1,0 +1,121 @@
+task-10-fleet-git-consolidation - Retire dead repos (reversible archive + dated ledger)
+date: 2026-12-12
+executor: omo senpi-task st_01a267fc (deep-high)
+scope approved by Chair: archive ONLY vault-forge:mark/llama-cpp-k2horizon.git ("Archive hyphen duplicate"); NO deletion, NO other repo, NO force-push, NO token provisioning.
+RESULT: archive flag could NOT be set by the agent - no Gitea API token is provisioned or available in the environment, and gitea 1.27.2 exposes no repo-archive CLI command. is_archived remains 0 on both repos. The flag is Chair-driven in the Gitea web UI. ZERO repos were deleted or modified.
+Chair UI steps: open http://192.168.1.88:3000/ -> sign in -> mark/llama-cpp-k2horizon -> Settings -> scroll to "Danger Zone" -> Archive (type the repo name to confirm). Do NOT archive llama.cpp-k2horizon (canonical dot form).
+cleanup: none
+
+## re-verify target HEADs on vault (precondition)
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 'cd ~/git/mark && for r in llama-cpp-k2horizon.git llama.cpp-k2horizon.git; do printf "%s " "$r"; git --git-dir=$r rev-parse HEAD; done'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+llama-cpp-k2horizon.git 42adf019f76013dac873b5b43950d54d5ab27216
+llama.cpp-k2horizon.git 42adf019f76013dac873b5b43950d54d5ab27216
+
+## post-state HEADs (zero deletion/mutation check)
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 'cd ~/git/mark && for r in llama-cpp-k2horizon.git llama.cpp-k2horizon.git; do printf "%s " "$r"; git --git-dir=$r rev-parse HEAD; done'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+llama-cpp-k2horizon.git 42adf019f76013dac873b5b43950d54d5ab27216
+llama.cpp-k2horizon.git 42adf019f76013dac873b5b43950d54d5ab27216
+
+## canonical dot-form reference in inference/AGENTS.md
+$ grep -n 'llama.cpp-k2horizon' /home/mark/omo/inference/AGENTS.md
+grep: /home/mark/omo/inference/AGENTS.md: No such file or directory
+
+Command exited with code 2
+
+## gitignore match for *.log
+$ grep -n '\*\.log' /home/mark/projects/.gitignore
+25:*.log
+
+## Gitea token env var names (names only, no values) - dam
+$ env | cut -d= -f1 | grep -iE 'gitea|forge|tea|token' || echo NO_MATCHING_ENV_NAMES
+XIAOMI_TOKENPLAN_KEY
+NAS_MCP_BEARER_TOKEN
+PI_TYPESAFE_MAX_INPUT_TOKENS_PER_DAY
+
+## Gitea token env var names (names only, no values) - vault
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 'env | cut -d= -f1 | grep -iE "gitea|forge|tea|token" || echo NO_MATCHING_ENV_NAMES'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+NO_MATCHING_ENV_NAMES
+
+## tea CLI presence
+$ command -v tea || echo tea-not-installed
+tea-not-installed
+
+## Gitea API unauthenticated repo read
+$ curl -s -o /tmp/gitea_repo.json -w 'HTTP %{http_code}\n' http://192.168.1.88:3000/api/v1/repos/mark/llama-cpp-k2horizon; cat /tmp/gitea_repo.json; echo
+HTTP 403
+{"message":"Only signed in user is allowed to call APIs."}
+
+## Gitea archive state (read-only sqlite query)
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 'sqlite3 "file:/volume1/homes/mark/gitea/gitea.db?mode=ro" "select id,lower_name,is_archived,is_private from repository where lower_name in (\"llama-cpp-k2horizon\",\"llama.cpp-k2horizon\");"'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+47|llama-cpp-k2horizon|0|1
+48|llama.cpp-k2horizon|0|1
+
+## Gitea CLI version + command list (no repo-archive command)
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 '/volume1/homes/mark/gitea-bin/gitea --help 2>&1 | sed -n "/^COMMANDS:/,/^GLOBAL OPTIONS:/p"'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMANDS:
+   web              Start Gitea web server
+   dump             Dump Gitea files and database
+   admin            Perform common administrative operations
+   migrate          Migrate the database
+   doctor           Diagnose and optionally fix problems, convert or re-create database tables
+   manager          Manage the running gitea process
+   embedded         Extract embedded resources
+   migrate-storage  Migrate the storage
+   dump-repo        Dump the repository from git/github/gitea/gitlab
+   restore-repo     Restore the repository from disk
+   actions          Manage Gitea Actions
+   config           Manage Gitea configuration
+   cert             Generate self-signed certificate
+   generate         Generate Gitea's secrets/keys/tokens
+   docs             Output CLI documentation
+   help, h          Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+
+## Gitea admin subcommands (no archive)
+$ ssh -o ConnectTimeout=10 mark@192.168.1.88 '/volume1/homes/mark/gitea-bin/gitea admin --help 2>&1 | sed -n "/^COMMANDS:/,/^OPTIONS:/p"'
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMANDS:
+   user                Modify users
+   repo-sync-releases  Synchronize repository releases with tags
+   regenerate          Regenerate specific files
+   auth                Modify external auth providers
+   sendmail            Send a message to all users
+
+OPTIONS:
+
+## ledger line present in tracked REMOVALS.log
+$ git -C /home/mark/projects show HEAD:fleet-control/REMOVALS.log | tail -1
+2026-12-12  RETIRE vault  vault-forge:mark/llama-cpp-k2horizon.git (Gitea repo id 47; duplicate of canonical llama.cpp-k2horizon.git id 48; both bare HEAD 42adf019f76013dac873b5b43950d54d5ab27216)  ARCHIVE APPROVED by Chair ("Archive hyphen duplicate") - archive flag NOT YET SET (is_archived=0): Gitea API is signed-in-only and no token is provisioned, and gitea 1.27.2 CLI has no repo-archive command, so the flag is Chair-driven in the Gitea web UI (repo -> Settings -> Archive). ZERO repos deleted; canonical dot-form repo remains active. by: omo senpi-task st_01a267fc.
+
+## ledger path tracked
+$ git -C /home/mark/projects ls-files --error-unmatch fleet-control/REMOVALS.log; echo rc=$?
+fleet-control/REMOVALS.log
+rc=0
+
+## ledger commit
+$ git -C /home/mark/projects show --stat --oneline -1
+055f6731 docs(fleet-control): record approved archive of llama-cpp-k2horizon duplicate (Chair UI pending)
+ fleet-control/REMOVALS.log | 101 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+
+## foreign WIP not staged by this task (DECISIONS.md)
+$ git -C /home/mark/projects status --short -- fleet-control/memory/DECISIONS.md
+ M fleet-control/memory/DECISIONS.md

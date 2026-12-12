@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Unfinished-Work Inventory, 2026-12-11</title>
+<style>
+:root{--ink:#1a2332;--paper:#fafaf9;--accent:#1d4ed8;--muted:#6b7280;--line:#e5e7eb;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;font-size:16px;overflow-wrap:anywhere}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.25rem;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+h3{font-size:1.05rem;margin:20px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.kicker{color:var(--muted);font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:14px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(29,78,216,.06)}
+.warn{color:var(--warn);font-weight:600}
+figure{margin:18px 0;border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--paper)}
+figcaption{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.chart{display:block;max-width:100%;height:auto}
+.sources dt{font-weight:600;margin-top:12px}
+.sources dd{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){main{padding:28px 16px}table{font-size:.88rem}th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">ROBIN seat research inventory, run 2026-12-11T23:35Z to 2026-12-12T00:30Z</p>
+<h1>All unfinished work in the vault repos</h1>
+<p class="kicker">Vault-forge Gitea set mirrored under ~/projects, plus ~/omo. Every finding verified by executed git, database, and file commands; 36 forge repos swept, 7 lanes run, 7 skeptic debate rounds.</p>
+</header>
+
+<section id="headline">
+<h2>The fleet is close to done; five real residuals remain</h2>
+<p>The sweep covered 36 vault-forge backed repos and the ~/omo working tree. 31 repos are at parity with vault-forge (MEASURED, [S1]). The genuinely unfinished work is small and named:</p>
+<ul>
+<li><span class="warn">QuestHall portrait fix is committed but not live</span> (MEASURED, live parity S3). The fix sits at forge HEAD d4c6c33; the live site serves a bundle built from 911f50c.</li>
+<li><span class="warn">WORKORDER-2026-12-11 is open</span>: five decision requests D1 through D5 await the swan decision seat, and the workorder needs its DONE acceptance line (S7).</li>
+<li><span class="warn">6 overdue workorders are unclosed</span> (MEASURED, [S6]): their deliverable docs all exist, so the gap is the swan ack trail, not missing work.</li>
+<li><span class="warn">8 superproject gitlink mismatches</span> (MEASURED, [S4]): ~/projects records stale nested-repo pointers.</li>
+<li><span class="warn">4 repos carry unpushed commits</span> (MEASURED, [S1]): fleet-atlas 64, mvt-website 12, bifrost 9, bots-fleet 1; ~/projects itself has diverged on registry/stage-b.</li>
+</ul>
+</section>
+
+<section id="parity">
+<h2>Forge parity: 31 of 36 repos are current</h2>
+<p>The parity sweep ran a read-only fetch, ls-remote and merge-base containment check against vault-forge for every repo carrying a forge remote. 31 repos are in parity. Four carry unpushed commits, and the ~/projects superproject has diverged from forge on branch registry/stage-b.</p>
+<figure>
+<svg class="chart" data-chart-source="assets/unpushed.csv" viewBox="0 0 720 340" role="img" aria-label="Bar chart of unpushed commits per repo: fleet-atlas 64, mvt-website 12, bifrost 9, bots-fleet 1">
+<title>Unpushed commits by repo</title>
+<text x="360" y="24" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2332">Unpushed commits by repo</text>
+<g data-tick-group="y" data-tick-min="0" data-tick-max="64" data-tick-step="16">
+<line x1="70" y1="60" x2="690" y2="60" stroke="#e5e7eb"/><text x="62" y="64" text-anchor="end" font-size="12" fill="#6b7280">64</text>
+<line x1="70" y1="105" x2="690" y2="105" stroke="#e5e7eb"/><text x="62" y="109" text-anchor="end" font-size="12" fill="#6b7280">48</text>
+<line x1="70" y1="150" x2="690" y2="150" stroke="#e5e7eb"/><text x="62" y="154" text-anchor="end" font-size="12" fill="#6b7280">32</text>
+<line x1="70" y1="195" x2="690" y2="195" stroke="#e5e7eb"/><text x="62" y="199" text-anchor="end" font-size="12" fill="#6b7280">16</text>
+<line x1="70" y1="240" x2="690" y2="240" stroke="#e5e7eb"/><text x="62" y="244" text-anchor="end" font-size="12" fill="#6b7280">0</text>
+</g>
+<rect x="110" y="60" width="110" height="180" fill="#1d4ed8"/>
+<text x="165" y="52" text-anchor="middle" font-size="14" font-weight="600" fill="#1a2332">64</text>
+<text x="165" y="262" text-anchor="middle" font-size="13" fill="#1a2332">fleet-atlas</text>
+<rect x="255" y="206.25" width="110" height="33.75" fill="#1d4ed8"/>
+<text x="310" y="198" text-anchor="middle" font-size="14" font-weight="600" fill="#1a2332">12</text>
+<text x="310" y="262" text-anchor="middle" font-size="13" fill="#1a2332">mvt-website</text>
+<rect x="400" y="214.7" width="110" height="25.3" fill="#1d4ed8"/>
+<text x="455" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#1a2332">9</text>
+<text x="455" y="262" text-anchor="middle" font-size="13" fill="#1a2332">bifrost</text>
+<rect x="545" y="237.2" width="110" height="2.8" fill="#1d4ed8"/>
+<text x="600" y="229" text-anchor="middle" font-size="14" font-weight="600" fill="#1a2332">1</text>
+<text x="600" y="262" text-anchor="middle" font-size="13" fill="#1a2332">bots-fleet</text>
+<text x="26" y="150" text-anchor="middle" font-size="12" fill="#6b7280" transform="rotate(-90 26 150)">commits</text>
+<text x="380" y="300" text-anchor="middle" font-size="12" fill="#6b7280">repo</text>
+</svg>
+<figcaption>Unpushed commits per repo (MEASURED, [S1]). hive is excluded: its 324-commit lead of forge/main is a default-branch artifact; master equals forge/master.</figcaption>
+</figure>
+<p>bifrost's 9 unpushed commits sit on feature branch refactor/bifrost-provider-safe-egress, so they are work in flight, not lost work. ~/projects diverged means local commits and forge commits both advanced; a merge decision is owed.</p>
+</section>
+
+<section id="portrait">
+<h2>Portrait repair: 15 of 15 fixed, one not live</h2>
+<p>The resumed games workorder names 15 cabinets. All 15 carry 2026-12-11 fix(arcade): portrait commits, all pushed and clean (MEASURED, [S3]). Live bundle parity holds for 14 of 15. QuestHall is the residual: the fix is committed at d4c6c33 but the live site serves index-DRLoEEpp.js built from 911f50c (MEASURED, [S3], [Q1]). One redeploy closes it. The workorder also still needs its acceptance line and the D1 through D5 decision receipts.</p>
+</section>
+
+<section id="workorders">
+<h2>Workorders: 19 closed, 6 overdue on paper only</h2>
+<p>Of 27 workorder files, 19 are closed (MEASURED, [S6]). Six sit at dispatched-pending-swan-ack with deadlines from 2026-12-05 to 2026-12-07 (MEASURED, [S6]): HARNESS-FACTORY-RESEARCH, LOCAL-LANE-POLICY, MONDAY-POLISH, OPENCODE-HARNESS-AUDIT, SPECIALTY-CLAWS, TINSEL-REVIEW. Every deliverable doc exists under fleet-control/docs except LOCAL-LANE-POLICY, which was an instruction-surface update. The open item is therefore the closure trail: swan ack plus a DONE line, not missing work. Two dailies are active (2026-12-08 with Chair gates G3 XERJ rebuild, nest upgrade, credential rotation, nest duplicate delete; 2026-12-11 with D1 through D5), and two standing watch workorders run continuously. The morning report artifact is current.</p>
+</section>
+
+<section id="checkboxes">
+<h2>Checkboxes: 71 files carry 531 open items</h2>
+<p>The verified recount under fleet-control finds 71 files with open checkboxes and 531 open checkbox lines (MEASURED, [S2]). The wave-1 lane reported 69 files and 477 lines at a narrower scope; the recount is the figure carried here. Hotspots: SQUARESPACE-CHANGES 40 open, 03-onboarding-checklist 38, ornith-auditor AUDIT 30, THE-DREAM-DOCUMENT 28, improvement-cycle 19. These are documentation debt, not live commitments; none carries an owner and next step.</p>
+</section>
+
+<section id="state">
+<h2>State files and stale artifacts</h2>
+<ul>
+<li>boulder.json points its active_work_id at a completed work and does not track the portrait work (S6 journal). Low risk bookkeeping defect; fix by nulling the pointer when the next work starts.</li>
+<li>8 genuine gitlink mismatches between the ~/projects superproject and nested HEADs (MEASURED, [S4]): fleet-atlas, fleet-control/bots-fleet, fleet-control/fleet, fleet-control/fleet-monitors, fleet-control/hive, inference/ComfyUI, web-product/jumex-console, web-product/jumex-web.</li>
+<li>16 repo dirs have non-clean state overall (12 dirty, 5 unpushed, 1 stashed) from the wave-1 orchestrator sweep.</li>
+<li>Stale worktree dirs arcade-attract and otl-ui remain under ~/worktrees, both clean and without commits.</li>
+<li>omo-harness-config carries one uncommitted change: agent/settings.json drops the openrouter muse-ember free model from lookAt.models. Land it in the repo or revert it.</li>
+<li>The 20261211-122550 research run has full materials but no outcome finalization; its report and synthesis exist.</li>
+</ul>
+</section>
+
+<section id="refuted">
+<h2>Refuted and annexed claims</h2>
+<ul>
+<li>WO-2026-06-29-024 (postgres dedup UNIQUE constraint) called STILL-LIVE by the archive lane is REFUTED: the live database has no messages_unique_agent_msg_ts constraint on fleet_logs.messages, the schema moved to agent_id/timestamp, and pg-dedup.sh is absent (MEASURED, [S5], [Q2]). Annexed as stale.</li>
+<li>The hive 324-unpushed reading is REFUTED as a default-branch artifact; master equals forge/master (MEASURED, [S1]).</li>
+<li>The original portrait claim (13 of 15 unfinished) is REFUTED by commits and parity evidence; all 15 are fixed (MEASURED, [S3]).</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>How this report was made</h2>
+<p>Collection was command-only: seven explore lanes swept repo state, workorders, archives, gitlinks and ~/omo artifacts; the orchestrator then ran the verification passes itself (parity loop, gitlink check, live database query, census recount, per-cabinet git log). Every supported claim went through a skeptic debate round (7 rounds, debate-log.md); refuted claims are annexed above. Numbers are tagged MEASURED against sources S1 to S7. The fact ledger holds 16 measured facts and 4 quotes; the claim graph carries 12 claims, 6 verified and 3 refuted.</p>
+</section>
+
+<section id="sources" class="sources">
+<h2>Sources</h2>
+<dl>
+<dt>[S1] Parity sweep, 36 vault-forge repos</dt>
+<dd>Command artifact, git fetch + ls-remote + merge-base, 2026-12-12T00:00Z. Primary.</dd>
+<dt>[S2] Checkbox census recount</dt>
+<dd>Command artifact, grep over fleet-control markdown, 2026-12-12T00:10Z. Primary.</dd>
+<dt>[S3] Portrait repair verification</dt>
+<dd>Command artifact, git log per cabinet + live-parity.md, 2026-12-12T00:15Z. Primary.</dd>
+<dt>[S4] Gitlink mismatch check</dt>
+<dd>Command artifact, git ls-files --stage vs nested HEAD, 2026-12-12T00:05Z. Primary.</dd>
+<dt>[S5] WO-024 live database check</dt>
+<dd>Command artifact, sudo postgres psql constraint query, 2026-12-11T23:52Z. Primary.</dd>
+<dt>[S6] Workorder status audit</dt>
+<dd>Command artifact over fleet-control/workorders, 27 files, 2026-12-11T23:47Z. Primary.</dd>
+<dt>[S7] WORKORDER-2026-12-11 decision requests</dt>
+<dd>File excerpt, D1 through D5 and acceptance criteria. Primary.</dd>
+</dl>
+</section>
+
+<footer>ROBIN seat, Jumex AI fleet. Session dir /home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work. Deliverables: report.html, SYNTHESIS.md.</footer>
+</main>
+</body>
+</html>
+

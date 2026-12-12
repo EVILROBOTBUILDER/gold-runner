@@ -1,0 +1,38 @@
+{
+  "default/GO": {
+    "iceman-contributor-free": 200,
+    "beam-contributor": 200,
+    "subq-savant-1.4-free": 200,
+    "muse-ember-1.1-free": 200
+  },
+  "default/ZEN": {
+    "jev-1.13-free": 429,
+    "text-embedding-3-small": 400,
+    "jev-1.14": 400,
+    "gpt-transcribe": 400,
+    "grok-voice-transcribe-2.0": 400,
+    "seaglass-alpha-free": 429,
+    "gemini-nano-banana-3": 400
+  },
+  "botspace/GO": {
+    "deepseek-v4.1-flash": 200,
+    "muse-spark-1.3-contributor": 200,
+    "gpt-6-luna": 200,
+    "claude-haiku-5-5": 200,
+    "mimo-v2.6-flash": 200,
+    "iceman-contributor-free": 200,
+    "hy4-flash": 200,
+    "beam-contributor": 200,
+    "subq-savant-1.4-free": 200,
+    "muse-ember-1.1-free": 200
+  },
+  "botspace/ZEN": {
+    "iceman-free": 429,
+    "jev-1.13-free": 429,
+    "seaglass-alpha-free": 429,
+    "subq-savant-1.4-free": 429,
+    "flint-v1.1-free": 429,
+    "gemini-nano-banana-3": 400,
+    "hy4-flash-free": 429
+  }
+}

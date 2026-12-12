@@ -1,0 +1,5 @@
+Session state artifacts, ulw-research run 20261211-173521-vault-unfinished-work, checked 2026-12-12T00:20Z.
+Worktrees: ~/worktrees/arcade-attract and ~/worktrees/otl-ui remain on disk, both clean, no commits ahead of their bases.
+omo-harness-config: one uncommitted change, agent/settings.json drops the openrouter muse-ember free model from lookAt.models.
+Research run 20261211-122550: materials complete, outcome.json not finalized.
+Debate: seven skeptic attack rounds journaled in debate-log.md; claims C6, C8, C9 refuted and annexed.

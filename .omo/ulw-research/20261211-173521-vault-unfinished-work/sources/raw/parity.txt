@@ -1,0 +1,5 @@
+Parity sweep 2026-12-12T00:00Z, 36 vault-forge repos, read-only fetch + ls-remote + merge-base.
+Verdict counts: in-parity 31, diverged 1, local-ahead with unpushed commits 4.
+Diverged: /home/mark/projects registry/stage-b (local 373009e vs forge acb9802).
+Local-ahead: /home/mark/projects/fleet-control/bots-fleet unpushed=1; /home/mark/projects/bifrost unpushed=9 (feature branch refactor/bifrost-provider-safe-egress); /home/mark/projects/fleet-atlas unpushed=64; /home/mark/projects/web-product/mvt-website unpushed=12.
+Note: hive master==forge/master in-parity; hive leads forge/main by 324 commits as a default-branch artifact, not unpushed work.

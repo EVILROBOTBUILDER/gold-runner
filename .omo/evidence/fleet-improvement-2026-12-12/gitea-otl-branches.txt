@@ -1,0 +1,161 @@
+Gitea otl-v3 branch triage evidence - 2026-12-12
+Repository: mark/otl-v3
+API base: http://192.168.1.88:3000/api/v1 (token supplied via environment; value not recorded)
+Generated UTC: 2026-12-12T03:44:21.865006+00:00
+
+== Branch inventory (26 branches, commit timestamp from API) ==
+mirror/bigqwen-20261205	495eb4b51976	2026-12-11T00:36:33-06:00	compare_total=343	protected=False
+ulw/next-steps-t2	7f6a7d8663c0	2026-12-10T17:02:15-06:00	compare_total=335	protected=False
+bigqwen-20261205	bde62fd99709	2026-12-09T17:14:24-06:00	compare_total=295	protected=False
+qwen/lead-20261204	f264b26a7e65	2026-12-07T14:25:15-06:00	compare_total=252	protected=False
+courier/ses_db30fb78bffeH4pE79uJ55UhwQ	8055e554c185	2026-12-06T14:11:03-06:00	compare_total=272	protected=False
+courier/ses_db30fb78fffe6xHk6s4NpVEE5P	c944228ee4e4	2026-12-06T14:02:50-06:00	compare_total=272	protected=False
+courier/ses_db32f2242ffeEl3LOAUMHPfkhW	d9848d4537b8	2026-12-06T13:54:30-06:00	compare_total=251	protected=False
+courier/ses_db32f223dffebICVEnOv5SfUlF	adbdc46bba01	2026-12-06T13:37:39-06:00	compare_total=251	protected=False
+courier/ses_db32f2243ffeIzeAWLnRvrbE40	238949d1ddb1	2026-12-06T13:32:02-06:00	compare_total=251	protected=False
+courier/ses_db34d4465ffenZ8SVW9a86kQA6	bf658794ab70	2026-12-06T13:21:55-06:00	compare_total=265	protected=False
+courier/ses_db34d4473ffeAgQZAnqMtaqBto	ff08bd903037	2026-12-06T13:07:16-06:00	compare_total=251	protected=False
+courier/ses_db34d4479ffeur2KsGsCTGoQhT	0e598477ff9c	2026-12-06T13:06:49-06:00	compare_total=251	protected=False
+courier/ses_db36391c8ffeO4mQmo2GGT6T29	5be4438f2d32	2026-12-06T12:41:05-06:00	compare_total=251	protected=False
+courier/ses_db36391c0ffeyuR1PZwIn36FI4	6e684b4bd993	2026-12-06T12:39:02-06:00	compare_total=251	protected=False
+courier/ses_db36391cfffeVmIdy1cELcdJ2Z	5a0d56398102	2026-12-06T12:37:57-06:00	compare_total=251	protected=False
+agent/otl-deep-re	17c79ba31f46	2026-12-03T18:34:41-06:00	compare_total=n/a	protected=False
+master	53794376713c	2026-12-03T14:06:05-06:00	compare_total=0	protected=False
+screens/2026-11-21	d0df4396466a	2026-12-03T14:04:02-06:00	compare_total=2	protected=False
+parity-server/P00b	13d9101e2ff8	2026-12-03T09:13:39-06:00	compare_total=202	protected=False
+courier/ses_df9454146ffeSMllfNoD15Mapx	e602942ad8e7	2026-11-22T23:06:58-06:00	compare_total=1	protected=False
+courier/ses_df9454145ffeqGMeIjMqN0fw97	c4f1dc759a1d	2026-11-22T22:59:43-06:00	compare_total=1	protected=False
+courier/ses_dfe569c6bffdXjUVeK2rd87Dwu	c9af5effe7bf	2026-11-21T23:20:29-06:00	compare_total=1	protected=False
+courier/ses_dfe569c6bffeEJqOP4U1eBfFOB	2de898b58e14	2026-11-21T23:13:14-06:00	compare_total=1	protected=False
+courier/ses_e0076d5b3ffe39GHKsUVVVYh6M	42fa461b0888	2026-11-21T13:29:08-06:00	compare_total=1	protected=False
+courier/ses_e0076d5b6ffe67WIoyv4oXVC82	1bc224650f5c	2026-11-21T13:25:32-06:00	compare_total=1	protected=False
+courier/ses_e1e7293aaffejHiXAneFHlG0Ij	720fdeeda9ad	2026-11-15T21:20:03-06:00	compare_total=1	protected=False
+
+== Merge comparison (GET /compare/agent/otl-deep-re...<branch>) ==
+total_commits=0 means fully merged into the then-default branch.
+bigqwen-20261205	HTTP 200	total_commits=295
+courier/ses_db30fb78bffeH4pE79uJ55UhwQ	HTTP 200	total_commits=272
+courier/ses_db30fb78fffe6xHk6s4NpVEE5P	HTTP 200	total_commits=272
+courier/ses_db32f223dffebICVEnOv5SfUlF	HTTP 200	total_commits=251
+courier/ses_db32f2242ffeEl3LOAUMHPfkhW	HTTP 200	total_commits=251
+courier/ses_db32f2243ffeIzeAWLnRvrbE40	HTTP 200	total_commits=251
+courier/ses_db34d4465ffenZ8SVW9a86kQA6	HTTP 200	total_commits=265
+courier/ses_db34d4473ffeAgQZAnqMtaqBto	HTTP 200	total_commits=251
+courier/ses_db34d4479ffeur2KsGsCTGoQhT	HTTP 200	total_commits=251
+courier/ses_db36391c0ffeyuR1PZwIn36FI4	HTTP 200	total_commits=251
+courier/ses_db36391c8ffeO4mQmo2GGT6T29	HTTP 200	total_commits=251
+courier/ses_db36391cfffeVmIdy1cELcdJ2Z	HTTP 200	total_commits=251
+courier/ses_df9454145ffeqGMeIjMqN0fw97	HTTP 200	total_commits=1
+courier/ses_df9454146ffeSMllfNoD15Mapx	HTTP 200	total_commits=1
+courier/ses_dfe569c6bffdXjUVeK2rd87Dwu	HTTP 200	total_commits=1
+courier/ses_dfe569c6bffeEJqOP4U1eBfFOB	HTTP 200	total_commits=1
+courier/ses_e0076d5b3ffe39GHKsUVVVYh6M	HTTP 200	total_commits=1
+courier/ses_e0076d5b6ffe67WIoyv4oXVC82	HTTP 200	total_commits=1
+courier/ses_e1e7293aaffejHiXAneFHlG0Ij	HTTP 200	total_commits=1
+master	HTTP 200	total_commits=0
+mirror/bigqwen-20261205	HTTP 200	total_commits=343
+parity-server/P00b	HTTP 200	total_commits=202
+qwen/lead-20261204	HTTP 200	total_commits=252
+screens/2026-11-21	HTTP 200	total_commits=2
+ulw/next-steps-t2	HTTP 200	total_commits=335
+
+== Deletions ==
+Confirmed fully merged non-default branches: master (total_commits=0).
+Exempt snapshots: screens/2026-11-21 (total_commits=2, not merged), master (snapshot).
+Eligible for deletion after snapshot exemption: none. DELETE calls issued: 0.
+
+== Default branch change ==
+Pre-change default: agent/otl-deep-re
+GET compare agent/otl-deep-re...master: HTTP 200, total_commits=0 (master fully merged; compatible criterion met)
+GET compare master...agent/otl-deep-re: HTTP 200, total_commits=2 (old default is 2 docs commits ahead of master; those commits remain on agent/otl-deep-re)
+PATCH /repos/mark/otl-v3 default_branch=master: HTTP 200
+Verification GET /repos/mark/otl-v3: HTTP 200, default_branch=master
+
+== Unmerged courier/ses_* backlog (do not merge; no action taken) ==
+Count: 18 (audit reported 11; API comparison finds 18: 11 with 251-272 divergent commits and 7 with 1 divergent commit).
+courier/ses_db30fb78bffeH4pE79uJ55UhwQ	total_commits=272	commit=8055e554c185	date=2026-12-06T14:11:03-06:00
+courier/ses_db30fb78fffe6xHk6s4NpVEE5P	total_commits=272	commit=c944228ee4e4	date=2026-12-06T14:02:50-06:00
+courier/ses_db34d4465ffenZ8SVW9a86kQA6	total_commits=265	commit=bf658794ab70	date=2026-12-06T13:21:55-06:00
+courier/ses_db32f223dffebICVEnOv5SfUlF	total_commits=251	commit=adbdc46bba01	date=2026-12-06T13:37:39-06:00
+courier/ses_db32f2242ffeEl3LOAUMHPfkhW	total_commits=251	commit=d9848d4537b8	date=2026-12-06T13:54:30-06:00
+courier/ses_db32f2243ffeIzeAWLnRvrbE40	total_commits=251	commit=238949d1ddb1	date=2026-12-06T13:32:02-06:00
+courier/ses_db34d4473ffeAgQZAnqMtaqBto	total_commits=251	commit=ff08bd903037	date=2026-12-06T13:07:16-06:00
+courier/ses_db34d4479ffeur2KsGsCTGoQhT	total_commits=251	commit=0e598477ff9c	date=2026-12-06T13:06:49-06:00
+courier/ses_db36391c0ffeyuR1PZwIn36FI4	total_commits=251	commit=6e684b4bd993	date=2026-12-06T12:39:02-06:00
+courier/ses_db36391c8ffeO4mQmo2GGT6T29	total_commits=251	commit=5be4438f2d32	date=2026-12-06T12:41:05-06:00
+courier/ses_db36391cfffeVmIdy1cELcdJ2Z	total_commits=251	commit=5a0d56398102	date=2026-12-06T12:37:57-06:00
+courier/ses_df9454145ffeqGMeIjMqN0fw97	total_commits=1	commit=c4f1dc759a1d	date=2026-11-22T22:59:43-06:00
+courier/ses_df9454146ffeSMllfNoD15Mapx	total_commits=1	commit=e602942ad8e7	date=2026-11-22T23:06:58-06:00
+courier/ses_dfe569c6bffdXjUVeK2rd87Dwu	total_commits=1	commit=c9af5effe7bf	date=2026-11-21T23:20:29-06:00
+courier/ses_dfe569c6bffeEJqOP4U1eBfFOB	total_commits=1	commit=2de898b58e14	date=2026-11-21T23:13:14-06:00
+courier/ses_e0076d5b3ffe39GHKsUVVVYh6M	total_commits=1	commit=42fa461b0888	date=2026-11-21T13:29:08-06:00
+courier/ses_e0076d5b6ffe67WIoyv4oXVC82	total_commits=1	commit=1bc224650f5c	date=2026-11-21T13:25:32-06:00
+courier/ses_e1e7293aaffejHiXAneFHlG0Ij	total_commits=1	commit=720fdeeda9ad	date=2026-11-15T21:20:03-06:00
+
+== Other non-default branches left untouched (not merged) ==
+bigqwen-20261205	total_commits=295
+mirror/bigqwen-20261205	total_commits=343
+parity-server/P00b	total_commits=202
+qwen/lead-20261204	total_commits=252
+screens/2026-11-21	total_commits=2
+ulw/next-steps-t2	total_commits=335
+
+== Verification ==
+GET branches after change: HTTP 200, count=26
+All 26 original branch names still present: True
+Snapshots present: {master, screens/2026-11-21}
+Deleted branches absent from API list: n/a (no DELETE calls issued)
+API calls recorded: 50; 4xx/5xx count: 0
+Secret material: none recorded in this artifact.
+
+== API call log (no credentials) ==
+001	GET	/repos/mark/otl-v3	HTTP 200
+002	GET	/repos/mark/otl-v3/branches?limit=100	HTTP 200
+003	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...master	HTTP 200
+004	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db30fb78bffeH4pE79uJ55UhwQ	HTTP 200
+005	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...screens%2F2026-11-21	HTTP 200
+006	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...master	HTTP 200
+007	GET	/repos/mark/otl-v3/compare/master...agent%2Fotl-deep-re	HTTP 200
+008	GET	/repos/mark/otl-v3/compare/master...agent%2Fotl-deep-re	HTTP 200
+009	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...mirror%2Fbigqwen-20261205	HTTP 200
+010	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...ulw%2Fnext-steps-t2	HTTP 200
+011	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...bigqwen-20261205	HTTP 200
+012	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...qwen%2Flead-20261204	HTTP 200
+013	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db30fb78bffeH4pE79uJ55UhwQ	HTTP 200
+014	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db30fb78fffe6xHk6s4NpVEE5P	HTTP 200
+015	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db32f2242ffeEl3LOAUMHPfkhW	HTTP 200
+016	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db32f223dffebICVEnOv5SfUlF	HTTP 200
+017	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db32f2243ffeIzeAWLnRvrbE40	HTTP 200
+018	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db34d4465ffenZ8SVW9a86kQA6	HTTP 200
+019	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db34d4473ffeAgQZAnqMtaqBto	HTTP 200
+020	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db34d4479ffeur2KsGsCTGoQhT	HTTP 200
+021	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db36391c8ffeO4mQmo2GGT6T29	HTTP 200
+022	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db36391c0ffeyuR1PZwIn36FI4	HTTP 200
+023	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_db36391cfffeVmIdy1cELcdJ2Z	HTTP 200
+024	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...master	HTTP 200
+025	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...screens%2F2026-11-21	HTTP 200
+026	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...parity-server%2FP00b	HTTP 200
+027	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_df9454146ffeSMllfNoD15Mapx	HTTP 200
+028	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_df9454145ffeqGMeIjMqN0fw97	HTTP 200
+029	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_dfe569c6bffdXjUVeK2rd87Dwu	HTTP 200
+030	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_dfe569c6bffeEJqOP4U1eBfFOB	HTTP 200
+031	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e0076d5b3ffe39GHKsUVVVYh6M	HTTP 200
+032	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e0076d5b6ffe67WIoyv4oXVC82	HTTP 200
+033	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e1e7293aaffejHiXAneFHlG0Ij	HTTP 200
+034	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_df9454146ffeSMllfNoD15Mapx	HTTP 200
+035	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_df9454145ffeqGMeIjMqN0fw97	HTTP 200
+036	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_dfe569c6bffdXjUVeK2rd87Dwu	HTTP 200
+037	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_dfe569c6bffeEJqOP4U1eBfFOB	HTTP 200
+038	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e0076d5b3ffe39GHKsUVVVYh6M	HTTP 200
+039	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e0076d5b6ffe67WIoyv4oXVC82	HTTP 200
+040	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...courier%2Fses_e1e7293aaffejHiXAneFHlG0Ij	HTTP 200
+041	GET	/repos/mark/otl-v3/compare/courier%2Fses_db30fb78bffeH4pE79uJ55UhwQ...agent%2Fotl-deep-re	HTTP 200
+042	GET	/repos/mark/otl-v3/compare/mirror%2Fbigqwen-20261205...agent%2Fotl-deep-re	HTTP 200
+043	GET	/repos/mark/otl-v3/compare/screens%2F2026-11-21...agent%2Fotl-deep-re	HTTP 200
+044	GET	/repos/mark/otl-v3/compare/courier%2Fses_e1e7293aaffejHiXAneFHlG0Ij...agent%2Fotl-deep-re	HTTP 200
+045	GET	/repos/mark/otl-v3	HTTP 200
+046	GET	/repos/mark/otl-v3/compare/agent%2Fotl-deep-re...master	HTTP 200
+047	GET	/repos/mark/otl-v3/compare/master...agent%2Fotl-deep-re	HTTP 200
+048	PATCH	/repos/mark/otl-v3	HTTP 200
+049	GET	/repos/mark/otl-v3	HTTP 200
+050	GET	/repos/mark/otl-v3/branches?limit=100	HTTP 200

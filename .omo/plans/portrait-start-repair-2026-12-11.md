@@ -33,3 +33,6 @@ Writing workorder and todos.
 
 ## Learnings
 - Never deploy to nest /var/www without Chair gate; local repo fix + pushed commit is in scope.
+
+## Authority update
+- Chair approved the active wave outright; no further Chair gate required for live cabinet deployment within these 15 slugs once verified.

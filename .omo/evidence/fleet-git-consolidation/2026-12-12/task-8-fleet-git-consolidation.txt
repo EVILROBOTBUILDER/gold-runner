@@ -1,0 +1,103 @@
+Task 8 - Write canonical repo-identity and inventory truth doc (delivers IS-6)
+Date: 2026-12-12
+Plan: .omo/plans/fleet-git-consolidation.md todo 8
+Scope: live repos in /home/mark/projects. No push, no force-push, no foreign WIP staged.
+
+DELIVERABLES
+- Doc: /home/mark/projects/fleet-control/docs/REPO-INVENTORY-2026-12-12.md (135 lines, new file)
+- Commit: d558a2a3edef35b269b1624fd5486a17d3f1fb21
+  "docs(fleet-control): canonical repo identity and inventory"
+  Staged with explicit pathspec, committed with:
+  git -C /home/mark/projects commit -m "docs(fleet-control): canonical repo identity and inventory" -- fleet-control/docs/REPO-INVENTORY-2026-12-12.md
+- This evidence artifact.
+
+CROSS-CHECKS READ BEFORE WRITING (confirmed artifacts)
+- task-1 (baseline): superproject tip 373009e8c64e0661085d880fdcae43c0c1e1038a, 33 gitlinks, 56 nested repos, 97 forge repos. Space path sha e4feb00ac4cb0959b3a3b01bf2cc155766c671d2.
+- task-2 (classification): 22 untracked repos, 7 fleet-hosted, 15 third-party, 0 UNKNOWN. diagram-design excluded as already gitlinked.
+- task-3 (retirement): zero dated retirements. Only candidate is the duplicate pair llama-cpp-k2horizon.git vs llama.cpp-k2horizon.git, both forge HEAD 42adf019f76013dac873b5b43950d54d5ab27216.
+- task-6 (gitlinks, commit 5a8d7ef742430cc4f68418a0ecb0894a297652de): 33 to 37 gitlinks. Added fleet-remote-support, media-rip, opencode-usage-keeper, rea. Deferred fleet-marquee and omo-harness-config. Unborn fleet-comfyui-projects.
+- task-7 (exclusions, commit d92eafb22743edb9664becbe13c7ff6d6a06cd48): REPO-EXCLUSIONS-2026-12-12.md, 16 rows, includes fleet-comfyui-projects as unborn.
+
+LIVE PROBE METHOD (run at write time, then re-sampled for QA)
+- Gitlink set: git -C /home/mark/projects ls-files --stage, mode 160000, full lines. Count 37.
+- Per repo HEAD: git -C <path> rev-parse HEAD. All 37 gitlinked plus 2 deferred returned a 40-hex HEAD.
+- Per repo remotes: git -C <path> remote -v. Unpushed: rev-list --count HEAD --not --remotes.
+- Forge existence for upstream-only rows: ssh listing of ~/git/mark/ on mark@192.168.1.88.
+- Duplicate pair live checks: inference/AGENTS.md:6 names llama.cpp-k2horizon/ (dot form).
+  fleet-atlas/discovery/evidence/2026-10-13-retune.md:33 names inference/llama.cpp-k2horizon.
+  Local checkout forge remote is vault-forge:mark/llama.cpp-k2horizon.git.
+  Hyphen form found in no active config checked. Both bare names exist on the forge.
+
+DOC CONTENTS (40 rows: 37 gitlinked + 2 deferred + 1 unborn)
+- Row 15: inference/Dam and Nest Inference audit and improvement (verbatim, spaces intact).
+  HEAD e4feb00ac4cb0959b3a3b01bf2cc155766c671d2 equals gitlink sha. Parity verified.
+  Forge vault-forge:mark/dam-nest-inference-audit.git. Unpushed 0.
+- Row 3: diagram-design listed as already-gitlinked (160000), forge vault-forge:mark/diagram-design.git,
+  HEAD 639d4b5c1a6b02e3f6ec7c0371bb63dab8f3e82e. Not untracked.
+- Row 40: fleet-comfyui-projects, "UNBORN, not gitlinkable, no HEAD", forge vault-forge:mark/fleet-comfyui-projects.git.
+  Only HEAD-less row.
+- Rows 38, 39: fleet-marquee (HEAD cda025a588def224883fcd63244a11acc5566250, dirty feed/lanes.json, feed/models.py)
+  and omo-harness-config (HEAD 888ec0a200d2365efcdcf61cecdf2ead1b78cd49, dirty agent/settings.json),
+  marked deferred foreign WIP, not gitlinked.
+- UNKNOWN rows from task 2: none. Doc states zero, with task-2 counts.
+- Duplicate pair section: canonical llama.cpp-k2horizon.git (dot form, config-referenced),
+  hyphen form llama-cpp-k2horizon.git flagged for archive in todo 10. Nothing archived here.
+- 8 rows where live HEAD differs from recorded gitlink sha (fleet-atlas, fleet-control/bots-fleet,
+  fleet-control/fleet, fleet-control/fleet-monitors, fleet-control/hive, inference/ComfyUI,
+  web-product/jumex-console, web-product/jumex-web). Both shas printed, divergence flagged.
+- 5 upstream-only gitlinks (inference/ComfyUI, inference/ComfyUI-Manager, inference/llama.cpp,
+  inference/whisper.cpp, ninfer-4090) have no forge remote configured and no matching bare repo on the
+  forge. Their rows name the upstream URL and say "none configured" instead of inventing a forge name.
+
+MANUAL QA (auxiliary CLI surface, exact invocations and observable results)
+1) Sampled HEADs, git -C <path> rev-parse HEAD, compared against doc rows. All match:
+   bifrost => d5ac853bc280d074d5d63612ead5d5ab7e95990b (row 1, match)
+   diagram-design => 639d4b5c1a6b02e3f6ec7c0371bb63dab8f3e82e (row 3, match)
+   inference/Dam and Nest Inference audit and improvement => e4feb00ac4cb0959b3a3b01bf2cc155766c671d2 (row 15, match)
+   inference/llama.cpp-k2horizon => 42adf019f76013dac873b5b43950d54d5ab27216 (row 17, match)
+   fleet-control/fleet => 7098fef854e47b5f46c26455ca0fb5adb1c4577d (row 6, match, differs from index 6dbc091d, flagged)
+   web-product/jumex-web => 543e4e243feee9a27c6eddff52bf00a1d693447d (row 34, match, differs from index d7c7d42f, flagged)
+2) git -C /home/mark/projects ls-files --stage -- diagram-design
+   => 160000 639d4b5c1a6b02e3f6ec7c0371bb63dab8f3e82e 0 diagram-design  (already gitlinked, confirmed)
+3) git -C /home/mark/projects show --stat HEAD
+   => commit d558a2a3edef35b269b1624fd5486a17d3f1fb21, 1 file changed, 135 insertions(+)
+   show --name-only => fleet-control/docs/REPO-INVENTORY-2026-12-12.md only.
+4) git -C /home/mark/projects/fleet-comfyui-projects rev-parse HEAD
+   => fatal: ambiguous argument 'HEAD' ..., exit 128. Recorded as UNBORN in doc row 40, not as a gap.
+5) Row audit of the doc: 40 table rows, 39 rows carry a 40-hex HEAD, exactly 1 UNBORN row.
+6) Foreign WIP untouched: fleet-marquee status still " M feed/lanes.json / M feed/models.py",
+   omo-harness-config still " M agent/settings.json",
+   superproject status still shows " M fleet-control/memory/DECISIONS.md" (parked append not staged).
+
+ADVERSARIAL CLASSES (observables)
+- stale_state: every HEAD, remote, gitlink sha, dirty state, and unpushed count above came from commands
+  run at write time in this session, then 6 rows re-sampled after the commit. Nothing recalled from task
+  artifacts except where explicitly labelled as a cross-check.
+- misleading_success_output: the unborn repo's rev-parse failure (exit 128) is recorded verbatim as UNBORN.
+  The 5 upstream-only rows do not claim a forge URL they do not have. The fleet-monitors row had both a
+  vault-forge remote and an ssh-address origin for the same repo; the doc uses the canonical vault-forge
+  form and notes the origin alias.
+- dirty_worktree: only the new doc was staged (diff --cached --name-only showed exactly one path before
+  commit). Parked DECISIONS.md append and all other foreign WIP remain unstaged and unmodified.
+- repeated_interruptions: doc generation is idempotent. Re-running the probe regenerates the same 40 rows;
+  HEAD samples taken twice (write time and QA time) agree.
+
+VERIFY CHECKLIST
+[x] One row per fleet repo: 40 rows, each with exact path and forge or upstream identity as found live.
+[x] Every row has a verified HEAD except the single explicit UNBORN row.
+[x] Space-in-path gitlink verbatim with parity (HEAD equals gitlink sha e4feb00...).
+[x] diagram-design already-gitlinked (160000), confirmed by ls-files --stage.
+[x] Duplicate pair with config-reference evidence: dot form canonical, hyphen flagged for todo 10.
+[x] Deferred fleet-marquee and omo-harness-config present with state and verified HEADs.
+[x] UNKNOWN count zero from task 2, stated in doc.
+[x] git show --stat HEAD touches only the new doc. No push performed.
+
+cleanup: none
+
+RISKS
+- The 5 upstream-only gitlinks have no vault-forge mirror. If the fleet later mirrors them, their rows
+  need a forge URL update. Today the doc records the true upstream identity instead.
+- 8 nested HEADs have moved past their recorded gitlinks, and bots-fleet (1) plus whisper.cpp (2) carry
+  unpushed commits vs their remotes. Re-pinning and pushing belong to todos 9 and 13, not this doc.
+- HEADs are a snapshot at write time on 2026-12-12. Any later nested commit makes that row stale until
+  this doc is refreshed. The verify command in the doc method section is the refresh path.

@@ -1,0 +1,12 @@
+{
+  "source_id": "S2",
+  "url": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/sources/raw/census.txt",
+  "observed_at": "2026-12-11T23:43:53.842Z",
+  "sha256": "6ac1eac8b4be629a554b592fa7f88dfd6ac40403308332037f80cad843ea144c",
+  "extractor": "model",
+  "revision": null,
+  "kind": "command",
+  "provenance": "primary",
+  "text_source": "decoded",
+  "charset": "utf-8"
+}

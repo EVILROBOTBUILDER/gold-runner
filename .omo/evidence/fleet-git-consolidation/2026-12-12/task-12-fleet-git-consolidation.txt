@@ -1,0 +1,70 @@
+task-12-fleet-git-consolidation - Provision a Gitea token for repo automation (§2 gate)
+date: 2026-12-12
+executor: omo senpi-task st_01a26800 (deep-low)
+Chair authorization: "Authorize a token" (explicit current words, recorded in the ledger). No credential rotation performed.
+
+RESULT: PARTIAL - a WORKING Gitea token was found and the authenticated API probe passes (HTTP 200), but its
+scope is READ-ONLY (read:repository,read:user), so it CANNOT set repository archive flags. The write-scoped
+token step for todo 10's API path is BLOCKED pending a Chair-generated write token. No token was minted,
+rotated, or fabricated by the agent.
+
+================================================================================
+TOKEN SOURCE DECISION
+- Searched the machine's secret stores by NAME/PATH only (no stored value read/printed):
+  env var names (dam+vault: no Gitea/token var), tea config (absent), ~/.git-credentials (1 byte, no
+  Gitea host entry), ~/.netrc (absent), gnome-keyring (secret-tool: no service=gitea entry),
+  ~/.config/gitea (absent), ~/.config/tea (absent).
+- Candidate stores found on disk:
+  * /home/mark/projects/fleet-control/fleet/secrets/services/gitea.env  (mode 600)  -> GITEA_TOKEN WORKS
+  * /home/mark/projects/fleet-seeds/gitea-token.env                     (mode 600)  -> GITEA_TOKEN STALE (401)
+- Decision: reuse the working token from gitea.env (Gitea DB token name "fleet-machines-rotated-20260925-v2",
+  matched by token_last_eight WITHOUT printing either value; scope in DB = read:repository,read:user).
+  No new token minted. (vault gitea 1.27.2 does expose `gitea admin user generate-access-token`, but
+  credentials are Chair-only per the plan and the brief says not to create one.)
+
+================================================================================
+STORAGE
+- Path: /home/mark/.config/fleet/secrets/gitea-token   (mode 600, dir 700)
+- Outside any git repository: `git -C /home/mark/.config rev-parse --show-toplevel` -> "fatal: not a git
+  repository", rc=128. Source gitea.env was left untouched (used by other consumers per
+  ~/.config/environment.d/INDEX.conf).
+- Content: GITEA_TOKEN=<value> (value never printed).
+
+================================================================================
+WORKING AUTHENTICATED PROBE (live, re-probed now)
+$ F=/home/mark/.config/fleet/secrets/gitea-token; TOKEN=$(sed -n 's/^GITEA_TOKEN=//p' $F)
+$ curl -s -o /dev/null -w '%{http_code}' -H "Authorization: token $TOKEN" http://192.168.1.88:3000/api/v1/version
+200
+$ curl -s -o /dev/null -w '%{http_code}' -H "Authorization: token $TOKEN" http://192.168.1.88:3000/api/v1/user
+200
+$ curl -s -o /dev/null -w '%{http_code}' -H "Authorization: token $TOKEN" http://192.168.1.88:3000/api/v1/repos/mark/llama-cpp-k2horizon
+200
+$ curl -s -H "Authorization: token $TOKEN" http://192.168.1.88:3000/api/v1/version
+{"version":"1.27.2"}
+
+FINGERPRINT: sha256 first 8 hex = 47adab6e
+  ($ sed -n 's/^GITEA_TOKEN=//p' <storage> | tr -d '\n' | sha256sum | cut -c1-8)
+
+================================================================================
+BLOCKER - write scope for archive automation (todo 10 API path)
+- The token's DB scope is "read:repository,read:user"; Gitea enforces scopes, so
+  PATCH /api/v1/repos/{owner}/{repo} (archive) would be refused. Not tested destructively.
+- Exact Chair action needed: sign in at http://192.168.1.88:3000/ -> Settings -> Applications ->
+  Generate New Token -> select repository READ+WRITE (or "all") -> hand the value to the agent (or place it
+  in /home/mark/.config/fleet/secrets/gitea-token). Alternative Chair-driven path: on vault run
+  `gitea admin user generate-access-token --username mark --scopes all` (admin CLI, Chair's call).
+- todo 10 fallback remains the Gitea web UI (Chair-driven).
+
+================================================================================
+ADVERSARIAL OBSERVABLES
+- stale_state: re-probed live now. fleet-seeds token -> HTTP 401 {"message":"invalid username, password or
+  token"} (stale, discarded). Current token -> 200 on version/user/repo-read.
+- misleading_success_output: unauthenticated /api/v1/version -> HTTP 403 (not a pass); only the 200 with the
+  Authorization header counts. HTTP 403/401 recorded as failures, never as success.
+- dirty_worktree: the storage path is outside every git repo (rc=128 above); no secret file added to any repo.
+- repeated_interruptions: the store step is idempotent - re-run output: "already present, unchanged" (fingerprint unchanged 47adab6e).
+- zero rotation: no existing credential changed or revoked.
+
+cleanup: none
+RISKS: the stored token is read-only; archive automation stays blocked until the Chair issues a write token.
+

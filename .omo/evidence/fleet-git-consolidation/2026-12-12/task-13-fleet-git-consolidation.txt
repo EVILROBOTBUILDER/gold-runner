@@ -1,0 +1,122 @@
+# Task 13 - Push the superproject registry/stage-b to forge (§2 gate)
+# fleet-git-consolidation
+# Date: 2026-12-12
+# Executor: omo senpi-task child st_01a2680a (did NOT delegate)
+# LIVE REPOS mode: real repos. NO force-push, NO tag push, NO other branch.
+# Authority: Chair's explicit current words "Push all three" (recorded in ledger),
+#   scoped by this brief to registry/stage-b -> forge registry/stage-b ONLY.
+# Precondition: nested pushes done (todo 9 confirmed bots-fleet ahead 0, commit d2085a9e).
+# Inputs: plan todo 13, current task brief.
+
+================================================================
+1. PRE AHEAD-BEHIND (fresh `git fetch forge` first - stale_state guard)
+================================================================
+Superproject: /home/mark/projects
+Remote: forge = vault-forge:mark/projects.git
+Local HEAD == registry/stage-b: 0ce7a76927ea0729598d8fcb93fe856faee230cb
+forge/registry/stage-b (pre):  373009e8c64e0661085d880fdcae43c0c1e1038a
+
+$ git -C /home/mark/projects fetch forge          # exit 0, no ref change
+$ git -C /home/mark/projects rev-list --left-right --count registry/stage-b...forge/registry/stage-b
+6	0
+  (6 ahead, 0 behind - matches "3 or more ahead, 0 behind"; behind 0 so no stop condition.)
+
+================================================================
+2. COMMITS BEING PUSHED (forge/registry/stage-b..registry/stage-b)
+================================================================
+$ git -C /home/mark/projects log --oneline forge/registry/stage-b..registry/stage-b
+0ce7a769 docs(fleet-control): confirm llama-cpp archive
+055f6731 docs(fleet-control): record approved archive of llama-cpp-k2horizon duplicate (Chair UI pending)
+d2085a9e chore(projects): gitlink deferred fleet repos after push
+d558a2a3 docs(fleet-control): canonical repo identity and inventory
+d92eafb2 chore: ignore inference/llama-swap and document third-party repo exclusions (2026-12-12)
+5a8d7ef7 chore(projects): gitlink fleet-owned nested repos
+
+Per-commit file lists (git show --stat):
+- 5a8d7ef7: .gitignore(-1), REPO-HYGIENE-2026-12-05.md, DECISIONS.md(+4),
+            gitlinks fleet-remote-support, media-rip, opencode-usage-keeper, rea
+- d92eafb2: .gitignore(+1), REPO-EXCLUSIONS-2026-12-12.md
+- d558a2a3: REPO-INVENTORY-2026-12-12.md (+135)
+- d2085a9e: .gitignore(-1), gitlinks fleet-marquee, omo-harness-config
+- 055f6731: REMOVALS.log (+101)
+- 0ce7a769: REMOVALS.log (+1)
+
+All six are this run's consolidation commits (todo 6 gitlinks, todo 7 ignores,
+todo 8 inventory doc, todo 10 archive ledger lines). No foreign WIP commit.
+
+================================================================
+3. DIRTY-WORKTREE GUARD (foreign parked WIP)
+================================================================
+$ git -C /home/mark/projects diff --cached --name-only
+(empty - staged area clean)
+
+The worktree carries foreign parked WIP as UNSTAGED modifications/untracked
+files (e.g. M fleet-control/memory/DECISIONS.md, M fleet-control/hive, ...).
+None of it is staged, so none of it is in the pushed commits.
+
+DECISIONS.md disambiguation:
+- In the commits: 5a8d7ef7 added the 2026-12-12 "SUPERSEDED (partial)" note (+4).
+- In the worktree: a DIFFERENT unstaged +3 append (2026-12-09 OMO/Robin notes).
+$ git -C /home/mark/projects diff --stat -- fleet-control/memory/DECISIONS.md
+ fleet-control/memory/DECISIONS.md | 3 +++
+POST-PUSH:
+$ git -C /home/mark/projects status --short -- fleet-control/memory/DECISIONS.md
+M fleet-control/memory/DECISIONS.md      (still unstaged, NOT pushed)
+
+================================================================
+4. EXACT PUSH COMMAND AND VERBATIM OUTPUT
+================================================================
+$ git -C /home/mark/projects push forge registry/stage-b:registry/stage-b
+(exit 0)
+STDOUT: (empty)
+STDERR:
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remote:
+remote: Create a new pull request for 'registry/stage-b':
+remote:   http://vault:3000/mark/projects/pulls/new/registry/stage-b
+remote:
+To vault-forge:mark/projects.git
+   373009e8..0ce7a769  registry/stage-b -> registry/stage-b
+
+misleading_success_output guard: the ref line is a FAST-FORWARD update
+(373009e8..0ce7a769). No "non-fast-forward", no "forced update", no "+" prefix.
+
+================================================================
+5. POST VERIFICATION
+================================================================
+$ git -C /home/mark/projects fetch forge           # exit 0
+$ git -C /home/mark/projects rev-list --left-right --count registry/stage-b...forge/registry/stage-b
+0	0
+$ git -C /home/mark/projects rev-parse registry/stage-b
+0ce7a76927ea0729598d8fcb93fe856faee230cb
+$ git -C /home/mark/projects rev-parse forge/registry/stage-b
+0ce7a76927ea0729598d8fcb93fe856faee230cb
+$ git -C /home/mark/projects ls-remote forge refs/heads/registry/stage-b
+0ce7a76927ea0729598d8fcb93fe856faee230cb	refs/heads/registry/stage-b
+
+VERDICT: ahead 0, behind 0; forge ref == local HEAD == 0ce7a769. PASS.
+
+Content check of the pushed range (diff forge/registry/stage-b..registry/stage-b
+before push) included: .gitignore, REMOVALS.log, REPO-EXCLUSIONS-2026-12-12.md,
+REPO-HYGIENE-2026-12-05.md, REPO-INVENTORY-2026-12-12.md, DECISIONS.md,
+and gitlinks fleet-marquee, fleet-remote-support, media-rip, omo-harness-config,
+opencode-usage-keeper, rea.
+
+================================================================
+6. ADVERSARIAL OBSERVABLES
+================================================================
+- stale_state: fetched forge immediately before measuring pre-state and again
+  before post-state; forge ref unchanged pre-push (373009e8).
+- misleading_success_output: verbatim push output captured (section 4);
+  fast-forward ref line, no non-fast-forward/forced update.
+- dirty_worktree: staged area empty; foreign parked WIP remains unstaged;
+  DECISIONS.md worktree append proven distinct from the committed note.
+- repeated_interruptions: post-check is idempotent (rev-list/ls-remote re-read);
+  push already up to date after success (0/0).
+
+================================================================
+7. CLEANUP
+================================================================
+cleanup: none (no QA resources created)

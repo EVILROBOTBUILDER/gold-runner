@@ -1,0 +1,12 @@
+#!/bin/sh
+# OpenClaw CLI wrapper — always runs the CLI on node v26 (/usr/bin/node), the runtime the
+# gateway unit uses, never `env node` (nvm v24).
+#
+# Why (2026-11-10): node 24 bundles SQLite 3.53.4, whose FTS5 integrity verifier emits a FALSE
+# "malformed inverted index for FTS5 table main.memory_index_chunks_fts" for BEE's memory index.
+# That blocked backup, database port/preflight, memory index, Doctor repairs and UPDATES for her.
+# node 26 bundles SQLite 3.54.0, where the same file verifies ok. Verified on the same file.
+# NOTE: re-apply this wrapper after any OpenClaw update that rewrites ~/.local/bin/openclaw.
+ROOT=/home/mark/openclaw-2f47962
+[ -f "$ROOT/openclaw.mjs" ] || ROOT="$(ls -1dt /home/mark/openclaw-*/openclaw.mjs 2>/dev/null | head -1 | xargs -r dirname)"
+exec /usr/bin/node "$ROOT/openclaw.mjs" "$@"

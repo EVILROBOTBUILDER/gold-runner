@@ -1,0 +1,69 @@
+# Journal: vault unfinished work (20261211-173521)
+
+Real-time log of returns, leads, debates.
+
+## Wave 1 - team_create refused (fallback to lanes)
+- team_create attempt 1 -> team run aef442bd: members git-state/forge-parity/workorder-trail/doc-checkboxes all FAILED "The task host is unavailable (engine_refused)".
+- team_create attempt 2 -> team run 5177fc3b: same four members, same engine_refused.
+- Daemon status at refusal: 0 sessions, 0 threads, 17 omo processes, host wedged on category spawns.
+- DECISION: per skill failure-mode rule, fall back to plain task lanes after a real team_create error. Explore lanes lane-inventory (st_01a2677f) and lane-census (st_01a26780) were admitted before the wedge and cover git-state + doc-checkboxes.
+
+## Wave 1 return - lane-census (st_01a26780, explore/beam-contributor, 1m6s, 11 tools)
+OBS-CENSUS: 69 files with open "- [ ]" checkboxes, 477 total. Top hotspots: SQUARESPACE-CHANGES-2026-09-01.md (40), docs/business/03-onboarding-checklist.md (38), ornith-auditor/AUDIT_2026-07-02_0749.md (30), THE-DREAM-DOCUMENT.md (28), fleet/docs/improvement-cycle.md (19). Pending workorders with open items: WO-2026-10-19-001-opencode-bifrost (15), WO-2026-09-14-003-restore-cio-office (10), WO-2026-09-14-001-library-memory-docs (6). 16 files under work-orders/completed/ + rejected/ still carry open checkboxes (stale). Lane self-caught a duplicate strata-bible row and removed it. No open checkboxes under archive/ or legacy/ paths. EXPAND leads: top-5 hotspot files, the 3 pending workorders, the 16 stale completed/rejected files.
+
+## Wave 1 return - lane-inventory (st_01a2677f, explore/beam, 2m25s, 151 tools)
+OBS-INVENTORY: 44 git repos under ~/projects + ~/omo enumerated from .git/config. git CLI was NOT available in the lane's sandbox, so dirty/unpushed columns are unfilled (recovered by orchestrator bash sweep). Findings: only ComfyUI carries stashes (3, comfy-update pre-reset). bots-fleet and fleet have duplicate origin+forge remotes to the same vault-forge URL. paperclip has origin(EVILROBOT fork)+upstream(paperclipai)+forge. llama.cpp on feature branch qfn-disk-moe-work with a fork remote. mvt-website on astro-7. ~/omo(gold-runner) has extra branch ulw/G001-reaudit-20261211. ~/projects root on registry/stage-b. omniroute-retired has no remotes. Mixed remote styles: http://vault:3000 (condo/superpowers/fleet-router/mvt-website) vs vault-forge: SSH. EXPAND leads: duplicate remotes, feature branches off master, no-remote repo, stash-bearing ComfyUI.
+
+## Wave 1 - orchestrator git-state sweep (bash, git available)
+OBS-GITSTATE: 16 repos with non-clean state. Dirty: ~/projects root (26), creative-library/huashu-art-motion (26), elephant-goldfish-model (7), fleet-atlas (43), fleet-comfyui-projects (18, detached HEAD), bots-fleet (28), bots-fleet/hive (8), fleet-marquee (2), llama.cpp (1, feature branch), local-llm-benchmark (1), omo-harness-config (1 = settings.json), omo/gold-runner (8). Unpushed: fleet-control/fleet (15), fleet-monitors (5), paperclip (4), bots-fleet (3), openfilm (1). Stash: ComfyUI (3, comfy-update snapshots). EXPAND leads: fleet 15 unpushed, fleet-monitors 5, paperclip 4, bots-fleet 3+28 dirty, detached-HEAD fleet-comfyui-projects.
+
+## Wave 1 - orchestrator workorder read (WORKORDER-2026-12-11.md, full)
+OBS-WORKORDER: the day's workorder is OPEN, not closed. Two live sections: (1) five residual-gate decision requests D1-D5 awaiting Swan's decision seat (hosted websearch ddg fallback; arcade SSL/sign-off; NAS Phases 1-4 deferral; Strata utility wiring; OTL3D cutover soak until 2026-12-12T06:26Z); (2) resumed games work portrait-start repair, owner ROBIN, 15 cabinet repos under /home/mark/Games/, deadline "this session's active goal". Acceptance check requires all five decision lines + DONE. T5 corrected from true/partial to VIOLATED.
+
+## Wave 1 - orchestrator boulder read (.omo/boulder.json)
+OBS-BOULDER: active_work_id = "omo-cutting-edge-capability-matrix" but that work's status is "completed" - stale active pointer. Both registered works (next-steps-all-fronts, omo-cutting-edge-capability-matrix) are status:completed. The portrait-start-repair work that WORKORDER-2026-12-11 declares as the active goal is NOT tracked in boulder.json at all. ulw-loop has one dir (01a2618e...). Portrait evidence dir exists (qa-lighttrail, qa-skyjoust, waves) - partial progress on the repair. T4 VIOLATED: active pointer stale + active workorder work untracked.
+
+## Wave 1 - orchestrator portrait-repair progress check
+OBS-PORTRAIT: WORKORDER-2026-12-11 names 15 cabinets (BarrelClimb, InvaderLine, GardenLine, lighttrail, StormTube, TwinStick, QuestHall, TunnelKing, Territory, MarbleRun, ApexGP, CryptRunner, StrikeHall, SkyJoust, RescueChopper). All 15 repos exist under /home/mark/Games/. Evidence exists for only 2 (lighttrail, skyjoust via qa-lighttrail/qa-skyjoust + waves/). 13 of 15 cabinets have NO portrait-start evidence -> unfinished. This is the largest single unfinished work item in the vault. EXPAND lead: the 13 un-evidenced cabinets.
+
+## Wave 1 return - lane-omo (st_01a2678e, explore/beam, 57s, 37 tools)
+OBS-OMO: ~/omo state: HEAD 4fd51977 (capability-matrix close), FETCH_HEAD stale at 05c7df88. Artifacts: ulw-loop/01a2618e COMPLETED (C001-C003 pass); ulw-research/020147-omo-providers DELIVERED (Desktop plan); ulw-research/122550 UNFINISHED (brief only, no outcome.json); capability-matrix draft orphaned stale (status drafting but work completed); hermes notepad "Now" line stale; portrait plan status stale ("Writing workorder"); boulder active_work_id stale. git not available in lane sandbox. EXPAND leads: stale boulder pointer could mislead next ulw-execute; FETCH_HEAD predates local commits (parity unverified); worktree cleanup claims unverified; evidence dirs commit status; Desktop plan currency.
+
+## Wave 1 return - lane-workorders (st_01a2678b, explore/beam, 1m9s, 40 tools)
+OBS-WORKORDERS: 27 workorder files. 19 closed; 6 OPEN dispatched-pending-swan-ack, ALL OVERDUE (HARNESS-FACTORY-RESEARCH, LOCAL-LANE-POLICY, MONDAY-POLISH, OPENCODE-HARNESS-AUDIT, SPECIALTY-CLAWS, TINSEL-REVIEW; deadlines 2026-12-05..07); 4 daily FULL workorders with carried residuals (watcher freshness, credential rotation BLOCKED-EXTERNAL, vault NAS BLOCKED-EXTERNAL, DCP re-measure due 2026-12-11); 2 active dailies (2026-12-08 with Chair gates G3 XERJ rebuild/nest upgrade/cred rotation/nest duplicate delete; 2026-12-11 D1-D5 + portrait repair); 2 standing WATCH workorders. boulder: no active work, stale pointer. Ledgers: complete. Consolidated open-items table with owners/next steps captured (19 rows incl. PolyStrata J10, OTL verify gate, Atlas J1, marketing J3). EXPAND leads: verify the 6 overdue docs exist on disk; dedupe carried residuals into one tracker; re-probe Chair gates; morning-report currency; OTL finish plan; PolyStrata health; Atlas/marketing landed?
+
+## Wave 1 return - lane-archive (st_01a2678d, explore/beam, 1m10s, 34 tools)
+OBS-ARCHIVE: 134 open checkboxes across 24 archive/rejected/completed files. 23 files STALE (superseded/frozen/read-only declared), 1 STILL-LIVE: rejected WO-2026-06-29-024-postgresql-dedup (UNIQUE constraint messages_unique_agent_msg_ts missing from jumex_fleet.messages, pg-dedup still runs weekly, no closure record). NEST-ORINTH optional leads (Nemotron weights on disk, Ornith Q5 upgrade, embed-pg backup owner WASP). EXPAND leads: the WO-024 constraint gap (verify before acting), Nemotron disk weights, master-workplan D1-D6 cross-check.
+
+## Wave 1 - orchestrator EXPAND verification (overdue docs, morning report, WO-024)
+OBS-EXPAND1: All 5 overdue workorder deliverable docs EXIST under fleet-control/docs/ (HARNESS-AND-LOCAL-AI-RESEARCH, MONDAY-POLISH-AUDIT, OPENCODE-HARNESS-ERROR-AUDIT, SPECIALTY-CLAWS-AND-CLOUD-LANES, TINSEL-INDEPENDENT-REVIEW); LOCAL-LANE-POLICY has no deliverable doc (instruction-surface update). So the 6 "overdue" workorders are deliverables-present-but-unclosed - a closure-trail gap, not missing work. morning-report.md exists, current (Dec 11 13:53). WO-024 constraint referenced only in the rejected WO itself. /home/mark/bin/pg-dedup.sh does NOT exist (lead stale). worktrees arcade-attract + otl-ui still present (cleanup claim unverified).
+
+## Wave 1 - orchestrator WO-024 verification (live DB)
+OBS-WO024: lane-archive marked rejected WO-2026-06-29-024 STILL-LIVE (missing UNIQUE constraint messages_unique_agent_msg_ts on jumex_fleet.messages). LIVE DB CHECK REFUTES the premise: jumex_fleet has NO messages table (it is fleet_logs.messages); fleet_logs.messages constraints are messages_pkey/agent_id_fkey/session_id_fkey etc - no messages_unique_agent_msg_ts, and the schema uses agent_id/timestamp not agent/msg_ts. /home/mark/bin/pg-dedup.sh does not exist. VERDICT: WO-024 is STALE (premise superseded by schema change), not STILL-LIVE. Archive tally corrected: 24 stale, 0 still-live.
+
+## Wave 1 return - lane-forge (st_01a2678a, explore/beam, completed)
+OBS-FORGE-PARTIAL: 36 vault-forge-backed repos enumerated from .git/config (full table in lane return). Lane sandbox had NO git binary, so remote-HEAD classification is PENDING for all 36. Excluded: github-only repos (ComfyUI, llama-swap, llama.cpp, whisper.cpp, UnbiasedStrata, llm-benchmark, ninfer-4090) + omniroute-retired (no remote). EXPAND: orchestrator must run the parity loop (ls-remote + merge-base) on the host.
+
+## Wave 1 return - lane-gitlinks (st_01a2678c, explore/beam, completed)
+OBS-GITLINKS-PARTIAL: 13 gitlink paths identified from superproject index text-read; recorded SHAs undecodable without git. Lane returned actual HEAD shas for 13 nested repos (bifrost d5ac853, bots-fleet 6494e96, capture-proxy-rl 763676c, condo 189d6d4, diagram-design 639d4b5, fleet 7098fef, fleet-atlas 9d2212f, fleet-monitors 9cd9b57, hive 8bf2bc6, fleet-harness be907c3, fleet-router 414f5c7). Dirty/mismatch undetermined. EXPAND: orchestrator runs git ls-files --stage grep 160000 + diff --submodule=short on the host.
+
+## Wave 2 - orchestrator parity sweep (host git, read-only fetch+ls-remote)
+OBS-PARITY: 36 vault-forge repos swept. 31 in-parity. NON-PARITY: ~/projects DIVERGED (local 373009e vs forge acb9802 on registry/stage-b); hive local-AHEAD unpushed=324; fleet-atlas local-AHEAD unpushed=64; mvt-website local-AHEAD unpushed=12; bifrost local-AHEAD unpushed=9 (feature branch refactor/bifrost-provider-safe-egress); bots-fleet local-AHEAD unpushed=1. (Earlier orchestrator sweep said fleet 15 unpushed - now in-parity, so those were pushed since.) T2 VIOLATED: 5 repos have unpushed commits, 1 diverged.
+
+## Wave 2 - orchestrator hive reconciliation + gitlink verdict
+OBS-HIVE-RECON: hive local master (8bf2bc6) is 324 ahead of forge/main (46da040, forge default) but 0 ahead of forge/master. The "324 unpushed" from the parity sweep was a branch-naming artifact (local master vs remote default main), NOT unpushed work. hive is in parity on master. Corrected claim: unpushed repos = fleet-atlas 64, mvt-website 12, bifrost 9 (feature branch), bots-fleet 1. Diverged = ~/projects (registry/stage-b).
+OBS-GITLINK: 9 gitlink mismatches between superproject recorded SHAs and nested actual HEADs: fleet-atlas, fleet-control/bots-fleet, fleet-control/fleet, fleet-control/fleet-monitors, fleet-control/hive, inference/ComfyUI, inference/Dam-and-Nest (recorded e4feb00 vs actual MISSING due to path-with-space in check - actual repo HEAD IS e4feb00, parity ok, the loop mis-split the path), web-product/jumex-console, web-product/jumex-web. Net: 8 genuine mismatches + 1 path artifact.
+
+## Wave 2 - orchestrator portrait-repair correction (debate-driven)
+OBS-PORTRAIT-CORRECTED: original OBS-PORTRAIT ("13 of 15 unfinished") is REFUTED by live evidence. All 15 cabinet repos carry 2026-12-11 fix(arcade): portrait commits, all pushed (unpushed=0), all clean (dirty=0). Evidence dir portrait-start-mass-20261211 has parity.md + live-parity.md: 14/15 live bundle MATCH; QuestHall DIFF - fix committed to forge (d4c6c33) but live serves stale bundle (index-DRLoEEpp built from 911f50c). Corrected claim: portrait repair DONE except QuestHall live redeploy + workorder DONE/acceptance line. The lane's evidence-dir-only check was too narrow; commits + parity docs are the truth surface.
+
+## Wave 2 - orchestrator census recount
+OBS-CENSUS-RECOUNT: verified recount under fleet-control: 71 files with open checkboxes, 531 open checkbox lines (pattern ^\s*- \[ \]). Lane-census reported 69/477 (narrower pattern/scope). Directionally same; report uses the verified recount 71/531 and notes the lane variant.
+
+## Wave 3 - orchestrator remaining-lead verification
+OBS-WORKTREES: /home/mark/worktrees/arcade-attract + otl-ui exist, both clean, no recent commits (empty log) - stale/abandoned worktree dirs; fleet-atlas has a separate registered worktree /home/mark/atlas-maintenance-worktree (atlas-refactor-20261208). Cleanup claim partially unverified: worktrees still on disk.
+OBS-122550: ulw-research/20261211-122550 has full materials (report.html, SYNTHESIS.md, gates.md, defects.json, qa pngs) but NO outcome.json - run unfinished at the outcome/finalization step only, materials exist.
+OBS-SETTINGS-DIFF: omo-harness-config agent/settings.json uncommitted change removes openrouter/meta/muse-ember-1.1:free from lookAt.models - a pending unlanded decision (repo-first discipline requires commit or revert).
+OBS-POLYSTRATA: PolyStrata docs exist (5 docs in fleet-control/docs); lane removed fleet-wide 2026-12-09 per AGENTS.md header - J10 refactor superseded by removal, not unfinished.
+OBS-OTL: FINISH-PLAN-2026-12-06.md absent; otl-v3 has OTL-NEXT-PLAN-2026-12-09.md + mirror + bigqwen worktree - OTL workstream has a current plan doc, finish-plan lead stale.
+OBS-MORNING-REPORT: morning-report.md exists, current (Dec 11 13:53) - watch lane healthy.

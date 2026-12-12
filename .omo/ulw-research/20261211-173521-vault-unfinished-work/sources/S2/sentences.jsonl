@@ -1,0 +1,4 @@
+{"sid":"S2:s1","start":0,"end":113,"text":"Census recount 2026-12-12T00:10Z under /home/mark/projects/fleet-control (grep -rl '^\\s*- \\[ \\]' --include=*.md):"}
+{"sid":"S2:s2","start":114,"end":143,"text":"files_with_open_checkboxes=71"}
+{"sid":"S2:s3","start":144,"end":167,"text":"open_checkbox_lines=531"}
+{"sid":"S2:s4","start":168,"end":328,"text":"Top hotspots per wave-1 lane: SQUARESPACE-CHANGES (40), 03-onboarding-checklist (38), ornith-auditor AUDIT (30), THE-DREAM-DOCUMENT (28), improvement-cycle (19)"}

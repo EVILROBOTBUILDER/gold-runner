@@ -1,0 +1,20 @@
+{
+  "status": "delivered",
+  "question": "how to properly connect omo to all of our providers properly missing no modalities or context or any service included with our plans",
+  "deliverable": "/home/mark/Desktop/omo-provider-connection-plan-2026-12-11.md",
+  "delivered_at": "2026-12-11T04:03:08.554459+00:00",
+  "axes": {
+    "1_catalog": "complete (relay) + audit-confirmed",
+    "2_semantics": "complete (dam lane st_01a26342)",
+    "3_go_agreement_decisions_embeddings": "complete closeout",
+    "4_zen_services": "complete (dam lane st_01a26341)",
+    "5_local_lanes": "complete",
+    "6_gateway_pi_hermes": "complete + audit",
+    "7_reasoning_toolchoice": "orchestrator probes (lane died); fix b51e9c3 landed",
+    "8_skeptic": "complete (A1-A6 + debate round 1)",
+    "strata_bakes_q3rco_iq4xs": "complete (st_01a26328)",
+    "audit_oneshot": "complete (st_01a26336)"
+  },
+  "phase2_mass_ulw": "dag_53d2b84b: updates/pi/gateway-hermes completed; senpi-fixes executed by lead (b4b7b19) after node stall, node cancelled; reproof PASS lead-executed",
+  "remaining": "T1-T16 in Desktop plan; Chair gates listed section 6"
+}

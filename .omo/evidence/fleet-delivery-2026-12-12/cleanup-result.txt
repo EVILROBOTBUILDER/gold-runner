@@ -1,0 +1,27 @@
+CLEANUP RESULT - 2026-12-12T02:57:42.213Z
+Deletion method: node fs.rm(path, {recursive:true, force:true}) on each exact path
+(first attempt "rm -rf -- <paths>" failed: rm: illegal option -- - ; nothing deleted)
+  rm /home/mark/projects/inference/eval-suites/llm-benchmark -> ok
+  rm /home/mark/projects/inference/eval-suites/local-llm-benchmark -> ok
+  rm /home/mark/projects/inference/eval-suites/UnbiasedStrata -> ok
+
+Post-deletion existence checks (test -e each path):
+  /home/mark/projects/inference/eval-suites/llm-benchmark -> gone (exit 1)
+  /home/mark/projects/inference/eval-suites/local-llm-benchmark -> gone (exit 1)
+  /home/mark/projects/inference/eval-suites/UnbiasedStrata -> gone (exit 1)
+
+Remaining eval-suites contents:
+drwxr-xr-x   1  1000  1000        0 Dec 12 02:57 .
+drwxr-xr-x   1  1000  1000      384 Dec 09 05:02 ..
+
+Preserved artifact check:
+  test -d /home/mark/projects/fleet-control/evidence/preserved-eval-artifacts-2026-12-12/qwen4-35b-a3b-iq2-factory -> exit 0
+4e846b5d7653b579a92d91b987ea62e18a1683be5b22a57014bdc03f7fa7c09d  bubble_sort.py
+0192ae274c6251732b8b5defd34c5f0e2ff9fed65a0a0919b2b56a103a1ac552  qwen4-35b-a3b-iq2.md
+c9e81619119aa2a5c757eb4c171fc92db4d5d2b90d2fed6b260394af3216243f  scorecard.md
+
+Superproject status after deletion (git -C /home/mark/projects status --porcelain -- inference/eval-suites):
+(clean)
+
+Superproject gitlink check (must be empty):
+(empty)

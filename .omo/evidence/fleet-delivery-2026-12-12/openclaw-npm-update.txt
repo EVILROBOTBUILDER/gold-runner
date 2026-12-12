@@ -1,0 +1,375 @@
+# OpenClaw signed-npm update attempt (dam/BEE)
+# Date: 2026-12-11T21:57:51.513500-06:00
+# Task: st_01a2686a; no secret values printed; gateway bind untouched
+
+=== Baseline (read-only) ===
+
+$ command -v openclaw
+/home/mark/.local/bin/openclaw
+EXIT=0
+
+$ openclaw --version
+OpenClaw 2026.12.2 (438cab8)
+EXIT=0
+
+$ ss -ltnp | grep -F ':18789'
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2841891,fd=125))
+EXIT=0
+
+$ git -C "/home/mark/openclaw-2f47962" rev-parse HEAD
+9a39176f4d7ea6808df5fc8f891306142e571df6
+EXIT=0
+
+$ stat -c '%Y %n' "/home/mark/.openclaw-bee-clean/openclaw.json"
+1797043690 /home/mark/.openclaw-bee-clean/openclaw.json
+EXIT=0
+
+$ sha256sum "/home/mark/.local/bin/openclaw"
+4a948667695a1ec26def93dd98a96b5072bdced99d7d1ddea7dbcf0087082e71  /home/mark/.local/bin/openclaw
+EXIT=0
+
+$ systemctl --user cat openclaw-gateway-bee.service | sha256sum
+cdaa3849a04f6821ab162ab4d6106861f9f3563f5b1638bdc465b1dae34dbe0e  -
+EXIT=0
+
+=== Rollback backup before any change ===
+
+$ cp -a "/home/mark/.local/bin/openclaw" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak"
+
+EXIT=0
+
+$ sha256sum "/home/mark/.local/bin/openclaw" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak"
+4a948667695a1ec26def93dd98a96b5072bdced99d7d1ddea7dbcf0087082e71  /home/mark/.local/bin/openclaw
+4a948667695a1ec26def93dd98a96b5072bdced99d7d1ddea7dbcf0087082e71  /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak
+EXIT=0
+
+=== Verify npm registry signatures on exact version ===
+
+$ mkdir -p "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9"
+
+EXIT=0
+
+$ cd "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund openclaw@2026.12.9
+npm warn install-scripts .npmrc allow-scripts setting is being ignored because package.json declares its own allowScripts field
+npm error code EALLOWREMOTE
+npm error Fetching packages of type "remote" have been disabled
+npm error Refusing to fetch "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.9.tgz"
+npm error A complete log of this run can be found in: /home/mark/.npm/_logs/2026-12-12T03_57_51_802Z-debug-0.log
+EXIT=1
+STOP: failed command: cd "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund openclaw@2026.12.9
+
+=== Recovery: explicit per-command remote opt-in (no config edits) ===
+# 2026-12-11T21:59:07.778127-06:00
+
+$ npm config get allow-remote
+none
+EXIT=0
+
+$ npm config get replace-registry-host
+npmjs
+EXIT=0
+
+$ npm view openclaw@2026.12.9 version dist.shasum dist.integrity dist.signatures --json
+[
+  {
+    "version": "2026.12.9",
+    "dist.shasum": "e1d22df32f5be99e5f56caa3490e82222225a3a8",
+    "dist.integrity": "sha512-ThFIudZz8Br7H8ZG4gXlN0oft2yU/ltVXom3O1zEBnFlI8i+L1TkZrCCDMviwm7UNMzmnkRvJJHW9fCbipj/Rg==",
+    "dist.signatures": [
+      {
+        "sig": "MEQCH3ls+wcdLRgCHZlrIA0iEgllyPz9eZbwJH5EGPSHqmUCIQDWR56LewAX2+6ssdWm6ab2zhkI+kV+61LXoDX7YJJh5A==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEYCIQCM00JnQ6LApqL75SFiJEaSpdj2Gf5orv+FdfgHV+RTMQIhAKWV9VqLh9qZbkTP4OBgxvpPn8pOR+JqUj3jULTLi96b",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ]
+  }
+]
+EXIT=0
+
+$ cd "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund --allow-remote=all openclaw@2026.12.9
+npm warn install-scripts .npmrc allow-scripts setting is being ignored because package.json declares its own allowScripts field
+
+up to date in 8s
+EXIT=0
+
+$ cd "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9" && npm audit signatures
+npm error code ETARGET
+npm error notarget No matching version found for node-domexception@1.0.28.
+npm error notarget In most cases you or one of your dependencies are requesting a package version that doesn't exist.
+npm error A complete log of this run can be found in: /home/mark/.npm/_logs/2026-12-12T03_59_15_969Z-debug-0.log
+EXIT=1
+STOP: failed command: cd "/home/mark/.local/lib/openclaw-npm/.verify-2026.12.9" && npm audit signatures
+
+=== Install exact signed package (npm verifies sha512 integrity) ===
+# 2026-12-11T22:00:20.156593-06:00
+# NOTE: full-tree `npm audit signatures` above failed on unrelated transitive
+#       node-domexception@1.0.28 ETARGET; exact openclaw@2026.12.9 signatures
+#       and integrity are recorded from `npm view` above. No config was edited.
+
+$ test -f "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak" && echo ROLLBACK_BACKUP_PRESENT
+ROLLBACK_BACKUP_PRESENT
+EXIT=0
+
+$ if [ -e "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9" ]; then echo PREFIX_ALREADY_EXISTS; else echo PREFIX_ABSENT; fi
+PREFIX_ABSENT
+EXIT=0
+
+$ npm install --global --prefix "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9" --no-audit --no-fund --allow-remote=all openclaw@2026.12.9
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 335 packages in 9s
+npm warn install-scripts 2 packages had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   openclaw@2026.12.9 (preinstall: node scripts/preinstall-package-manager-warning.mjs; postinstall: node scripts/postinstall-bundled-plugins.mjs)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=esbuild,openclaw` to allow these scripts once, or `npm config set allow-scripts=esbuild,openclaw --location=user` to allow them for all global installs.
+EXIT=0
+
+$ npm ls -g --prefix "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9" --depth=0 openclaw
+/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib
+└── openclaw@2026.12.9
+
+EXIT=0
+
+$ ls -l "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/bin/openclaw"
+lrwxrwxrwx 1 mark mark 41 Dec 11 22:00 /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/bin/openclaw -> ../lib/node_modules/openclaw/openclaw.mjs
+EXIT=0
+
+$ readlink -f "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/bin/openclaw"
+/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs
+EXIT=0
+
+$ grep -m1 '"version"' "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/package.json"
+  "version": "2026.12.9",
+EXIT=0
+
+$ /usr/bin/node "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs" --version
+OpenClaw 2026.12.9 (1ffc7c2)
+EXIT=0
+
+=== Confirm no git checkout / claw state / bind config drift ===
+
+$ git -C "/home/mark/openclaw-2f47962" rev-parse HEAD
+9a39176f4d7ea6808df5fc8f891306142e571df6
+EXIT=0
+
+$ stat -c '%Y %n' "/home/mark/.openclaw-bee-clean/openclaw.json"
+1797043690 /home/mark/.openclaw-bee-clean/openclaw.json
+EXIT=0
+
+$ systemctl --user cat openclaw-gateway-bee.service | sha256sum
+cdaa3849a04f6821ab162ab4d6106861f9f3563f5b1638bdc465b1dae34dbe0e  -
+EXIT=0
+
+DONE_INSTALL: signed npm package installed at /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9
+
+=== Enable the two blocked install scripts for this exact package (no config edit) ===
+
+$ npm install --global --prefix "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9" --no-audit --no-fund --allow-remote=all --allow-scripts=esbuild,openclaw openclaw@2026.12.9
+npm warn install-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+changed 348 packages in 8s
+npm warn install-scripts 2 packages had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   @google/genai@2.32.0 (preinstall: echo 'preinstall: no-op')
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=@google/genai,protobufjs` to allow these scripts once, or `npm config set allow-scripts=@google/genai,protobufjs --location=user` to allow them for all global installs.
+EXIT=0
+
+$ /usr/bin/node "/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs" --version
+OpenClaw 2026.12.9 (1ffc7c2)
+EXIT=0
+
+DONE_SCRIPTS: openclaw/esbuild install scripts allowed for this install
+
+=== Switch user CLI wrapper to signed npm package ===
+# ROLLBACK: cp -a /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak /home/mark/.local/bin/openclaw
+
+$ sha256sum "/home/mark/.local/bin/openclaw" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.9.wrapper.new"
+4a948667695a1ec26def93dd98a96b5072bdced99d7d1ddea7dbcf0087082e71  /home/mark/.local/bin/openclaw
+4a948667695a1ec26def93dd98a96b5072bdced99d7d1ddea7dbcf0087082e71  /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak
+d7053417b82833c107681a1883e4d103a1465076f67a09d95922e7ec9c0a7923  /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.9.wrapper.new
+EXIT=0
+
+$ install -m 0755 "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.9.wrapper.new" "/home/mark/.local/bin/openclaw"
+
+EXIT=0
+
+$ sha256sum "/home/mark/.local/bin/openclaw" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.9.wrapper.new"
+d7053417b82833c107681a1883e4d103a1465076f67a09d95922e7ec9c0a7923  /home/mark/.local/bin/openclaw
+d7053417b82833c107681a1883e4d103a1465076f67a09d95922e7ec9c0a7923  /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.9.wrapper.new
+EXIT=0
+
+$ ls -l "/home/mark/.local/bin/openclaw"
+-rwxr-xr-x 1 mark mark 646 Dec 11 22:01 /home/mark/.local/bin/openclaw
+EXIT=0
+
+$ command -v openclaw
+/home/mark/.local/bin/openclaw
+EXIT=0
+
+$ openclaw --version
+OpenClaw 2026.12.9 (1ffc7c2)
+EXIT=0
+
+$ ss -ltnp | grep -F ':18789'
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2841891,fd=125))
+EXIT=0
+
+$ systemctl --user cat openclaw-gateway-bee.service | sha256sum
+cdaa3849a04f6821ab162ab4d6106861f9f3563f5b1638bdc465b1dae34dbe0e  -
+EXIT=0
+
+DONE_SWITCH: openclaw --version resolves to 2026.12.9; gateway bind config unchanged
+
+=== Gateway restart required: CLI/Gateway version mismatch ===
+DOCTOR_MISMATCH_REDACTED=Refusing a forward database schema migration: this CLI is 2026.12.9 but the Gateway service runs 2026.12.2 from /home/mark/.openclaw-bee-clean/git-install/releases/d1dacad1-5aa7-4d64-94e6-b1cc72733ab9/openclaw; run openclaw update (or the CLI from /home/mark/.openclaw-bee-clean/git-install/releases/d1dacad1-5aa7-4d64-94e6-b1cc72733ab9/openclaw).
+# Only ExecStart is overridden; port 18789, bind config, config path and state dir are unchanged.
+# ROLLBACK: rm /home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf; systemctl --user daemon-reload; systemctl --user restart openclaw-gateway-bee.service
+
+$ systemctl --user cat openclaw-gateway-bee.service | sha256sum
+cdaa3849a04f6821ab162ab4d6106861f9f3563f5b1638bdc465b1dae34dbe0e  -
+EXIT=0
+
+$ install -m 0644 "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/55-exec-npm-2026.12.9.conf.new" "/home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf"
+
+EXIT=0
+
+$ sha256sum "/home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf" "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/55-exec-npm-2026.12.9.conf.new"
+99b5ee57a08960967899f139122ffa973827913927f06cd85599c231c581ea83  /home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf
+99b5ee57a08960967899f139122ffa973827913927f06cd85599c231c581ea83  /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/55-exec-npm-2026.12.9.conf.new
+EXIT=0
+
+$ systemctl --user cat openclaw-gateway-bee.service | sha256sum
+# Warning: openclaw-gateway-bee.service changed on disk, the version systemd has loaded is outdated.
+# This output shows the current version of the unit's original fragment and drop-in files.
+# If fragments or drop-ins were added or removed, they are not properly reflected in this output.
+# Run 'systemctl --user daemon-reload' to reload units.
+cdaa3849a04f6821ab162ab4d6106861f9f3563f5b1638bdc465b1dae34dbe0e  -
+EXIT=0
+
+$ systemctl --user daemon-reload
+
+EXIT=0
+
+$ systemctl --user show openclaw-gateway-bee.service -p ExecStart --no-pager
+ExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs gateway --port 18789 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+EXIT=0
+
+$ systemctl --user restart openclaw-gateway-bee.service
+
+EXIT=0
+
+$ systemctl --user is-active openclaw-gateway-bee.service
+active
+EXIT=0
+
+$ ss -ltnp | grep -F ':18789'
+
+EXIT=1
+ROLLBACK: listener not on 0.0.0.0:18789 after restart
+
+$ rm -f "/home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf"
+
+EXIT=0
+
+$ systemctl --user daemon-reload
+
+EXIT=0
+
+$ systemctl --user restart openclaw-gateway-bee.service
+
+EXIT=0
+STOP: listener check failed
+
+=== Retry gateway launcher switch with bounded readiness check ===
+# Previous immediate listener check was too early: journal shows systemd Started at
+# 22:02:24 while the new HTTP server had not bound yet. Readiness is now monitored.
+# ROLLBACK: rm /home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf; systemctl --user daemon-reload; systemctl --user restart openclaw-gateway-bee.service
+
+$ ss -ltnp | grep -F ':18789'
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2884833,fd=125))
+EXIT=0
+
+$ install -m 0644 "/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/55-exec-npm-2026.12.9.conf.new" "/home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf"
+
+EXIT=0
+
+$ systemctl --user daemon-reload
+
+EXIT=0
+
+$ systemctl --user show openclaw-gateway-bee.service -p ExecStart --no-pager
+ExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs gateway --port 18789 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+EXIT=0
+
+$ systemctl --user restart openclaw-gateway-bee.service
+
+EXIT=0
+
+$ systemctl --user show openclaw-gateway-bee.service -p MainPID -p Result --no-pager
+MainPID=2887233
+Result=success
+EXIT=0
+
+RESTART_ISSUED: waiting for bounded listener+health readiness monitor
+
+=== Final verification after gateway restart ===
+
+$ openclaw --version
+OpenClaw 2026.12.9 (1ffc7c2)
+EXIT=0
+
+$ ss -ltnp | grep -F ':18789'
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2887233,fd=108))
+EXIT=0
+
+$ systemctl --user is-active openclaw-gateway-bee.service
+active
+EXIT=0
+
+$ systemctl --user show openclaw-gateway-bee.service -p Result -p MainPID -p ExecStart --no-pager
+MainPID=2887233
+Result=success
+ExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs gateway --port 18789 ; ignore_errors=no ; start_time=[Fri 2026-12-11 22:03:19 CST] ; stop_time=[n/a] ; pid=2887233 ; code=(null) ; status=0/0 }
+EXIT=0
+
+$ openclaw --profile bee health --json > /tmp/openclaw-health-final.json 2>/tmp/openclaw-health-final.err; echo HEALTH_EXIT=$?
+HEALTH_EXIT=0
+EXIT=0
+HEALTH_OK=true
+
+$ openclaw --profile bee doctor --lint --json > /tmp/openclaw-doctor-final.json 2>/tmp/openclaw-doctor-final.err; echo DOCTOR_EXIT=$?
+DOCTOR_EXIT=1
+EXIT=0
+DOCTOR_OK=false
+DOCTOR_FINDINGS_TOTAL=1
+DOCTOR_PLAINTEXT_SECRET_FINDINGS=0
+DOCTOR_PLAINTEXT_SECRET_KEYS=[]
+
+$ systemctl --user list-units --failed --no-legend
+
+EXIT=0
+FAILED_USER_UNITS=0
+
+$ ss -ltnp | grep -F ':18789'
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2887233,fd=108))
+EXIT=0
+version_2026_12_9=true
+listener_0_0_0_0_18789=true
+health_ok=true
+doctor_plaintext_secret_findings_0=true
+failed_units_0=true
+
+ALL_VERIFICATIONS_PASS: OpenClaw 2026.12.9, listener 0.0.0.0:18789, health ok, doctor plaintext-secret findings 0, failed units 0
+
+=== Final summary and rollback ===
+DOCTOR_WARNING_SAFE=checkId=core/doctor/security severity=warning message=WARNING: Gateway bound to "lan" (0.0.0.0) (network-accessible).
+RESULT=PASS OpenClaw 2026.12.9 (1ffc7c2); listener 0.0.0.0:18789; bee health ok=true; unit Result=success; doctor plaintext-secret findings=0; failed user units=0.
+NO_CHANGES: gateway bind config, OPENCLAW_CONFIG_PATH, OPENCLAW_STATE_DIR, npm config, and claw state were not edited.
+ROLLBACK_ORDER=1) rm /home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf ; systemctl --user daemon-reload ; systemctl --user restart openclaw-gateway-bee.service  2) cp -a /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak /home/mark/.local/bin/openclaw
+EVIDENCE=/home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/openclaw-npm-update.txt

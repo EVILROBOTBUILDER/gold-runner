@@ -1,0 +1,5 @@
+WO-024 live DB check 2026-12-11T23:52Z (sudo -u postgres psql):
+jumex_fleet has no messages table; the messages table is fleet_logs.messages.
+fleet_logs.messages constraints: messages_pkey, messages_session_id_fkey, messages_agent_id_fkey, not-null constraints - no messages_unique_agent_msg_ts constraint exists.
+/home/mark/bin/pg-dedup.sh does not exist.
+VERDICT: WO-2026-06-29-024 STILL-LIVE premise REFUTED - stale (schema changed), not open work.

@@ -1,0 +1,56 @@
+fleet-backup restore evidence — 2026-12-12
+=========================================
+
+BEFORE
+------
+$ systemctl --user is-enabled fleet-backup.timer
+disabled (exit 1)
+
+$ systemctl --user is-active fleet-backup.timer
+inactive (exit 3)
+
+$ systemctl --user list-timers fleet-backup.timer --no-pager
+NEXT LEFT LAST PASSED UNIT ACTIVATES
+0 timers listed.
+
+ACTION
+------
+$ systemctl --user enable --now fleet-backup.timer
+Created symlink .../timers.target.wants/fleet-backup.timer -> .../fleet-backup.timer
+exit 0
+
+(Persistent=true triggered an automatic catch-up run of fleet-backup.service at
+ 2026-12-11 21:35:57 CST; it completed at 21:47:32 CST with exit status 1.)
+
+AFTER
+-----
+$ systemctl --user is-enabled fleet-backup.timer
+enabled (exit 0)
+
+$ systemctl --user is-active fleet-backup.timer
+active (exit 0)
+
+$ systemctl --user list-timers fleet-backup.timer --no-pager
+NEXT                        LEFT LAST                           PASSED UNIT               ACTIVATES
+Sat 2026-12-12 04:00:00 CST 6h   Fri 2026-12-11 21:35:57 CST 16min ago fleet-backup.timer fleet-backup.service
+
+GATE
+----
+$ systemctl --user start fleet-morning-gate.service
+exit 1 (truthful: backup not green)
+
+Latest report: /home/mark/.local/state/fleet-nightshift/morning-report-20261211T215217.md
+  - "dam fleet-backup: exit=1 | timer: Sat 2026-12-12 04:00:00 CST ..."
+  - "^^ fleet-backup NOT GREEN (1)"
+  - VERDICT: FAILURES REMAIN - attend before 6am.
+  - BLOCKED (Chair-gated: fleet-backup.timer disabled...) line count: 0
+
+FAILED UNITS (systemctl --user --failed): 0 after reset-failed of the gate unit
+(the gate itself exited 1 because fleet-backup.service exited 1).
+
+NOTE (out of scope)
+-------------------
+The fleet-backup.service run failed on one pre-existing, out-of-scope item:
+  [Fri Dec 11 09:44:03 PM CST 2026] ERROR: gitea.db backup failed
+No Gitea changes were made per task scope. The Chair-gated BLOCKED line is gone
+because fleet-backup.timer is now enabled+active.

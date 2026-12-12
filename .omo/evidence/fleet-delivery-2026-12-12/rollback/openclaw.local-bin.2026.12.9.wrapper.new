@@ -1,0 +1,11 @@
+#!/bin/sh
+# OpenClaw CLI wrapper - signed npm package 2026.12.9 on node v26 (/usr/bin/node).
+# Keeps the old policy: never use `env node` (nvm v24) because its bundled SQLite
+# emits a false FTS5 integrity failure for BEE's memory index; /usr/bin/node v26 verifies ok.
+# Rollback: cp -a /home/mark/omo/.omo/evidence/fleet-delivery-2026-12-12/rollback/openclaw.local-bin.2026.12.2.bak /home/mark/.local/bin/openclaw
+ROOT=/home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw
+if [ ! -f "$ROOT/openclaw.mjs" ]; then
+  echo "OpenClaw npm package missing: $ROOT" >&2
+  exit 78
+fi
+exec /usr/bin/node "$ROOT/openclaw.mjs" "$@"

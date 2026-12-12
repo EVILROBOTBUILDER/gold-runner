@@ -1,0 +1,84 @@
+llama-swap update to v281 - evidence
+Host: dam. Date (UTC): 2026-12-12T02:56Z
+Scope: /home/mark/bin/llama-swap and user unit llama-factory.service only.
+No config edits, no model load/swap, no second model resident.
+
+== 1. PRE-STATE ==
+$ date -u
+Sat Dec 12 02:56:55 AM UTC 2026
+
+$ go version -m /home/mark/bin/llama-swap | head
+/home/mark/bin/llama-swap: go1.27.4-X:nodwarf5
+        path    github.com/mostlygeek/llama-swap
+        mod     github.com/mostlygeek/llama-swap   v0.1.6-0.20261208144850-866f043d94fb
+
+$ sha256sum /home/mark/bin/llama-swap
+9cb3779972ddb8409c3e5e1d86704fc61f42f9d4457f410a843f1b7dab8e8581  /home/mark/bin/llama-swap
+
+$ systemctl --user is-active llama-factory.service
+active
+
+$ curl -s http://127.0.0.1:8010/health
+OK   (HTTP 200)
+
+== 2. RELEASE ASSET RESOLUTION (GitHub API) ==
+$ curl -sS https://api.github.com/repos/mostlygeek/llama-swap/releases/tags/v281
+tag_name: v281, published_at 2026-12-11T06:27:18Z
+assets include: llama-swap_281_linux_amd64.tar.gz, llama-swap_281_checksums.txt
+URL: https://github.com/mostlygeek/llama-swap/releases/download/v281/llama-swap_281_linux_amd64.tar.gz
+
+== 3. DOWNLOAD + CHECKSUM VERIFY (temp dir) ==
+$ sha256sum llama-swap_281_linux_amd64.tar.gz
+cb514df41f6be8adc3197850af85ec1375655f32be7fc417385d5cb94932abb4  llama-swap_281_linux_amd64.tar.gz
+Official llama-swap_281_checksums.txt entry:
+cb514df41f6be8adc3197850af85ec1375655f32be7fc417385d5cb94932abb4  llama-swap_281_linux_amd64.tar.gz
+=> MATCH
+
+$ go version -m ./llama-swap | head
+./llama-swap: go1.27.3
+        path    github.com/mostlygeek/llama-swap
+        mod     github.com/mostlygeek/llama-swap   v0.1.6-0.20261211062043-510e87a16e47
+
+$ ./llama-swap --version
+version: v281 (510e87a), built at 2026-12-11T06:22:22Z
+
+== 4. ATOMIC SWAP ==
+$ cp -p /home/mark/bin/llama-swap /home/mark/bin/llama-swap.bak-pre281
+$ install -m 755 <tmp>/llama-swap /home/mark/bin/.llama-swap.new
+$ mv -f /home/mark/bin/.llama-swap.new /home/mark/bin/llama-swap
+
+$ sha256sum /home/mark/bin/llama-swap /home/mark/bin/llama-swap.bak-pre281
+9194dd834db4ab88a2ee6247a4975eeefe6028c1ce5b1339170c116096e2a1ff  /home/mark/bin/llama-swap
+9cb3779972ddb8409c3e5e1d86704fc61f42f9d4457f410a843f1b7dab8e8581  /home/mark/bin/llama-swap.bak-pre281
+
+$ /home/mark/bin/llama-swap --version
+version: v281 (510e87a), built at 2026-12-11T06:22:22Z
+
+== 5. RESTART ==
+$ systemctl --user restart llama-factory.service
+
+== 6. POST-VERIFY ==
+$ systemctl --user is-active llama-factory.service
+active     (active (running) since Fri 2026-12-11 20:57:41 CST, Main PID 2740911)
+
+$ curl -s http://127.0.0.1:8010/health
+OK   (HTTP 200)   [plain text OK, per note; not JSON]
+
+$ go version -m /home/mark/bin/llama-swap | head -3
+/home/mark/bin/llama-swap: go1.27.3
+        path    github.com/mostlygeek/llama-swap
+        mod     github.com/mostlygeek/llama-swap   v0.1.6-0.20261211062043-510e87a16e47
+
+$ /home/mark/bin/llama-swap --version
+version: v281 (510e87a), built at 2026-12-11T06:22:22Z
+
+$ pgrep -af 'llama-server|llama-swap'
+2740911 /home/mark/bin/llama-swap --config .../llama-swap.yaml --listen 0.0.0.0:8010 --watch-config
+2740948 /home/mark/opencode/llama-mainline/build/bin/llama-server ... --port 11452 ...
+
+$ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
+pid, process_name, used_gpu_memory [MiB]
+2740948, /home/mark/opencode/llama-mainline/build/bin/llama-server, 21504 MiB
+=> exactly ONE resident model (same single llama-server as before), no second model loaded.
+
+RESULT: SUCCESS. Binary is v281 (510e87a, 2026-12-11), unit active, health OK/200, one resident model.

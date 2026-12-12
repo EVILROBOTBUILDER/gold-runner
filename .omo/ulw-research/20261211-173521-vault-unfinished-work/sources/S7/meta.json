@@ -1,0 +1,12 @@
+{
+  "source_id": "S7",
+  "url": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/sources/raw/wo-d1d5.txt",
+  "observed_at": "2026-12-11T23:44:42.697Z",
+  "sha256": "3e35b949ee11423be13c4db8df6e69116bd4c7c504d897d542b84c4d830d231f",
+  "extractor": "model",
+  "revision": null,
+  "kind": "command",
+  "provenance": "primary",
+  "text_source": "decoded",
+  "charset": "utf-8"
+}

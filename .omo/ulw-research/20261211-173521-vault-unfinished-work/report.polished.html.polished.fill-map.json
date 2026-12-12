@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "format": "html",
+  "artifact": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.polished.html",
+  "artifact_sha256": "37b7ba8c962d73e8131536ad987309614c8deb47b66136edee2071c40f4f6039",
+  "brief_sha256": "bc38886f30c5eed14cde024e3edc356131e09d8eb6b1f7a8f805254da8d09273",
+  "entries": [
+    {
+      "token": "{{F1:repos_swept}}",
+      "fact_id": "F1",
+      "start": 2107,
+      "end": 2185,
+      "rendered": "<data class=\"fact\" value=\"36\" data-fact=\"F1\" data-lineage=\"MEASURED\">36</data>"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 2244,
+      "end": 2322,
+      "rendered": "<data class=\"fact\" value=\"31\" data-fact=\"F2\" data-lineage=\"MEASURED\">31</data>"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 2760,
+      "end": 2837,
+      "rendered": "<data class=\"fact\" value=\"6\" data-fact=\"F15\" data-lineage=\"MEASURED\">6</data>"
+    },
+    {
+      "token": "{{F14:gitlink_mismatches}}",
+      "fact_id": "F14",
+      "start": 3018,
+      "end": 3095,
+      "rendered": "<data class=\"fact\" value=\"8\" data-fact=\"F14\" data-lineage=\"MEASURED\">8</data>"
+    },
+    {
+      "token": "{{F4:unpushed_repos}}",
+      "fact_id": "F4",
+      "start": 3237,
+      "end": 3313,
+      "rendered": "<data class=\"fact\" value=\"4\" data-fact=\"F4\" data-lineage=\"MEASURED\">4</data>"
+    },
+    {
+      "token": "{{F5:fleet_atlas_unpushed}}",
+      "fact_id": "F5",
+      "start": 3464,
+      "end": 3542,
+      "rendered": "<data class=\"fact\" value=\"64\" data-fact=\"F5\" data-lineage=\"MEASURED\">64</data>"
+    },
+    {
+      "token": "{{F6:mvt_website_unpushed}}",
+      "fact_id": "F6",
+      "start": 3608,
+      "end": 3686,
+      "rendered": "<data class=\"fact\" value=\"12\" data-fact=\"F6\" data-lineage=\"MEASURED\">12</data>"
+    },
+    {
+      "token": "{{F7:bifrost_unpushed}}",
+      "fact_id": "F7",
+      "start": 3748,
+      "end": 3824,
+      "rendered": "<data class=\"fact\" value=\"9\" data-fact=\"F7\" data-lineage=\"MEASURED\">9</data>"
+    },
+    {
+      "token": "{{F8:bots_fleet_unpushed}}",
+      "fact_id": "F8",
+      "start": 3939,
+      "end": 4015,
+      "rendered": "<data class=\"fact\" value=\"1\" data-fact=\"F8\" data-lineage=\"MEASURED\">1</data>"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 4249,
+      "end": 4327,
+      "rendered": "<data class=\"fact\" value=\"31\" data-fact=\"F2\" data-lineage=\"MEASURED\">31</data>"
+    },
+    {
+      "token": "{{F1:repos_swept}}",
+      "fact_id": "F1",
+      "start": 4331,
+      "end": 4409,
+      "rendered": "<data class=\"fact\" value=\"36\" data-fact=\"F1\" data-lineage=\"MEASURED\">36</data>"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 4600,
+      "end": 4678,
+      "rendered": "<data class=\"fact\" value=\"31\" data-fact=\"F2\" data-lineage=\"MEASURED\">31</data>"
+    },
+    {
+      "token": "{{F3:diverged_repos}}",
+      "fact_id": "F3",
+      "start": 4703,
+      "end": 4779,
+      "rendered": "<data class=\"fact\" value=\"1\" data-fact=\"F3\" data-lineage=\"MEASURED\">1</data>"
+    },
+    {
+      "token": "{{F4:unpushed_repos}}",
+      "fact_id": "F4",
+      "start": 4799,
+      "end": 4875,
+      "rendered": "<data class=\"fact\" value=\"4\" data-fact=\"F4\" data-lineage=\"MEASURED\">4</data>"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 7488,
+      "end": 7567,
+      "rendered": "<data class=\"fact\" value=\"15\" data-fact=\"F12\" data-lineage=\"MEASURED\">15</data>"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 7571,
+      "end": 7650,
+      "rendered": "<data class=\"fact\" value=\"15\" data-fact=\"F12\" data-lineage=\"MEASURED\">15</data>"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 7729,
+      "end": 7808,
+      "rendered": "<data class=\"fact\" value=\"15\" data-fact=\"F12\" data-lineage=\"MEASURED\">15</data>"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 7828,
+      "end": 7907,
+      "rendered": "<data class=\"fact\" value=\"15\" data-fact=\"F12\" data-lineage=\"MEASURED\">15</data>"
+    },
+    {
+      "token": "{{F13:live_parity_match}}",
+      "fact_id": "F13",
+      "start": 7992,
+      "end": 8071,
+      "rendered": "<data class=\"fact\" value=\"14\" data-fact=\"F13\" data-lineage=\"MEASURED\">14</data>"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 8075,
+      "end": 8154,
+      "rendered": "<data class=\"fact\" value=\"15\" data-fact=\"F12\" data-lineage=\"MEASURED\">15</data>"
+    },
+    {
+      "token": "{{F16:closed_workorders}}",
+      "fact_id": "F16",
+      "start": 8448,
+      "end": 8527,
+      "rendered": "<data class=\"fact\" value=\"19\" data-fact=\"F16\" data-lineage=\"MEASURED\">19</data>"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 8536,
+      "end": 8613,
+      "rendered": "<data class=\"fact\" value=\"6\" data-fact=\"F15\" data-lineage=\"MEASURED\">6</data>"
+    },
+    {
+      "token": "{{F16:closed_workorders}}",
+      "fact_id": "F16",
+      "start": 8684,
+      "end": 8763,
+      "rendered": "<data class=\"fact\" value=\"19\" data-fact=\"F16\" data-lineage=\"MEASURED\">19</data>"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 8781,
+      "end": 8858,
+      "rendered": "<data class=\"fact\" value=\"6\" data-fact=\"F15\" data-lineage=\"MEASURED\">6</data>"
+    },
+    {
+      "token": "{{F10:open_checkbox_files}}",
+      "fact_id": "F10",
+      "start": 9544,
+      "end": 9623,
+      "rendered": "<data class=\"fact\" value=\"71\" data-fact=\"F10\" data-lineage=\"MEASURED\">71</data>"
+    },
+    {
+      "token": "{{F11:open_checkbox_lines}}",
+      "fact_id": "F11",
+      "start": 9636,
+      "end": 9717,
+      "rendered": "<data class=\"fact\" value=\"531\" data-fact=\"F11\" data-lineage=\"MEASURED\">531</data>"
+    },
+    {
+      "token": "{{F10:open_checkbox_files}}",
+      "fact_id": "F10",
+      "start": 9800,
+      "end": 9879,
+      "rendered": "<data class=\"fact\" value=\"71\" data-fact=\"F10\" data-lineage=\"MEASURED\">71</data>"
+    },
+    {
+      "token": "{{F11:open_checkbox_lines}}",
+      "fact_id": "F11",
+      "start": 9911,
+      "end": 9992,
+      "rendered": "<data class=\"fact\" value=\"531\" data-fact=\"F11\" data-lineage=\"MEASURED\">531</data>"
+    },
+    {
+      "token": "{{F14:gitlink_mismatches}}",
+      "fact_id": "F14",
+      "start": 10592,
+      "end": 10669,
+      "rendered": "<data class=\"fact\" value=\"8\" data-fact=\"F14\" data-lineage=\"MEASURED\">8</data>"
+    }
+  ],
+  "polishedFrom": {
+    "map": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html.fill-map.json",
+    "sha256": "19bc84d1e028200072d7d9e6faf6cfb7d043a3de3001e860f15884a4f4033472"
+  }
+}

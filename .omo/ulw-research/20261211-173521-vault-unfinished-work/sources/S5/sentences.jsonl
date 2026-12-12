@@ -1,0 +1,5 @@
+{"sid":"S5:s1","start":0,"end":63,"text":"WO-024 live DB check 2026-12-11T23:52Z (sudo -u postgres psql):"}
+{"sid":"S5:s2","start":64,"end":141,"text":"jumex_fleet has no messages table; the messages table is fleet_logs.messages."}
+{"sid":"S5:s3","start":142,"end":313,"text":"fleet_logs.messages constraints: messages_pkey, messages_session_id_fkey, messages_agent_id_fkey, not-null constraints - no messages_unique_agent_msg_ts constraint exists."}
+{"sid":"S5:s4","start":314,"end":356,"text":"/home/mark/bin/pg-dedup.sh does not exist."}
+{"sid":"S5:s5","start":357,"end":451,"text":"VERDICT: WO-2026-06-29-024 STILL-LIVE premise REFUTED - stale (schema changed), not open work."}

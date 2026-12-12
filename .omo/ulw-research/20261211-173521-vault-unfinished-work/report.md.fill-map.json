@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "format": "md",
+  "artifact": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.md",
+  "artifact_sha256": "8647fd503d02400ffefc7753d47f1e2eb1f0fba811993f406876d25f97bae2a5",
+  "brief_sha256": "bc38886f30c5eed14cde024e3edc356131e09d8eb6b1f7a8f805254da8d09273",
+  "entries": [
+    {
+      "token": "{{F1:repos_swept}}",
+      "fact_id": "F1",
+      "start": 285,
+      "end": 287,
+      "rendered": "36"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 346,
+      "end": 348,
+      "rendered": "31"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 669,
+      "end": 670,
+      "rendered": "6"
+    },
+    {
+      "token": "{{F14:gitlink_mismatches}}",
+      "fact_id": "F14",
+      "start": 802,
+      "end": 803,
+      "rendered": "8"
+    },
+    {
+      "token": "{{F4:unpushed_repos}}",
+      "fact_id": "F4",
+      "start": 896,
+      "end": 897,
+      "rendered": "4"
+    },
+    {
+      "token": "{{F5:fleet_atlas_unpushed}}",
+      "fact_id": "F5",
+      "start": 1005,
+      "end": 1007,
+      "rendered": "64"
+    },
+    {
+      "token": "{{F6:mvt_website_unpushed}}",
+      "fact_id": "F6",
+      "start": 1047,
+      "end": 1049,
+      "rendered": "12"
+    },
+    {
+      "token": "{{F7:bifrost_unpushed}}",
+      "fact_id": "F7",
+      "start": 1085,
+      "end": 1086,
+      "rendered": "9"
+    },
+    {
+      "token": "{{F8:bots_fleet_unpushed}}",
+      "fact_id": "F8",
+      "start": 1175,
+      "end": 1176,
+      "rendered": "1"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 1331,
+      "end": 1333,
+      "rendered": "31"
+    },
+    {
+      "token": "{{F1:repos_swept}}",
+      "fact_id": "F1",
+      "start": 1337,
+      "end": 1339,
+      "rendered": "36"
+    },
+    {
+      "token": "{{F2:in_parity}}",
+      "fact_id": "F2",
+      "start": 1507,
+      "end": 1509,
+      "rendered": "31"
+    },
+    {
+      "token": "{{F3:diverged_repos}}",
+      "fact_id": "F3",
+      "start": 1534,
+      "end": 1535,
+      "rendered": "1"
+    },
+    {
+      "token": "{{F4:unpushed_repos}}",
+      "fact_id": "F4",
+      "start": 1556,
+      "end": 1557,
+      "rendered": "4"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 1718,
+      "end": 1720,
+      "rendered": "15"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 1724,
+      "end": 1726,
+      "rendered": "15"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 1782,
+      "end": 1784,
+      "rendered": "15"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 1804,
+      "end": 1806,
+      "rendered": "15"
+    },
+    {
+      "token": "{{F13:live_parity_match}}",
+      "fact_id": "F13",
+      "start": 1891,
+      "end": 1893,
+      "rendered": "14"
+    },
+    {
+      "token": "{{F12:cabinets_fixed}}",
+      "fact_id": "F12",
+      "start": 1897,
+      "end": 1899,
+      "rendered": "15"
+    },
+    {
+      "token": "{{F16:closed_workorders}}",
+      "fact_id": "F16",
+      "start": 2128,
+      "end": 2130,
+      "rendered": "19"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 2139,
+      "end": 2140,
+      "rendered": "6"
+    },
+    {
+      "token": "{{F16:closed_workorders}}",
+      "fact_id": "F16",
+      "start": 2188,
+      "end": 2190,
+      "rendered": "19"
+    },
+    {
+      "token": "{{F15:overdue_workorders}}",
+      "fact_id": "F15",
+      "start": 2208,
+      "end": 2209,
+      "rendered": "6"
+    },
+    {
+      "token": "{{F10:open_checkbox_files}}",
+      "fact_id": "F10",
+      "start": 2807,
+      "end": 2809,
+      "rendered": "71"
+    },
+    {
+      "token": "{{F11:open_checkbox_lines}}",
+      "fact_id": "F11",
+      "start": 2822,
+      "end": 2825,
+      "rendered": "531"
+    },
+    {
+      "token": "{{F10:open_checkbox_files}}",
+      "fact_id": "F10",
+      "start": 2885,
+      "end": 2887,
+      "rendered": "71"
+    },
+    {
+      "token": "{{F11:open_checkbox_lines}}",
+      "fact_id": "F11",
+      "start": 2919,
+      "end": 2922,
+      "rendered": "531"
+    },
+    {
+      "token": "{{F14:gitlink_mismatches}}",
+      "fact_id": "F14",
+      "start": 3394,
+      "end": 3395,
+      "rendered": "8"
+    }
+  ]
+}

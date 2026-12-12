@@ -1,0 +1,82 @@
+# OpenClaw stable-channel update attempt (dam)
+# Date: 2026-12-12  Host: dam  User: mark  Task: st_01a26856
+
+## Before
+$ openclaw --version
+OpenClaw 2026.12.2 (438cab8)
+
+$ ss -ltnp | grep 18789
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2828170,fd=125))
+
+$ openclaw --profile bee health --json  ->  "ok": true
+
+$ openclaw update status
+Install:  git (~/.openclaw-bee-clean/git-install/openclaw)
+Channel:  dev (default)
+CLI:      2026.12.2 · pnpm
+Release trial: 2026.12.8 · pending · starts on the next Gateway start
+
+## Attempt 1 - STABLE channel
+$ timeout 360 openclaw update --channel stable --yes --accept-capabilities --timeout 300
+EXIT=1
+The resident launcher owns this installation. --channel stable requires the in-place installer, which cannot replace it.
+To update the current installation instead, run: openclaw update
+
+## Attempt 2 - installed admission + tag (per task fallback)
+$ timeout 360 openclaw update --admission installed --tag v2026.12.9 --yes --no-restart --timeout 300
+Update run: 84985d2c-0a81-46dc-81ea-fcc4cf10cb28
+EXIT=1
+Update failed before the update started (update-running). Failing check update (update-failed) Failed step: requested.
+Next: Another update is switching releases; if no Gateway is starting, it is waiting for one. Restart the service with `openclaw gateway restart`, or if you run it yourself, stop it if it is running, then start it with `openclaw gateway run`; then update again.
+
+## Diagnosis
+- State DB update_runs had no 'running' row. The guard reads releases/.trial: block when phase in [pending, trial, restoring]
+  (dist/run-BRJSloux.mjs: readTrial -> fail("update-running", "Another update is switching releases ...")).
+- Blocking record: /home/mark/.openclaw/git-install/releases/.trial
+  {"runId":"3436a5f5-9b8a-46ce-8cdd-76b50ccc076a","target":"releases/69d21fb2-.../openclaw","previous":"/home/mark/.openclaw-bee-clean/git-install/openclaw","version":"2026.12.8","buildId":"2026.12.8-70abfe2a49cb-...","phase":"pending","createdAt":0,"attempts":0,"config":"/home/mark/.openclaw/openclaw.json"}
+  (abandoned 2026.12.8 trial; createdAt 0, no driver, no process using the target)
+
+## Remediation
+$ systemctl --user restart openclaw-gateway-bee.service    -> RESTART_EXIT=0
+$ ss -ltnp | grep 18789                                    -> LISTEN 0.0.0.0:18789 (pid 2841891)
+$ openclaw --profile bee health --json                     -> "ok": true
+$ openclaw update repair --yes --no-restart --timeout 180  -> EXIT=0 (Doctor complete; trial NOT cleared)
+$ mv ~/.openclaw/git-install/releases/.trial ~/.openclaw/git-install/releases/.trial.abandoned-20261212
+  (reversible retirement of the abandoned trial; symlink/slot unchanged)
+
+## Attempt 3 - after clearing the stale trial
+$ timeout 360 openclaw update --admission installed --tag v2026.12.9 --yes --accept-capabilities --no-restart --timeout 300
+Update run: 0c706424-e35b-4244-871a-84db8821337f
+EXIT=1
+Update failed while preparing the update (build-failed). Failing check update (build-failed)
+  Use of direct `eval` here.
+  Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+  [build-all] tsdown done in 1m 10.3s
+  [build-all] external-plugins:local-dist done in 8.55s
+Next: The new version could not be built. The current version is still running.
+
+## npm package availability (read-only check)
+$ npm view openclaw@2026.12.9 version
+2026.12.9
+The signed npm package exists, but this git checkout cannot use --channel stable:
+dist guard tryRunReleaseUpdateCommand(): for installKind 'git' the in-place installer only applies to
+default/dev; a stable/package switch is refused while the resident launcher owns the installation.
+
+## Final verification (gateway left healthy)
+$ openclaw --version
+OpenClaw 2026.12.2 (438cab8)
+$ ss -ltnp | grep 18789
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2841891,fd=125))
+$ systemctl --user is-active openclaw-gateway-bee.service
+active
+$ openclaw --profile bee health --json  ->  "ok": true
+$ openclaw --profile bee doctor --lint --json
+findings: 1 (checkId core/doctor/security, severity warning = LAN bind 0.0.0.0, expected/required)
+plaintext-secret findings: 0
+
+## Verdict
+UPDATE FAILED. Version remains 2026.12.2 (438cab8) < 2026.12.9.
+Root causes:
+ 1) stable/npm channel is refused by design on this git install owned by the resident launcher;
+ 2) the git build of v2026.12.9 fails at prepare:build with rolldown direct-eval.
+Gateway healthy, listener unchanged at 0.0.0.0:18789, no secrets printed.

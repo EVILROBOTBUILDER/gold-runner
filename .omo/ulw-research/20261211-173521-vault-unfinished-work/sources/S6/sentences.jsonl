@@ -1,0 +1,7 @@
+{"sid":"S6:s1","start":0,"end":82,"text":"Workorder status audit 2026-12-11T23:47Z over fleet-control/workorders (27 files)."}
+{"sid":"S6:s2","start":83,"end":105,"text":"Closed workorders: 19."}
+{"sid":"S6:s3","start":106,"end":319,"text":"Open dispatched-pending-swan-ack workorders: 6, all overdue (deadlines 2026-12-05 to 2026-12-07): HARNESS-FACTORY-RESEARCH, LOCAL-LANE-POLICY, MONDAY-POLISH, OPENCODE-HARNESS-AUDIT, SPECIALTY-CLAWS, TINSEL-REVIEW."}
+{"sid":"S6:s4","start":320,"end":430,"text":"All six deliverable docs exist under fleet-control/docs except LOCAL-LANE-POLICY (instruction-surface update)."}
+{"sid":"S6:s5","start":431,"end":477,"text":"So the gap is closure-trail, not missing work."}
+{"sid":"S6:s6","start":478,"end":662,"text":"Active daily workorders: 2 (2026-12-08 with Chair gates G3 XERJ rebuild, nest upgrade, credential rotation, nest duplicate delete; 2026-12-11 with D1-D5 decisions and portrait repair)."}
+{"sid":"S6:s7","start":663,"end":692,"text":"Standing watch workorders: 2."}

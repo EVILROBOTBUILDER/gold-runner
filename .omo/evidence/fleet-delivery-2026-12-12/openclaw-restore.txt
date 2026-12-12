@@ -1,0 +1,14 @@
+# Step 1: Restore dam bee gateway
+# Date: 2026-12-12
+
+## Command: systemctl --user start openclaw-gateway-bee.service
+START_EXIT=0
+
+## Command: ss -ltnp | grep 18789
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2795784,fd=125))
+
+## Command: openclaw --profile bee health --json
+# (full JSON output captured; key field:)
+"ok": true
+
+RESULT: PASS - listener on 0.0.0.0:18789, health ok=true

@@ -1,0 +1,196 @@
+# Task 6 - Gitlink fleet-owned untracked repos
+# fleet-git-consolidation
+# Date: 2026-12-12
+# Working dir: /home/mark/projects (superproject)
+# LIVE REPOS mode: no push, no force-push, no discard of foreign WIP, no git add -A.
+# Inputs: task-2 classification artifact (confirmed), task-5 parking record, plan todo 6.
+
+================================================================
+PRECONDITIONS RE-PROBED
+================================================================
+git -C /home/mark/projects ls-files --stage | awk '$1=="160000"' | wc -l  -> 33
+git -C /home/mark/projects rev-parse HEAD (before) -> 373009e8c64e0661085d880fdcae43c0c1e1038a
+(task-5 parked 26 dirty paths; 4 candidate repos appear there as untracked:
+ media-rip, omo-harness-config, opencode-usage-keeper, rea - parked pending todo 2/6/7
+ classification, not authored by this session.)
+
+Candidates (task-2, fleet-hosted): fleet-marquee, fleet-remote-support, media-rip,
+omo-harness-config, opencode-usage-keeper, rea, fleet-comfyui-projects.
+diagram-design excluded: ALREADY a 160000 gitlink (639d4b5c).
+
+================================================================
+PER-CANDIDATE EVIDENCE (fetch FIRST, then fetchability asserts)
+================================================================
+All remotes are `forge` = vault-forge:mark/<repo>.git (no `origin` in any).
+
+--- fleet-marquee  => DEFERRED (foreign WIP; not gitlinked)
+$ git -C fleet-marquee fetch forge            -> exit 0
+HEAD cda025a588def224883fcd63244a11acc5566250
+$ git -C fleet-marquee rev-list --count HEAD --not --remotes -> 0
+$ git -C fleet-marquee ls-remote forge | grep cda025a5
+cda025a588def224883fcd63244a11acc5566250	refs/heads/master
+$ git -C fleet-marquee status --short
+ M feed/lanes.json
+ M feed/models.py
+Disposition: fetchable, but working tree dirty with uncommitted changes NOT authored
+by this session -> DEFER to todo 9/owner. /fleet-marquee/ ignore line KEPT (line 88).
+
+--- fleet-remote-support  => GITLINKED
+$ git -C fleet-remote-support fetch forge    -> exit 0
+HEAD f003a4a47a638ead97786748628ff29da4cc9480
+$ git -C fleet-remote-support rev-list --count HEAD --not --remotes -> 0
+$ git -C fleet-remote-support ls-remote forge | grep f003a4a4
+f003a4a47a638ead97786748628ff29da4cc9480	HEAD
+f003a4a47a638ead97786748628ff29da4cc9480	refs/heads/master
+$ git -C fleet-remote-support status --short -> (empty)
+Disposition: clean + fetchable -> gitlinked 160000 f003a4a4 fleet-remote-support
+
+--- media-rip  => GITLINKED
+$ git -C media-rip fetch forge                -> exit 0
+HEAD 2708224d8a556039e020ca00df493599822cb81b
+$ git -C media-rip rev-list --count HEAD --not --remotes -> 0
+$ git -C media-rip ls-remote forge | grep 2708224d
+2708224d8a556039e020ca00df493599822cb81b	HEAD
+2708224d8a556039e020ca00df493599822cb81b	refs/heads/master
+$ git -C media-rip status --short -> (empty)
+Disposition: clean + fetchable -> gitlinked 160000 2708224d media-rip
+
+--- omo-harness-config  => DEFERRED (foreign WIP; not gitlinked)
+$ git -C omo-harness-config fetch forge       -> exit 0
+HEAD 888ec0a200d2365efcdcf61cecdf2ead1b78cd49
+$ git -C omo-harness-config rev-list --count HEAD --not --remotes -> 0
+$ git -C omo-harness-config ls-remote forge | grep 888ec0a2
+888ec0a200d2365efcdcf61cecdf2ead1b78cd49	HEAD
+888ec0a200d2365efcdcf61cecdf2ead1b78cd49	refs/heads/main
+$ git -C omo-harness-config status --short
+ M agent/settings.json
+Disposition: fetchable, but dirty with uncommitted change NOT authored by this
+session -> DEFER to todo 9/owner. (No ignore line exists for it; it stays ?? in
+the superproject, as before.)
+
+--- opencode-usage-keeper  => GITLINKED
+$ git -C opencode-usage-keeper fetch forge    -> exit 0
+HEAD 6f1617cca2e42d3661cbe345502dcd8d6e8d8d69
+$ git -C opencode-usage-keeper rev-list --count HEAD --not --remotes -> 0
+$ git -C opencode-usage-keeper ls-remote forge | grep 6f1617cc
+6f1617cca2e42d3661cbe345502dcd8d6e8d8d69	HEAD
+6f1617cca2e42d3661cbe345502dcd8d6e8d8d69	refs/heads/master
+$ git -C opencode-usage-keeper status --short -> (empty)
+Disposition: clean + fetchable -> gitlinked 160000 6f1617cc opencode-usage-keeper
+
+--- rea  => GITLINKED
+$ git -C rea fetch forge                     -> exit 0
+HEAD 7d6bcf64e62a93ce42297cdcc28521d40f1d8cbf
+$ git -C rea rev-list --count HEAD --not --remotes -> 0
+$ git -C rea ls-remote forge | grep 7d6bcf64
+7d6bcf64e62a93ce42297cdcc28521d40f1d8cbf	HEAD
+7d6bcf64e62a93ce42297cdcc28521d40f1d8cbf	refs/heads/master
+$ git -C rea status --short -> (empty)
+Disposition: clean + fetchable -> gitlinked 160000 7d6bcf64 rea
+
+--- fleet-comfyui-projects  => UNBORN (not gitlinkable; stays ignored)
+$ git -C fleet-comfyui-projects rev-parse HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+(remote forge = vault-forge:mark/fleet-comfyui-projects.git; no commits -> no HEAD)
+Disposition: UNBORN. /fleet-comfyui-projects/ ignore line KEPT (line 87).
+
+================================================================
+DISPOSITION SUMMARY (7 candidates)
+================================================================
+GITLINKED (4): fleet-remote-support, media-rip, opencode-usage-keeper, rea
+DEFERRED  (2): fleet-marquee, omo-harness-config   (foreign uncommitted WIP)
+UNBORN    (1): fleet-comfyui-projects               (no HEAD -> stays ignored)
+
+================================================================
+GITLINK COUNT BEFORE/AFTER
+================================================================
+BEFORE: 33  (git -C /home/mark/projects ls-files --stage | awk '$1=="160000"' | wc -l)
+AFTER : 37  (same command, run twice: 37 then 37 - idempotent re-run)
+Delta : +4 = exactly the number of fetchable, clean fleet-hosted repos added.
+
+Recorded SHAs (index) vs nested HEAD vs forge remote:
+ fleet-remote-support    idx f003a4a4... == nest f003a4a4...  match=YES  remote: HEAD + refs/heads/master
+ media-rip               idx 2708224d... == nest 2708224d...  match=YES  remote: HEAD + refs/heads/master
+ opencode-usage-keeper   idx 6f1617cc... == nest 6f1617cc...  match=YES  remote: HEAD + refs/heads/master
+ rea                     idx 7d6bcf64... == nest 7d6bcf64...  match=YES  remote: HEAD + refs/heads/master
+Zero dangling SHAs; zero third-party gitlinks; fleet-comfyui-projects absent
+(git ls-files --stage | grep -c fleet-comfyui-projects -> 0); root symlink
+bots-fleet never added (real path fleet-control/bots-fleet remains the gitlink).
+
+================================================================
+IGNORE REVERSAL + MARKERS ACTUALLY APPLIED
+================================================================
+/home/mark/projects/.gitignore:
+  REMOVED: line 89  "/fleet-remote-support/"   (after the gitlink was staged,
+           via `git add -f -- fleet-remote-support` then ignore-line removal)
+  KEPT   : "/fleet-marquee/" (88, deferred), "/fleet-comfyui-projects/" (87, unborn),
+           "/billion-context/" (84), "/elephant-goldfish-model/" (86) - third-party.
+  After: grep -n -> 84:/billion-context/ 86:/elephant-goldfish-model/
+                   87:/fleet-comfyui-projects/ 88:/fleet-marquee/
+
+REPO-HYGIENE-2026-12-05.md: dated "### 2026-12-12 reversal (partial) -
+fleet-hosted repos gitlinked" note appended under "Untracked projects".
+
+DECISIONS.md: "## 2026-12-12 - SUPERSEDED (partial): fleet-hosted gitignore
+entries" marker committed (4 lines). The file also carried a parked foreign
+append (3 lines, 2026-12-09 OMO/Robin decisions, not authored by this session);
+only the marker hunk was staged (git apply --cached of the first diff hunk), so
+the foreign append REMAINS UNCOMMITTED in the worktree (git diff --stat -> 3
+insertions) and was neither committed nor discarded.
+
+================================================================
+COMMIT
+================================================================
+5a8d7ef742430cc4f68418a0ecb0894a297652de chore(projects): gitlink fleet-owned nested repos
+ 7 files changed, 21 insertions(+), 1 deletion(-)
+ .gitignore                                    |  1 -
+ fleet-control/docs/REPO-HYGIENE-2026-12-05.md | 13 +++++++++++++
+ fleet-control/memory/DECISIONS.md             |  4 ++++
+ fleet-remote-support                          |  1 +
+ media-rip                                     |  1 +
+ opencode-usage-keeper                         |  1 +
+ rea                                           |  1 +
+(create mode 160000 x4). Index verified before commit to contain EXACTLY this
+set; plain `git commit` used because a pathspec commit of DECISIONS.md would
+have adopted the parked foreign WIP.
+
+================================================================
+POST-COMMIT STATUS (no NEW unparked ?? path from un-ignoring)
+================================================================
+$ git -C /home/mark/projects status --short | wc -l -> 23
+(before: 26; -3 = media-rip, opencode-usage-keeper, rea no longer ??;
+ omo-harness-config stays ?? because it was deferred; fleet-remote-support was
+ never ?? because it was ignored.)
+Remaining ?? paths are the pre-existing parked ones only (changeover/otl-live/
+preservation/ulw evidence, inference/eval-suites, inference/llama-swap,
+omo-harness-config). Permission-denied warning on
+fleet-control/evidence/cachyos-audit-2026-12-08/sddm-remnants/var-lib-sddm/ is
+not a dirty path.
+
+================================================================
+ADVERSARIAL OBSERVABLES
+================================================================
+stale_state: `fetch forge` run for every candidate BEFORE rev-list/ls-remote;
+  all six tracked candidates exit 0.
+misleading_success_output: ls-remote output recorded raw; every grep found the
+  HEAD sha. (An empty grep would have been recorded as failure -> defer; none was.)
+dirty_worktree: fleet-marquee (2 files) and omo-harness-config (1 file) dirty ->
+  deferred, not adopted. Post-edit re-check: their status unchanged; DECISIONS.md
+  foreign append still unstaged (3 insertions).
+repeated_interruptions: gitlink count command run twice -> 37, 37 (idempotent).
+no push: only `fetch`/`ls-remote` used; no push/force-push; nested refs unchanged
+  (fleet-remote-support forge refs/heads/master = f003a4a4, same as before).
+
+================================================================
+VERIFY CHECKLIST
+================================================================
+[x] before=33; after=37=33+4 (exact expected number).
+[x] every new recorded SHA == nested HEAD and appears on the forge remote.
+[x] zero dangling SHAs; zero third-party gitlinks; unborn repo not added.
+[x] ignore line removed ONLY for a repo that is now gitlinked (fleet-remote-support);
+    deferred repos keep their ignore.
+[x] DECISIONS.md SUPERSEDED marker present (committed); REPO-HYGIENE dated reversal.
+[x] no NEW unparked ?? path created by un-ignoring.
+[x] no push; no foreign WIP committed or discarded.
+
+cleanup: none

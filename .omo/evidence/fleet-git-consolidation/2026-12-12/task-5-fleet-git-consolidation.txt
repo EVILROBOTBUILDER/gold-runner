@@ -1,0 +1,173 @@
+# Task 5 — Resolve dirty superproject worktree
+# fleet-git-consolidation
+# Date: 2026-12-12
+# Working dir: /home/mark/projects (superproject)
+# LIVE REPOS mode: no push, no force-push, no rebase, no checkout/stash/revert, no add -A.
+# Precondition: todo 1 artifact task-1-fleet-git-consolidation.txt
+# (tip 373009e8 = forge tip, parity 0/0; dirty set re-measured below, identical to todo 1).
+
+================================================================
+PRECONDITION RE-PROBE (stale-state guard)
+================================================================
+git -C /home/mark/projects status --short  -> same 26 paths as todo 1 baseline.
+git -C /home/mark/projects rev-parse HEAD  -> 373009e8c64e0661085d880fdcae43c0c1e1038a
+(unchanged; matches todo 1 local=forge tip). Proceed.
+
+================================================================
+RAW STATUS (verbatim; permission warning is NOT a dirty path)
+================================================================
+$ git -C /home/mark/projects status --short
+warning: could not open directory 'fleet-control/evidence/cachyos-audit-2026-12-08/sddm-remnants/var-lib-sddm/': Permission denied
+ M fleet-atlas
+ M fleet-control/bots-fleet
+ M fleet-control/evidence/omo-deep-fix-2026-12-10.md
+ M fleet-control/fleet
+ M fleet-control/fleet-monitors
+ M fleet-control/hive
+ M fleet-control/memory/DECISIONS.md
+ M inference/ComfyUI
+ m inference/llama.cpp
+ M web-product/jumex-console
+ M web-product/jumex-web
+?? fleet-control/evidence/changeover-b1-iq4xs-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-warm-2026-12-11.json
+?? fleet-control/evidence/changeover-baseline-2026-12-11.json
+?? fleet-control/evidence/changeover-window-plan-2026-12-11.md
+?? fleet-control/evidence/otl-live-2026-12-09/
+?? fleet-control/evidence/preservation-2026-12-11/
+?? fleet-control/evidence/rcmp-report-brief-2026-12-11.md
+?? fleet-control/evidence/ulw-plan-fronts-waves/
+?? inference/eval-suites/
+?? inference/llama-swap/
+?? media-rip/
+?? omo-harness-config/
+?? opencode-usage-keeper/
+?? rea/
+EXIT=0
+NOTE: no repo edit, commit, add, checkout, stash or revert was run in this task.
+      The permission-denied directory warning is not a dirty path and was not "fixed".
+
+================================================================
+DISPOSITION TABLE (26 dirty paths: 0 committed, 26 parked)
+================================================================
+Rule applied: commit only changes clearly ours and correct from this session;
+everything foreign WIP or not understood -> left untouched, parked with reason.
+
+# -- tracked: gitlinks whose nested HEAD moved (foreign commits inside nested repos) --
+PARKED fleet-atlas
+  03f27425 -> 9d2212fb (...-dirty); nested head "atlas: record Chair ruling — P6 waiver home accepted..."; 43 dirty lines in nested tree. Foreign seat WIP.
+PARKED fleet-control/bots-fleet
+  4ae2b5e8 -> 6494e96e (...-dirty); nested head "gpu-factory: drop non-256K local models..."; 28 dirty lines; also the 1 unpushed nested commit from todo 1. Foreign WIP (todo 9 concern).
+PARKED fleet-control/fleet
+  6dbc091d -> 7098fef8; nested head "chore(ledger): persist 2026-12-11 chain anchor state". Foreign ledger commit.
+PARKED fleet-control/fleet-monitors
+  10beb377 -> 9cd9b576; nested head "brand: fleet panel token pass to BRAND.md v1.0". Foreign branding commit.
+PARKED fleet-control/hive
+  288fab40 -> 8bf2bc65; nested head "ledger: Zen ruling applied fleet-wide..."; 8 dirty lines. Foreign WIP.
+PARKED inference/ComfyUI
+  914894e8 -> c21722a1; nested head "Add CUDA graphs for LTXAV, Qwen Image 2.1 and Krea2 (CORE-650) (#17964)" (upstream). Foreign/upstream checkout.
+PARKED web-product/jumex-console
+  637a398b -> a0cb656b; nested head "brand: console token pass to canonical BRAND.md v1.0". Foreign branding commit.
+PARKED web-product/jumex-web
+  d7c7d42f -> 543e4e24; nested head "arcade: feature Crate King cabinet (live /crateking/)". Foreign arcade commit.
+# -- tracked: submodule with dirty worktree only (HEAD matches index) --
+PARKED inference/llama.cpp
+  HEAD 17979a71 == index; nested worktree has " M src/llama-vocab.cpp" (uncommitted vendor edit). Foreign WIP.
+# -- tracked: regular files --
+PARKED fleet-control/evidence/omo-deep-fix-2026-12-10.md
+  Uncommitted CORRECTION 2026-12-11 paragraph about vision coding. Authored by another run, not this session.
+PARKED fleet-control/memory/DECISIONS.md
+  Uncommitted append of two 2026-12-09 Chair/Swan decisions (OMO replaces opencode harness). Not authored by this session.
+# -- untracked: evidence files/dirs from other runs --
+PARKED fleet-control/evidence/changeover-b1-iq4xs-2026-12-11.json      (377 B, mtime 2026-12-10 22:59)
+PARKED fleet-control/evidence/changeover-b2-gsq-2026-12-11.json        (1173 B)
+PARKED fleet-control/evidence/changeover-b2-gsq-warm-2026-12-11.json   (272 B)
+PARKED fleet-control/evidence/changeover-baseline-2026-12-11.json      (5682 B)
+PARKED fleet-control/evidence/changeover-window-plan-2026-12-11.md     (7417 B)
+PARKED fleet-control/evidence/otl-live-2026-12-09/                     (5 files)
+PARKED fleet-control/evidence/preservation-2026-12-11/                 (7 files)
+PARKED fleet-control/evidence/rcmp-report-brief-2026-12-11.md          (7008 B)
+PARKED fleet-control/evidence/ulw-plan-fronts-waves/                   (3 files)
+# -- untracked: nested repos / suites owned by todos 2, 6, 7 classification --
+PARKED inference/eval-suites/       (9279 files; not a git repo; unclassified here)
+PARKED inference/llama-swap/        (git repo, 18085 files; todo 2/7 classify)
+PARKED media-rip/                  (git repo, 34 files; todo 2/6 classify)
+PARKED omo-harness-config/         (git repo, 393 files; todo 2/6 classify)
+PARKED opencode-usage-keeper/      (git repo, 8286 files; todo 2/6 classify)
+PARKED rea/                       (git repo, 205 files; todo 2/6 classify)
+Reason for all untracked: not authored by this session; ownership/classification is
+todos 2/6/7; committing them now would pre-empt that classification and risk foreign work.
+
+================================================================
+COMMANDS USED (exact)
+================================================================
+git -C /home/mark/projects status --short
+git -C /home/mark/projects rev-parse HEAD
+git -C /home/mark/projects diff -- <path>                 (tracked modified files)
+git -C /home/mark/projects diff --stat -- <8 gitlink paths>
+git -C /home/mark/projects diff -- <gitlink> | grep -E '^[-+]Subproject'
+git -C <gitlink> log -1 --format='%h %s'
+git -C <gitlink> status --short | wc -l
+git -C inference/llama.cpp status --short   (run from /home/mark/projects)
+git -C /home/mark/projects ls-files --stage inference/llama.cpp
+git -C /home/mark/projects stash list | wc -l
+git -C /home/mark/projects diff --cached --name-only | wc -l
+git -C /home/mark/projects reflog -3 --format='%h %gs'
+No state-changing command was run.
+
+================================================================
+ADVERSARIAL OBSERVABLES
+================================================================
+dirty_worktree: HEAD before == HEAD after == 373009e8c64e0661085d880fdcae43c0c1e1038a;
+  STASH_COUNT=0; STAGED_CHANGES=0; reflog top entry unchanged
+  (373009e8 commit: scripts: add 1920x1080 desktop companion to the arcade deep-QA harness).
+  => foreign WIP was neither committed nor dropped.
+misleading_success_output: raw status is recorded above verbatim, including every
+  parked path and the permission-denied warning; no path was filtered into a "clean" summary.
+repeated_interruptions: two consecutive `git status --short` runs diffed with 0 lines;
+  STATUS_PATH_COUNT=26 on both runs => idempotent.
+
+================================================================
+FINAL STATUS
+================================================================
+$ git -C /home/mark/projects status --short
+warning: could not open directory 'fleet-control/evidence/cachyos-audit-2026-12-08/sddm-remnants/var-lib-sddm/': Permission denied
+ M fleet-atlas
+ M fleet-control/bots-fleet
+ M fleet-control/evidence/omo-deep-fix-2026-12-10.md
+ M fleet-control/fleet
+ M fleet-control/fleet-monitors
+ M fleet-control/hive
+ M fleet-control/memory/DECISIONS.md
+ M inference/ComfyUI
+ m inference/llama.cpp
+ M web-product/jumex-console
+ M web-product/jumex-web
+?? fleet-control/evidence/changeover-b1-iq4xs-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-warm-2026-12-11.json
+?? fleet-control/evidence/changeover-baseline-2026-12-11.json
+?? fleet-control/evidence/changeover-window-plan-2026-12-11.md
+?? fleet-control/evidence/otl-live-2026-12-09/
+?? fleet-control/evidence/preservation-2026-12-11/
+?? fleet-control/evidence/rcmp-report-brief-2026-12-11.md
+?? fleet-control/evidence/ulw-plan-fronts-waves/
+?? inference/eval-suites/
+?? inference/llama-swap/
+?? media-rip/
+?? omo-harness-config/
+?? opencode-usage-keeper/
+?? rea/
+EXIT=0
+
+================================================================
+ACCEPTANCE CHECK
+================================================================
+[x] No unparked dirty path: all 26 paths appear above with a parking line.
+[x] Every remaining dirty path named with exact path + one-line reason.
+[x] No foreign WIP committed or discarded (no commit, stash, checkout or add ran).
+[x] No push occurred.
+[x] Committed paths with SHA: none (0 committed) -> no SHA rows required.
+
+cleanup: none

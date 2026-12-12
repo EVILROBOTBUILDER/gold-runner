@@ -1,0 +1,181 @@
+# Task 1 — Refresh baseline inventory and evidence snapshot
+# fleet-git-consolidation
+# Date: 2026-12-12
+# Working dir: /home/mark/projects (superproject)
+# Read-only: no repo edits, no commits, no pushes.
+
+================================================================
+PROBE 1 — git -C /home/mark/projects status --short --branch
+EXIT=0
+================================================================
+warning: could not open directory 'fleet-control/evidence/cachyos-audit-2026-12-08/sddm-remnants/var-lib-sddm/': Permission denied
+## registry/stage-b...forge/registry/stage-b
+ M fleet-atlas
+ M fleet-control/bots-fleet
+ M fleet-control/evidence/omo-deep-fix-2026-12-10.md
+ M fleet-control/fleet
+ M fleet-control/fleet-monitors
+ M fleet-control/hive
+ M fleet-control/memory/DECISIONS.md
+ M inference/ComfyUI
+ m inference/llama.cpp
+ M web-product/jumex-console
+ M web-product/jumex-web
+?? fleet-control/evidence/changeover-b1-iq4xs-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-2026-12-11.json
+?? fleet-control/evidence/changeover-b2-gsq-warm-2026-12-11.json
+?? fleet-control/evidence/changeover-baseline-2026-12-11.json
+?? fleet-control/evidence/changeover-window-plan-2026-12-11.md
+?? fleet-control/evidence/otl-live-2026-12-09/
+?? fleet-control/evidence/preservation-2026-12-11/
+?? fleet-control/evidence/rcmp-report-brief-2026-12-11.md
+?? fleet-control/evidence/ulw-plan-fronts-waves/
+?? inference/eval-suites/
+?? inference/llama-swap/
+?? media-rip/
+?? omo-harness-config/
+?? opencode-usage-keeper/
+?? rea/
+
+================================================================
+PROBE 2 — git fetch forge registry/stage-b; rev-parse both
+EXIT (fetch)=0, EXIT (local rev-parse)=0, EXIT (forge rev-parse)=0
+================================================================
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+From vault-forge:mark/projects
+ * branch              registry/stage-b -> FETCH_HEAD
+---rev-parse local---
+373009e8c64e0661085d880fdcae43c0c1e1038a
+---rev-parse forge---
+373009e8c64e0661085d880fdcae43c0c1e1038a
+
+================================================================
+PROBE 3 — git rev-list --left-right --count registry/stage-b...forge/registry/stage-b
+EXIT=0
+================================================================
+0	0
+
+================================================================
+PROBE 4 — git ls-files --stage | awk '$1=="160000"' (gitlinks)
+COUNT=33
+================================================================
+160000 d5ac853bc280d074d5d63612ead5d5ab7e95990b 0	bifrost
+160000 763676c805507f7b920027c9810a205577a1a70a 0	capture-proxy-rl
+160000 639d4b5c1a6b02e3f6ec7c0371bb63dab8f3e82e 0	diagram-design
+160000 03f27425ca8b58ff74efe6b7c8993fa34c8f4894 0	fleet-atlas
+160000 4ae2b5e892d56a10e6d55ef76b88b2a73728ed0a 0	fleet-control/bots-fleet
+160000 6dbc091dceea46cf2b92c1a16395ebd25399d685 0	fleet-control/fleet
+160000 10beb377fabdbe2323bc7c00b90b30dcd6bb44f1 0	fleet-control/fleet-monitors
+160000 288fab40ea7a5d9aae90f18798815bf0619e5e8c 0	fleet-control/hive
+160000 be907c31e6d73908f39a729b4b14aa5d4936dc43 0	fleet-harness
+160000 414f5c7f20adbf1439eac83a1829b2a87ac5dc33 0	fleet-router
+160000 aa11a39ba572ff04be1233085f9d430d4e3cea00 0	inference/CUDA-Agent
+160000 914894e84ba3cf23011d29307f9b5b9c28f9768b 0	inference/ComfyUI
+160000 7f28788cd5def97c84c1418fc1e12e0125278a60 0	inference/ComfyUI-Manager
+160000 e4feb00ac4cb0959b3a3b01bf2cc155766c671d2 0	inference/Dam and Nest Inference audit and improvement
+160000 17979a712bef6da42875e08f8309c4583611c11e 0	inference/llama.cpp
+160000 42adf019f76013dac873b5b43950d54d5ab27216 0	inference/llama.cpp-k2horizon
+160000 b2777239d79ec4454305ce7b00db1a4a09c11f74 0	inference/qwenputer-eval
+160000 30e13db6bd59aaf72258da96b435afff58f4d764 0	inference/whisper.cpp
+160000 7920d688e92a70806a520069a1f6b9986d644f04 0	jev-file-grader
+160000 3008ff73fc2d2da9e4d743b09350aa7023e8980c 0	memory-data/latentsync
+160000 3008ff73fc2d2da9e4d743b09350aa7023e8980c 0	memory-data/magpie-tts.cpp
+160000 cd7d514393591e8d8196ff625b3ae6c5d783ce0b 0	memory-data/zonos2.cpp
+160000 b015b759d313b535567cd4eceb1e0c1da930eb32 0	ninfer-4090
+160000 3c396ffc68f7ba969341ec5950cb994fb1faae95 0	obsidian-skills
+160000 a514ee8254e78ce2163418c51eef440731c75510 0	paperclip
+160000 7f4c77c7a55cf2e9c97767f309b5c57ec9b86324 0	security-tools/tools
+160000 52b104f6e26e2a3cc057be53a05e89e9a1cd5feb 0	superpowers
+160000 189d6d42621cf236882febf4f632f460633916bc 0	web-product/condo
+160000 637a398b4213b6144960d9a1994d6a62d68824bc 0	web-product/jumex-console
+160000 d7c7d42fd3f3b7e7ec9be6c39f1ae427662b263d 0	web-product/jumex-web
+160000 02b47d999a3396468e38e48aa3552c23fc3867ef 0	web-product/mvt-old-website
+160000 8db3c4e5b89303b3afcb4be74eef5ab4cef04af9 0	web-product/mvt-portal
+160000 661fd655e2c90599e99c605a71187a802ad53fd6 0	web-product/mvt-website
+
+================================================================
+PROBE 5 — find /home/mark/projects -maxdepth 3 -name .git -type d | wc -l
+EXIT=0
+================================================================
+56
+
+================================================================
+PROBE 6 — ssh -o ConnectTimeout=10 mark@192.168.1.88 'ls -1 ~/git/mark/' | wc -l
+EXIT=0
+================================================================
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+97
+
+================================================================
+PROBE 7 — per-gitlinked-repo: git -C <path> rev-list --count HEAD --not --remotes
+EXIT=0 (all repos)
+================================================================
+bifrost: 0
+capture-proxy-rl: 0
+diagram-design: 0
+fleet-atlas: 0
+fleet-control/bots-fleet: 1
+fleet-control/fleet: 0
+fleet-control/fleet-monitors: 0
+fleet-control/hive: 0
+fleet-harness: 0
+fleet-router: 0
+inference/CUDA-Agent: 0
+inference/ComfyUI: 0
+inference/ComfyUI-Manager: 0
+inference/Dam and Nest Inference audit and improvement: 0
+inference/llama.cpp: 0
+inference/llama.cpp-k2horizon: 0
+inference/qwenputer-eval: 0
+inference/whisper.cpp: 2
+inference/jev-file-grader: 0
+memory-data/latentsync: 0
+memory-data/magpie-tts.cpp: 0
+memory-data/zonos2.cpp: 0
+ninfer-4090: 0
+obsidian-skills: 0
+paperclip: 0
+security-tools/tools: 0
+superpowers: 0
+web-product/condo: 0
+web-product/jumex-console: 0
+web-product/jumex-web: 0
+web-product/mvt-old-website: 0
+web-product/mvt-portal: 0
+web-product/mvt-website: 0
+
+================================================================
+ADVERSARIAL CLASSES
+================================================================
+stale_state: re-ran probe 2 (fetch + rev-parse both refs) immediately before writing
+  this artifact. Result: local=373009e8c64e0661085d880fdcae43c0c1e1038a,
+  forge=373009e8c64e0661085d880fdcae43c0c1e1038a, rev-list 0 0. Parity holds.
+misleading_success_output: raw stderr preserved verbatim above — SSH post-quantum
+  warning (probe 6), git "Permission denied" on cachyos-audit sddm-remnants
+  (probe 1), and the fetch warning. No failure was reduced to an empty line.
+  No command failed (all exit 0); the only non-zero would have been recorded.
+
+================================================================
+SUMMARY (numbers traceable to outputs above)
+================================================================
+- Superproject branch: registry/stage-b...forge/registry/stage-b (in sync 0/0)
+- Local tip SHA = forge tip SHA = 373009e8c64e0661085d880fdcae43c0c1e1038a
+- Gitlinks (mode 160000) in superproject index: 33
+- Nested git repos on disk (maxdepth 3): 56
+- Forge repos (mark@192.168.1.88 ~/git/mark): 97
+- Unpushed commits across already-gitlinked repos (HEAD not on any remote):
+    fleet-control/bots-fleet: 1
+    inference/whisper.cpp: 2
+    all other 31 gitlinked repos: 0
+  Total unpushed = 3 (IS-3 proof scope; closes only the already-gitlinked set)
+- Dirty worktree paths: 10 tracked modifications + 15 untracked paths (see probe 1)
+  including the permission-denied warning directory.
+- Space-in-path gitlink preserved verbatim: "inference/Dam and Nest Inference audit and improvement"
+  (SHA e4feb00ac4cb0959b3a3b01bf2cc155766c671d2), unpushed count 0.
+
+cleanup: none

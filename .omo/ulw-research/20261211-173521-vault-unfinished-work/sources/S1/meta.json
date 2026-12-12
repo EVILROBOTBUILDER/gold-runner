@@ -1,0 +1,12 @@
+{
+  "source_id": "S1",
+  "url": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/sources/raw/parity.txt",
+  "observed_at": "2026-12-11T23:44:55.385Z",
+  "sha256": "fea4b3542af1aae0d302f76c6a4616781f7764e36b8bdff360965956d2ef1de9",
+  "extractor": "model",
+  "revision": null,
+  "kind": "command",
+  "provenance": "primary",
+  "text_source": "decoded",
+  "charset": "utf-8"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "before": "has diverged while",
+    "after": "have diverged while",
+    "reason": "subject-verb agreement: the plural diverged_repos subject takes the plural verb, matching the parallel plural clauses around it"
+  },
+  {
+    "before": "none carries an owner and next step",
+    "after": "none carries an owner or a next step",
+    "reason": "grammar and clarity: the missing article is restored, and or states correctly that neither an owner nor a next step is carried"
+  },
+  {
+    "before": "Low risk bookkeeping defect",
+    "after": "Low-risk bookkeeping defect",
+    "reason": "punctuation: the compound adjective modifying bookkeeping takes a hyphen"
+  },
+  {
+    "before": "both clean and without commits",
+    "after": "both clean and with no commits",
+    "reason": "awkward phrasing: with no commits reads more naturally than without commits after the coordinating both"
+  }
+]

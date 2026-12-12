@@ -1,0 +1,13 @@
+# Observation manifest
+
+| observation_id | source | evidence layer | observer group | observer | observed_at | artifact | quote/anchor | contamination |
+|---|---|---|---|---|---|---|---|---|
+| OBS-CENSUS | lane-census st_01a26780 | command | lane | explore/beam | 2026-12-11T23:36Z | journal.md | 69 files/477 open | none |
+| OBS-GITSTATE | orchestrator bash sweep | command | orchestrator | ROBIN | 2026-12-11T23:38Z | journal.md | 16 non-clean repos | none |
+| OBS-WORKORDER | WORKORDER-2026-12-11.md | file | orchestrator | ROBIN | 2026-12-11T23:40Z | fleet-control/workorders/ | D1-D5 + portrait repair open | none |
+| OBS-BOULDER | .omo/boulder.json | file | orchestrator | ROBIN | 2026-12-11T23:41Z | .omo/boulder.json | stale active_work_id | none |
+| OBS-PORTRAIT | portrait-start-20261211 evidence + Games/ | file | orchestrator | ROBIN | 2026-12-11T23:42Z | .omo/evidence/portrait-start-20261211/ | 2/15 cabinets evidenced | none |
+| OBS-OMO | lane-omo st_01a2678e | file+logs | lane | explore/beam | 2026-12-11T23:45Z | journal.md | stale artifacts inventory | none |
+| OBS-WORKORDERS | lane-workorders st_01a2678b | files | lane | explore/beam | 2026-12-11T23:47Z | journal.md | 6 overdue + residuals | none |
+| OBS-ARCHIVE | lane-archive st_01a2678d | files | lane | explore/beam | 2026-12-11T23:47Z | journal.md | 23 stale + 1 live gap | none |
+| OBS-EXPAND1 | orchestrator find/ls/psql | command | orchestrator | ROBIN | 2026-12-11T23:50Z | journal.md | docs exist, closure gap | none |\n| OBS-WO024 | orchestrator sudo psql live DB | command | orchestrator | ROBIN | 2026-12-11T23:52Z | journal.md | WO-024 premise refuted | none |\n| OBS-FORGE-PARTIAL | lane-forge st_01a2678a | config read | lane | explore/beam | 2026-12-11T23:55Z | journal.md | 36 repos listed, parity pending | none |\n| OBS-GITLINKS-PARTIAL | lane-gitlinks st_01a2678c | index read | lane | explore/beam | 2026-12-11T23:55Z | journal.md | gitlinks listed, mismatch pending | none |\n| OBS-PARITY | orchestrator parity loop (36 repos) | command | orchestrator | ROBIN | 2026-12-12T00:00Z | journal.md | 5 unpushed + 1 diverged | none |\n| OBS-HIVE-RECON | orchestrator git rev-list | command | orchestrator | ROBIN | 2026-12-12T00:05Z | journal.md | hive parity artifact | none |\n| OBS-GITLINK | orchestrator ls-files --stage | command | orchestrator | ROBIN | 2026-12-12T00:05Z | journal.md | 8 real mismatches | none |\n| OBS-PORTRAIT-CORRECTED | orchestrator git log + parity docs | command | orchestrator | ROBIN | 2026-12-12T00:15Z | journal.md | 14/15 live, QuestHall stale | none |\n| OBS-WAVE3 | orchestrator worktrees/122550/settings diff | command | orchestrator | ROBIN | 2026-12-12T00:15Z | journal.md | stale worktrees, pending settings diff | none |\n

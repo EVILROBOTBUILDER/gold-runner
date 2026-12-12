@@ -1,0 +1,5 @@
+{"sid":"S1:s1","start":0,"end":95,"text":"Parity sweep 2026-12-12T00:00Z, 36 vault-forge repos, read-only fetch + ls-remote + merge-base."}
+{"sid":"S1:s2","start":96,"end":174,"text":"Verdict counts: in-parity 31, diverged 1, local-ahead with unpushed commits 4."}
+{"sid":"S1:s3","start":175,"end":255,"text":"Diverged: /home/mark/projects registry/stage-b (local 373009e vs forge acb9802)."}
+{"sid":"S1:s4","start":256,"end":522,"text":"Local-ahead: /home/mark/projects/fleet-control/bots-fleet unpushed=1; /home/mark/projects/bifrost unpushed=9 (feature branch refactor/bifrost-provider-safe-egress); /home/mark/projects/fleet-atlas unpushed=64; /home/mark/projects/web-product/mvt-website unpushed=12."}
+{"sid":"S1:s5","start":523,"end":651,"text":"Note: hive master==forge/master in-parity; hive leads forge/main by 324 commits as a default-branch artifact, not unpushed work."}

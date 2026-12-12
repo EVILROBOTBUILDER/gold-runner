@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "active_work_id": "omo-cutting-edge-capability-matrix",
+ "active_work_id": null,
  "works": {
   "next-steps-all-fronts": {
    "work_id": "next-steps-all-fronts",
@@ -23,6 +23,19 @@
    "status": "completed",
    "worktree_path": null,
    "delivery": "--ship"
+  },
+  "fleet-git-consolidation": {
+   "work_id": "fleet-git-consolidation",
+   "active_plan": ".omo/plans/fleet-git-consolidation.md",
+   "plan_name": "fleet-git-consolidation",
+   "session_ids": [
+    "senpi:01a26708-c87d-7a11-95d5-2f79c25c4aa7"
+   ],
+   "status": "completed",
+   "worktree_path": null,
+   "delivery": "live-repos-plus-push",
+   "authorization": "gate each \u00a72 action",
+   "completed_at": "2026-12-12"
   }
  }
 }

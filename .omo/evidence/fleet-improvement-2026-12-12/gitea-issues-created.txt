@@ -1,0 +1,43 @@
+Gitea backlog issues created from audit markers
+Date: 2026-12-12
+Base: http://192.168.1.88:3000 (vault Gitea 1.27.2)
+Baseline open issues before creation: 0
+Excluded: otl-v3 (not touched, per scope)
+
+Created (all HTTP 201, verified open via GET /api/v1/repos/issues/search?state=open):
+1. mark/jumex-console #1 Add console.jumex.org DNS record at the registrar
+   http://192.168.1.88:3000/mark/jumex-console/issues/1
+   Source: jumex-console README line 4, DNS record pending at registrar.
+2. mark/fleet-sessions #1 Complete the pending v2 opencode.db SQLite dump (356MB)
+   http://192.168.1.88:3000/mark/fleet-sessions/issues/1
+   Source: fleet-sessions README line 20.
+3. mark/fleet-atlas #1 Retire the deprecated build.py that builds 0 pages
+   http://192.168.1.88:3000/mark/fleet-atlas/issues/1
+   Source: fleet-atlas README line 23.
+4. mark/fleet-comfyui-projects #1 Populate or retire this empty repository
+   http://192.168.1.88:3000/mark/fleet-comfyui-projects/issues/1
+   Source: empty repo created 2026-12-08, never populated (API empty=true).
+5. mark/hive #1 Reconcile the stale default branch (main vs master, master 324 ahead)
+   http://192.168.1.88:3000/mark/hive/issues/1
+   Source: audit stale default branches, master 324 ahead of main.
+6. mark/fleet-atlas #2 Reconcile the stale default branch
+   http://192.168.1.88:3000/mark/fleet-atlas/issues/2
+   Source: audit stale default branches. API default at creation: atlas-refactor-20261208.
+7. mark/fleet-marquee #1 Reconcile the stale default branch
+   http://192.168.1.88:3000/mark/fleet-marquee/issues/1
+   Source: audit stale default branches. API default at creation: feat/zen-models-cell.
+8. mark/masterfleetadmin #1 Reconcile the stale default branch
+   http://192.168.1.88:3000/mark/masterfleetadmin/issues/1
+   Source: audit stale default branches. API default at creation: agent/hy4.
+
+Verification output:
+HTTP 200
+open count: 8
+mark/masterfleetadmin #1 Reconcile the stale default branch | http://192.168.1.88:3000/mark/masterfleetadmin/issues/1 | open
+mark/fleet-marquee #1 Reconcile the stale default branch | http://192.168.1.88:3000/mark/fleet-marquee/issues/1 | open
+mark/fleet-atlas #2 Reconcile the stale default branch | http://192.168.1.88:3000/mark/fleet-atlas/issues/2 | open
+mark/hive #1 Reconcile the stale default branch (main vs master, master 324 ahead) | http://192.168.1.88:3000/mark/hive/issues/1 | open
+mark/fleet-comfyui-projects #1 Populate or retire this empty repository | http://192.168.1.88:3000/mark/fleet-comfyui-projects/issues/1 | open
+mark/fleet-atlas #1 Retire the deprecated build.py that builds 0 pages | http://192.168.1.88:3000/mark/fleet-atlas/issues/1 | open
+mark/fleet-sessions #1 Complete the pending v2 opencode.db SQLite dump (356MB) | http://192.168.1.88:3000/mark/fleet-sessions/issues/1 | open
+mark/jumex-console #1 Add console.jumex.org DNS record at the registrar | http://192.168.1.88:3000/mark/jumex-console/issues/1 | open

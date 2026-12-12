@@ -1,0 +1,40 @@
+# Step 2: Update OpenClaw to v2026.12.9
+# Date: 2026-12-12
+
+## Attempt 1
+Command: openclaw update --tag 2026.12.9 --yes --accept-capabilities --json --timeout 180
+Result: FAILED
+Exit code: 1
+Error: update-running
+Detail: "Another update is switching releases; ... Restart the service with openclaw gateway restart, or ... stop it if it is running, then start it with openclaw gateway run; then update again."
+Reason: A previous worker left a recorded update (3436a5f5-9b8a-46ce-8cdd-76b50ccc076a) in "restarting" state with no driver PID/host recorded.
+
+## Stuck process cleanup
+Command: kill -9 2756847 (previous worker openclaw update --yes)
+Result: process terminated; no openclaw update processes remain.
+
+## Attempt 2 (after killing stuck process)
+Command: openclaw update --tag 2026.12.9 --yes --accept-capabilities --json --timeout 180
+Result: FAILED
+Exit code: 1
+Error: update-running (same recorded update still marked running)
+
+## Repair attempt
+Command: openclaw update repair --yes --accept-capabilities --json --no-restart --timeout 180
+Result: FAILED
+Error: "Update 3436a5f5-9b8a-46ce-8cdd-76b50ccc076a remains recorded as running (restarting); driver PID and host not recorded, liveness: not observed; ... Repair could not verify that the recorded update work stopped; it did not assume the update resumed."
+Note: Repair refuses to proceed because it cannot verify the recorded update stopped. Gateway was NOT stopped (per task constraint).
+
+## Final state
+Command: ss -ltnp | grep 18789
+Output: LISTEN 0 511 0.0.0.0:18789 0.0.0.0:* users:(("node-MainThread",pid=2795784,fd=125))
+
+Command: openclaw --profile bee health --json (first line)
+Output: {"ok": true, ...}
+
+Command: openclaw --version
+Output: OpenClaw 2026.12.2 (438cab8)
+
+## Verdict
+Step 1 (restore gateway): PASS
+Step 2 (update to v2026.12.9): FAIL - blocked by a stuck recorded update whose driver/liveness cannot be verified; repair refused to assume it stopped. Gateway left running and healthy. No gateway stop performed. Version remains 2026.12.2.

@@ -1,0 +1,23 @@
+## Decision requests
+
+1. **D1 — hosted web search:** ddg-primary is proven; hosted `web_search` is still blocked by upstream senpi#3065. Decide: accept ddg-primary as the permanent in-scope fallback and close the gate, or keep the gate open with a named owner and date.
+2. **D2 — arcade SSL/sign-off rows:** five cabinet rows remain PARTIAL pending Chair/human SSL captures and human play sign-off. Decide: accept the existing capture/checklist evidence as final, or keep named owner sign-off required.
+3. **D3 — NAS Phases 1–4:** Phase 0 inventory is landed; later migration phases are out of this loop. Decide: record deferred with the Chair migration window as owner, or add a new approved phase now.
+4. **D4 — Strata utility wiring:** Strata utility design is approved; wiring to claws/Hermes is staged as a later Chair-gated increment. Decide: accept design-only closure, or authorize wiring in this loop.
+5. **D5 — OTL3D cutover soak:** cutover happened 2026-12-11T06:26Z; 24h error-free + hornet-clean closure is not due until 2026-12-12T06:26Z. Decide: accept the clock gate and keep `/otl3d/` staging until then, or waive the soak.
+
+## Steps
+
+1. Read this workorder and the plan/evidence pointers above.
+2. Return one line per decision: `D1: ...`, `D2: ...`, `D3: ...`, `D4: ...`, `D5: ...`.
+3. End with `DONE`.
+
+## Acceptance check
+
+- Reply contains all five decision lines and `DONE`.
+- No credential, key, or unrelated deployment action in the reply.
+- ROBIN records the exact reply in the loop ledger and applies it verbatim.
+
+## Evidence
+
+- Decision receipt saved by ROBIN under the loop evidence directory.

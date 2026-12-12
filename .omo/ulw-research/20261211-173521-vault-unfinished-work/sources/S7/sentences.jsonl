@@ -1,0 +1,29 @@
+{"sid":"S7:s1","start":0,"end":20,"text":"## Decision requests"}
+{"sid":"S7:s2","start":22,"end":24,"text":"1."}
+{"sid":"S7:s3","start":25,"end":136,"text":"**D1 — hosted web search:** ddg-primary is proven; hosted `web_search` is still blocked by upstream senpi#3065."}
+{"sid":"S7:s4","start":137,"end":269,"text":"Decide: accept ddg-primary as the permanent in-scope fallback and close the gate, or keep the gate open with a named owner and date."}
+{"sid":"S7:s5","start":270,"end":272,"text":"2."}
+{"sid":"S7:s6","start":273,"end":398,"text":"**D2 — arcade SSL/sign-off rows:** five cabinet rows remain PARTIAL pending Chair/human SSL captures and human play sign-off."}
+{"sid":"S7:s7","start":399,"end":502,"text":"Decide: accept the existing capture/checklist evidence as final, or keep named owner sign-off required."}
+{"sid":"S7:s8","start":503,"end":505,"text":"3."}
+{"sid":"S7:s9","start":506,"end":604,"text":"**D3 — NAS Phases 1–4:** Phase 0 inventory is landed; later migration phases are out of this loop."}
+{"sid":"S7:s10","start":605,"end":703,"text":"Decide: record deferred with the Chair migration window as owner, or add a new approved phase now."}
+{"sid":"S7:s11","start":704,"end":706,"text":"4."}
+{"sid":"S7:s12","start":707,"end":840,"text":"**D4 — Strata utility wiring:** Strata utility design is approved; wiring to claws/Hermes is staged as a later Chair-gated increment."}
+{"sid":"S7:s13","start":841,"end":910,"text":"Decide: accept design-only closure, or authorize wiring in this loop."}
+{"sid":"S7:s14","start":911,"end":913,"text":"5."}
+{"sid":"S7:s15","start":914,"end":1052,"text":"**D5 — OTL3D cutover soak:** cutover happened 2026-12-11T06:26Z; 24h error-free + hornet-clean closure is not due until 2026-12-12T06:26Z."}
+{"sid":"S7:s16","start":1053,"end":1140,"text":"Decide: accept the clock gate and keep `/otl3d/` staging until then, or waive the soak."}
+{"sid":"S7:s17","start":1142,"end":1150,"text":"## Steps"}
+{"sid":"S7:s18","start":1152,"end":1154,"text":"1."}
+{"sid":"S7:s19","start":1155,"end":1212,"text":"Read this workorder and the plan/evidence pointers above."}
+{"sid":"S7:s20","start":1213,"end":1215,"text":"2."}
+{"sid":"S7:s21","start":1216,"end":1300,"text":"Return one line per decision: `D1: ...`, `D2: ...`, `D3: ...`, `D4: ...`, `D5: ...`."}
+{"sid":"S7:s22","start":1301,"end":1303,"text":"3."}
+{"sid":"S7:s23","start":1304,"end":1320,"text":"End with `DONE`."}
+{"sid":"S7:s24","start":1322,"end":1341,"text":"## Acceptance check"}
+{"sid":"S7:s25","start":1343,"end":1395,"text":"- Reply contains all five decision lines and `DONE`."}
+{"sid":"S7:s26","start":1396,"end":1462,"text":"- No credential, key, or unrelated deployment action in the reply."}
+{"sid":"S7:s27","start":1463,"end":1538,"text":"- ROBIN records the exact reply in the loop ledger and applies it verbatim."}
+{"sid":"S7:s28","start":1540,"end":1551,"text":"## Evidence"}
+{"sid":"S7:s29","start":1553,"end":1621,"text":"- Decision receipt saved by ROBIN under the loop evidence directory."}

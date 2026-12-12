@@ -1,0 +1,38 @@
+RECOVERY MANIFEST - fleet delivery cleanup 2026-12-12
+Generated: 2026-12-12T02:57:20.127Z
+Scope: exactly three directories under /home/mark/projects/inference/eval-suites
+
+1) /home/mark/projects/inference/eval-suites/llm-benchmark
+   HEAD sha:    9dda789df38b672340c719beabf73bebb8ac8636
+   Remote:      https://github.com/eric-rolph/llm-benchmark.git
+   Size:        88M
+   Dirty:       no (git status --porcelain --untracked-files=all empty)
+   Recoverable: HEAD is on origin/main (git branch -r --contains HEAD)
+   Re-clone:    git clone https://github.com/eric-rolph/llm-benchmark.git
+
+2) /home/mark/projects/inference/eval-suites/local-llm-benchmark
+   HEAD sha:    c8dc3b1afced4dbb4fd5f189a0d2cb5ac4d34643
+   Remote:      https://github.com/thesteve0/local-llm-benchmark.git
+   Size:        3.5M
+   Dirty:       yes - one untracked local directory, preserved first:
+                evals/bubble-sort/python/qwen4-35b-a3b-iq2-factory/
+                (bubble_sort.py, qwen4-35b-a3b-iq2.md, scorecard.md)
+                Preserved at:
+                /home/mark/projects/fleet-control/evidence/preserved-eval-artifacts-2026-12-12/qwen4-35b-a3b-iq2-factory/
+                sha256:
+                  4e846b5d7653b579a92d91b987ea62e18a1683be5b22a57014bdc03f7fa7c09d  bubble_sort.py
+                  0192ae274c6251732b8b5defd34c5f0e2ff9fed65a0a0919b2b56a103a1ac552  qwen4-35b-a3b-iq2.md
+                  c9e81619119aa2a5c757eb4c171fc92db4d5d2b90d2fed6b260394af3216243f  scorecard.md
+   Recoverable: HEAD is on origin/main
+   Re-clone:    git clone https://github.com/thesteve0/local-llm-benchmark.git
+
+3) /home/mark/projects/inference/eval-suites/UnbiasedStrata
+   HEAD sha:    c0d3cd3b72573f968ea00cdde5d18ea76727c0c1
+   Remote:      https://github.com/robertkarl/UnbiasedStrata.git
+   Size:        41M
+   Dirty:       no
+   Recoverable: HEAD is on origin/main
+   Re-clone:    git clone https://github.com/robertkarl/UnbiasedStrata.git
+
+Superproject gitlink check (git -C /home/mark/projects ls-files --stage -- <paths>): EMPTY - none are gitlinks.
+Superproject status before deletion: "?? inference/eval-suites/" (already untracked; deletion creates no new dirty path).

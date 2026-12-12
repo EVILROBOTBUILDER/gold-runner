@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "graph": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/claim-graph.md",
+  "graph_sha256": "9f8d93228e2baa5bd8028905155972afdc8de9232799dc7d4472134d959d61bd",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "statement": "Vault parity: 31 of 36 in-parity; unpushed fleet-atlas 64, mvt-website 12, bifrost 9, bots-fleet 1; ~/projects diverged",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C2",
+      "statement": "71 files / 531 open checkboxes under fleet-control",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C3",
+      "statement": "19 workorders closed; 6 overdue swan-ack pending with deliverables present; 2 active dailies; 2 watch",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C4",
+      "statement": "boulder active_work_id stale (points at completed work); portrait work untracked",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C5",
+      "statement": "Portrait repair: 15/15 fixed+pushed+clean; 14/15 live parity; QuestHall not live",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C6",
+      "statement": "WO-024 postgres dedup constraint gap still-live",
+      "risk": "normal",
+      "status": "refuted",
+      "in_verified": false
+    },
+    {
+      "claim_id": "C7",
+      "statement": "8 genuine gitlink mismatches superproject vs nested HEADs",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": true
+    },
+    {
+      "claim_id": "C8",
+      "statement": "hive 324 commits unpushed",
+      "risk": "normal",
+      "status": "refuted",
+      "in_verified": false
+    },
+    {
+      "claim_id": "C9",
+      "statement": "portrait repair 13 of 15 cabinets unfinished (original)",
+      "risk": "normal",
+      "status": "refuted",
+      "in_verified": false
+    },
+    {
+      "claim_id": "C10",
+      "statement": "worktrees arcade-attract + otl-ui stale (clean, no commits)",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": false
+    },
+    {
+      "claim_id": "C11",
+      "statement": "omo-harness-config settings.json lookAt change uncommitted (pending decision)",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": false
+    },
+    {
+      "claim_id": "C12",
+      "statement": "ulw-research 122550 run has materials but no outcome finalization",
+      "risk": "normal",
+      "status": "supported",
+      "in_verified": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,80 @@
+{
+	"schemaVersion": 1,
+	"sessionDir": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work",
+	"startedAt": "2026-12-11T23:35:26.000Z",
+	"finishedAt": "2026-12-11T23:56:47.723Z",
+	"elapsedMinutes": 21,
+	"lane": "template-strict",
+	"interview": null,
+	"deliverables": [
+		{
+			"format": "html",
+			"status": "delivered",
+			"promised": true,
+			"updatedAt": "2026-12-11T23:56:37.808Z",
+			"path": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html",
+			"bytes": 13860,
+			"verifiedBy": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/fidelity-defects.json"
+		},
+		{
+			"format": "md",
+			"status": "delivered",
+			"promised": true,
+			"updatedAt": "2026-12-11T23:56:43.808Z",
+			"path": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.md",
+			"bytes": 6084,
+			"verifiedBy": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/fidelity-defects.md.json"
+		}
+	],
+	"renders": [],
+	"gates": {
+		"static": "pass",
+		"fidelity": "pass",
+		"layout": "pass",
+		"visual": "pass",
+		"proofread": "pass"
+	},
+	"residualDefects": [],
+	"repair": null,
+	"sources": {
+		"total": 0,
+		"domains": 0
+	},
+	"gateHistory": [
+		{
+			"gate": "static",
+			"status": "pass",
+			"at": "2026-12-11T23:46:58.170Z"
+		},
+		{
+			"gate": "static",
+			"status": "pass",
+			"reason": "check report.html --design-spec design-spec.md: 0 defects",
+			"at": "2026-12-11T23:53:02.344Z"
+		},
+		{
+			"gate": "fidelity",
+			"status": "pass",
+			"reason": "fact verify report.html: 0 defects under locked brief",
+			"at": "2026-12-11T23:53:02.379Z"
+		},
+		{
+			"gate": "layout",
+			"status": "pass",
+			"reason": "layout-probe boxes.json over report.html at 1440x900: 0 defects, no overflow",
+			"at": "2026-12-11T23:53:54.905Z"
+		},
+		{
+			"gate": "visual",
+			"status": "pass",
+			"reason": "desktop 1425x3675 full-page render inspected: no overflow, chart and tables render, citations visible",
+			"at": "2026-12-11T23:55:17.643Z"
+		},
+		{
+			"gate": "proofread",
+			"status": "pass",
+			"reason": "writing lane 4 edits, polish-apply 4/4 applied, polish-diff 0 defects, fidelity re-verify 0 defects on both editions",
+			"at": "2026-12-11T23:56:18.273Z"
+		}
+	]
+}

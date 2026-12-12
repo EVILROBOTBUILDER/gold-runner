@@ -1,0 +1,4 @@
+Workorder status audit 2026-12-11T23:47Z over fleet-control/workorders (27 files).
+Closed workorders: 19. Open dispatched-pending-swan-ack workorders: 6, all overdue (deadlines 2026-12-05 to 2026-12-07): HARNESS-FACTORY-RESEARCH, LOCAL-LANE-POLICY, MONDAY-POLISH, OPENCODE-HARNESS-AUDIT, SPECIALTY-CLAWS, TINSEL-REVIEW.
+All six deliverable docs exist under fleet-control/docs except LOCAL-LANE-POLICY (instruction-surface update). So the gap is closure-trail, not missing work.
+Active daily workorders: 2 (2026-12-08 with Chair gates G3 XERJ rebuild, nest upgrade, credential rotation, nest duplicate delete; 2026-12-11 with D1-D5 decisions and portrait repair). Standing watch workorders: 2.

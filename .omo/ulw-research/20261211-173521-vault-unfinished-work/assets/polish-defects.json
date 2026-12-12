@@ -1,0 +1,15 @@
+{
+  "command": "fact polish-diff",
+  "status": "pass",
+  "exitCode": 0,
+  "before": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html",
+  "artifact": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.polished.html",
+  "artifact_sha256": "37b7ba8c962d73e8131536ad987309614c8deb47b66136edee2071c40f4f6039",
+  "defects": [],
+  "counts": {
+    "blocker": 0,
+    "major": 0,
+    "minor": 0,
+    "total": 0
+  }
+}

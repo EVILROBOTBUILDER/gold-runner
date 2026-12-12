@@ -1,0 +1,15 @@
+{
+  "command": "fact fill",
+  "status": "pass",
+  "exitCode": 0,
+  "defects": [],
+  "data": {
+    "out": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html",
+    "map": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html.fill-map.json",
+    "artifact_sha256": "aba7d631e6f95c9b07c20701a48c3ab721bb762837039f04f4075a047308c70c",
+    "brief_sha256": "bc38886f30c5eed14cde024e3edc356131e09d8eb6b1f7a8f805254da8d09273",
+    "occurrences": 29,
+    "warnings": []
+  }
+}
+fact fill: wrote /home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.html (29 pointer(s))

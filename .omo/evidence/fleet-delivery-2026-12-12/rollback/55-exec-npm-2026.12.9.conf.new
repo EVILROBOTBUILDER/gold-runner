@@ -1,0 +1,8 @@
+# OpenClaw 2026.12.9 signed npm package launcher (dam/BEE).
+# Port and bind config are unchanged; OPENCLAW_CONFIG_PATH / STATE_DIR come from the base unit.
+# Rollback: rm /home/mark/.config/systemd/user/openclaw-gateway-bee.service.d/55-exec-npm-2026.12.9.conf
+#           systemctl --user daemon-reload
+#           systemctl --user restart openclaw-gateway-bee.service
+[Service]
+ExecStart=
+ExecStart=/usr/bin/node /home/mark/.local/lib/openclaw-npm/openclaw-2026.12.9/lib/node_modules/openclaw/openclaw.mjs gateway --port 18789

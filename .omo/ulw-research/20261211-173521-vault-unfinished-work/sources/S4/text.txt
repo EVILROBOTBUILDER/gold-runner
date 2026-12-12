@@ -1,0 +1,3 @@
+Gitlink mismatch check 2026-12-12T00:05Z, superproject /home/mark/projects, git ls-files --stage mode 160000 vs nested HEAD.
+Genuine gitlink mismatches: 8. Repos: fleet-atlas, fleet-control/bots-fleet, fleet-control/fleet, fleet-control/fleet-monitors, fleet-control/hive, inference/ComfyUI, web-product/jumex-console, web-product/jumex-web.
+One further path artifact: inference/Dam-and-Nest (space in path broke the check loop; actual HEAD equals recorded, parity ok).

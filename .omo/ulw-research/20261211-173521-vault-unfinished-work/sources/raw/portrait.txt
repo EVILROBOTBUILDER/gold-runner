@@ -1,0 +1,4 @@
+Portrait repair verification 2026-12-12T00:15Z.
+Cabinets carrying portrait fix commits: 15. All pushed (unpushed=0), all clean (dirty=0).
+Live bundle parity from portrait-start-mass-20261211/live-parity.md: 14 of 15 MATCH.
+questhall DIFF: live serves index-DRLoEEpp.js built from 911f50c; local/forge HEAD d4c6c33 builds index-HSKHRlX1.js; portrait fix committed but not live.

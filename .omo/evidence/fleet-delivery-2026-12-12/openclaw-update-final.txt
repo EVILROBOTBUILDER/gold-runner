@@ -1,0 +1,49 @@
+# OpenClaw update final report
+# Date: 2026-12-12
+
+## Before
+$ openclaw --version
+OpenClaw 2026.12.2 (438cab8)
+
+$ ss -ltnp | grep 18789
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2795784,fd=125))
+
+$ openclaw --profile bee health --json
+ok=true
+
+## Step 2: openclaw gateway stop --force
+Gateway stop signal sent to unmanaged process on port 18790: 2773469.
+
+## Step 3: openclaw update repair --yes (first)
+Update 3436a5f5-9b8a-46ce-8cdd-76b50ccc076a remains recorded as running (restarting); driver PID and host not recorded, liveness: not observed; ... (orphaned record)
+
+## Repair retry after stopping bee service + manual gateway run
+Stopped openclaw-gateway-bee.service and manual gateway run (2807318). Marked orphaned update run 3436a5f5 as failed/interrupted in state DB. Re-ran repair -> Doctor complete.
+
+## Step 4: real update (bee profile)
+$ openclaw --profile bee update --yes --accept-capabilities --timeout 240
+Update run: b3881c0c-0d6e-436e-80df-543a1d9a9e85
+... build failed ...
+⚠️ OpenClaw couldn't finish updating.
+Update failed while preparing the update (build-failed). Failing check update (build-failed) ──┬─ │ ╰─── Use of direct `eval` here. │ │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval ────╯ [build-all] tsdown done in 1m 11.8s ...
+[build-all] external-plugins:local-dist done in 8.92s ...
+[tsdown-build] still running pid=2823187; no output for 60s Failed step: prepare:build.
+Next: The new version could not be built. The current version is still running.
+
+## Final verification
+$ openclaw --version
+OpenClaw 2026.12.2 (438cab8)
+
+$ openclaw --profile bee --version
+OpenClaw 2026.12.2 (438cab8)
+
+$ ss -ltnp | grep 18789
+LISTEN 0      511          0.0.0.0:18789      0.0.0.0:*    users:(("node-MainThread",pid=2828170,fd=125))
+
+$ openclaw --profile bee health --json
+ok=true
+
+$ openclaw --profile bee doctor --lint --json
+plaintext-secret findings: 0 (findings: gateway bound to lan 0.0.0.0 warning; stale telegram general-topic conversation identity)
+
+## Final truthful version: 2026.12.2 (438cab8) — UPDATE FAILED (build-failed: direct eval in rolldown). Version did not reach >= 2026.12.9.

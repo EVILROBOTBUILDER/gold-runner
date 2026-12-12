@@ -1,0 +1,142 @@
+# Task 9 - Push all unpushed fleet-hosted work (§2 gate)
+# fleet-git-consolidation
+# Date: 2026-12-12
+# Executor: omo senpi-task child st_01a267f7 (did NOT delegate)
+# LIVE REPOS mode: real repos, no force-push, no tag push, no other repo push.
+# Authority: Chair's explicit current words "Push all three" (recorded in ledger),
+#   scoped by this brief to bots-fleet master -> forge/master ONLY.
+# Inputs: task-6 artifact (deferred list), plan todo 9, current task brief.
+
+================================================================
+1. BOTS-FLEET PRE/POST AHEAD-BEHIND
+================================================================
+Remote: forge = origin = vault-forge:mark/bots-fleet.git
+HEAD: 6494e96eea3f6d362218f36dbc1c2e38402453e7
+
+PRE (fresh `git fetch forge` first - stale_state guard):
+$ git -C /home/mark/projects/fleet-control/bots-fleet rev-list --left-right --count forge/master...master
+0	1
+  (ahead 1, behind 0 - matches the brief's expected precondition; proceeded.)
+
+POST (same command, re-run twice - repeated_interruptions/idempotent):
+$ git -C .../bots-fleet rev-list --count forge/master..master
+0
+$ git -C .../bots-fleet rev-list --left-right --count forge/master...master
+0	0
+
+================================================================
+2. EXACT PUSH COMMAND AND RAW OUTPUT
+================================================================
+$ cd /home/mark/projects/fleet-control/bots-fleet
+$ git push forge master:master
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+To vault-forge:mark/bots-fleet.git
+   12c7d7e9..6494e96e  master -> master
+PUSH_EXIT=0
+
+misleading_success_output guard: raw output captured, not just exit code.
+The output is a FAST-FORWARD update (12c7d7e9..6494e96e) - NOT a forced update
+(no `+`, no `forced update`), and no tag ref was sent.
+
+Post-push remote verification:
+$ git -C .../bots-fleet ls-remote forge | grep 6494e96eea3f6d362218f36dbc1c2e38402453e7
+6494e96eea3f6d362218f36dbc1c2e38402453e7	HEAD
+6494e96eea3f6d362218f36dbc1c2e38402453e7	refs/heads/master
+
+================================================================
+3. DEFERRED-REPO HANDLING (from todo 6: fleet-marquee, omo-harness-config)
+================================================================
+Both carry FOREIGN uncommitted WIP and are NOT authorized to push.
+Neither repo was pushed or committed. For each: `git fetch forge` first, then
+fetchability asserts.
+
+--- fleet-marquee (forge = vault-forge:mark/fleet-marquee.git) ---
+$ git -C fleet-marquee fetch forge                  -> exit 0
+HEAD cda025a588def224883fcd63244a11acc5566250
+$ git -C fleet-marquee rev-list --count HEAD --not --remotes -> 0
+$ git -C fleet-marquee ls-remote forge | grep cda025a5
+cda025a588def224883fcd63244a11acc5566250	refs/heads/master
+$ git -C fleet-marquee status --short
+ M feed/lanes.json
+ M feed/models.py
+VERDICT: FETCHABLE -> gitlinked. Foreign WIP left untouched (same 2 files before/after).
+
+--- omo-harness-config (forge = vault-forge:mark/omo-harness-config.git) ---
+$ git -C omo-harness-config fetch forge             -> exit 0
+HEAD 888ec0a200d2365efcdcf61cecdf2ead1b78cd49
+$ git -C omo-harness-config rev-list --count HEAD --not --remotes -> 0
+$ git -C omo-harness-config ls-remote forge | grep 888ec0a2
+888ec0a200d2365efcdcf61cecdf2ead1b78cd49	HEAD
+888ec0a200d2365efcdcf61cecdf2ead1b78cd49	refs/heads/main
+$ git -C omo-harness-config status --short
+ M agent/settings.json
+VERDICT: FETCHABLE -> gitlinked. Foreign WIP left untouched (same file before/after).
+
+Gitlink commands:
+$ git -C /home/mark/projects add -f -- fleet-marquee      (-f because .gitignore:88 still ignored it)
+$ git -C /home/mark/projects add -- omo-harness-config
+$ git -C /home/mark/projects ls-files --stage -- fleet-marquee omo-harness-config
+160000 cda025a588def224883fcd63244a11acc5566250 0	fleet-marquee
+160000 888ec0a200d2365efcdcf61cecdf2ead1b78cd49 0	omo-harness-config
+
+Gitlink commit (explicit pathspec; no `git add -A`):
+$ git -C /home/mark/projects commit -m "chore(projects): gitlink deferred fleet repos after push ..." -- fleet-marquee omo-harness-config .gitignore
+[registry/stage-b d2085a9e] chore(projects): gitlink deferred fleet repos after push
+ 3 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 160000 fleet-marquee
+ create mode 160000 omo-harness-config
+Commit SHA: d2085a9e2c56a3a64c495b8912f018d9a433c850
+.gitignore: /fleet-marquee/ line removed only now that the path is tracked
+(todo 6 policy). /fleet-comfyui-projects/ (unborn) and third-party ignores kept.
+
+NOTE (dirty_worktree observable): because the nested foreign WIP remains, the
+superproject now reports ` m` (modified content) for both paths - NOT `??`.
+These are tracked gitlinks, not unparked paths; no foreign WIP was adopted,
+committed, or discarded. Post nested `git status --short` is unchanged from
+before the gitlink.
+
+================================================================
+4. NO GITHUB-ORIGIN REPO PUSHED / GITLINKED
+================================================================
+Git operations performed this task: one fetch per repo (bots-fleet,
+fleet-marquee, omo-harness-config), one push (bots-fleet master -> forge/master),
+two superproject `git add` + one local commit. No other push, no tag push, no
+force-push.
+billion-context (origin github.com/ranxianglei/billion-context.git) and every
+other GitHub-origin repo: untouched - not pushed, not gitlinked.
+Superproject gitlink count: 37 (task 6) -> 39 (+2 = only the two fleet-hosted
+deferred repos).
+
+================================================================
+5. POST STATE
+================================================================
+bots-fleet: forge/master..master = 0 (ahead 0, behind 0).
+fleet-marquee gitlink    cda025a5 == nested HEAD == forge refs/heads/master
+omo-harness-config gitlink 888ec0a2 == nested HEAD == forge refs/heads/main
+Superproject `git status --short`: no NEW `??` path from these edits (10 `??`
+lines remain, all pre-existing parked paths); the only new lines are the two
+` m` dirty-content submodule markers described above.
+
+================================================================
+6. ADVERSARIAL OBSERVABLES
+================================================================
+stale_state: `git fetch forge` run before every rev-list/push; precondition
+  re-probed as 0 1 before pushing.
+misleading_success_output: raw push output captured; fast-forward range
+  12c7d7e9..6494e96e, PUSH_EXIT=0; post `ls-remote` confirms the SHA.
+dirty_worktree: fleet-marquee (2 files) and omo-harness-config (1 file)
+  unchanged before/after; never committed or pushed.
+repeated_interruptions: post-push rev-list re-run twice -> 0, 0; gitlink count
+  consistent.
+
+VERIFY CHECKLIST
+[x] bots-fleet ahead 1 -> 0.
+[x] each fetchable deferred repo is a gitlink whose SHA matches nested HEAD and
+    is present on the forge remote.
+[x] no GitHub-origin repo pushed or gitlinked.
+[x] no force-push, no tag push, no other repo push.
+[x] no new unparked path from these edits (only dirty-content markers).
+
+cleanup: none

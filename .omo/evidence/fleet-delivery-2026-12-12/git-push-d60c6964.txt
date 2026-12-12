@@ -1,0 +1,65 @@
+# Git push evidence — d60c6964 (registry/stage-b -> forge)
+
+Date: 2026-12-12
+Repo: /home/mark/projects
+Branch: registry/stage-b
+Remote: forge (vault-forge:mark/projects.git)
+
+## (1) fetch + re-verify ahead/behind
+
+$ git -C /home/mark/projects fetch forge
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+(fetched; exit 0)
+
+$ git -C /home/mark/projects rev-list --left-right --count registry/stage-b...forge/registry/stage-b
+1	0
+
+$ git -C /home/mark/projects rev-list --count forge/registry/stage-b..registry/stage-b
+1
+
+$ git -C /home/mark/projects rev-list --count registry/stage-b..forge/registry/stage-b
+0
+
+$ git -C /home/mark/projects log --oneline forge/registry/stage-b..registry/stage-b
+d60c6964 docs(fleet-control): correct six stale records against live checks
+
+Ahead 1, behind 0 (re-verified). Proceeded.
+
+## (2) push (no force)
+
+$ git -C /home/mark/projects push forge registry/stage-b:registry/stage-b
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remote:
+remote: Create a new pull request for 'registry/stage-b':
+remote:   http://vault:3000/mark/projects/pulls/new/registry/stage-b
+remote:
+To vault-forge:mark/projects.git
+   0ce7a769..d60c6964  registry/stage-b -> registry/stage-b
+(exit 0)
+
+## (3) verify parity
+
+$ git -C /home/mark/projects rev-list --left-right --count registry/stage-b...forge/registry/stage-b
+0	0
+
+$ git -C /home/mark/projects rev-parse registry/stage-b
+d60c69647e2129e51fcb36990ee02303a3a791a5
+
+$ git -C /home/mark/projects rev-parse forge/registry/stage-b
+d60c69647e2129e51fcb36990ee02303a3a791a5
+
+$ git -C /home/mark/projects ls-remote forge refs/heads/registry/stage-b
+d60c69647e2129e51fcb36990ee02303a3a791a5	refs/heads/registry/stage-b
+
+All three SHAs equal d60c69647e2129e51fcb36990ee02303a3a791a5. Parity 0/0.
+
+## (4) DECISIONS.md unstaged check
+
+$ git -C /home/mark/projects status --porcelain -- fleet-control/memory/DECISIONS.md
+(empty output — no unstaged modification to fleet-control/memory/DECISIONS.md in the superproject working tree)
+
+Note: the pushed commit d60c6964 does include a DECISIONS.md change (7 lines: SUPERSEDED note re /fleet-marquee/ ignore entry + two 2026-12-09 OMO-harness bullets appended at EOF). Working-tree blob hash matches HEAD blob hash (cd0c284c04ed5bbf59b292af5237974eccd016c1) in both the superproject and the nested fleet-control repo, so no separate unstaged "foreign parked" append is present in the working tree at verification time.

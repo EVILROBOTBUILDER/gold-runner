@@ -1,0 +1,24 @@
+{
+  "command": "fact polish-apply",
+  "status": "pass",
+  "exitCode": 0,
+  "applied": true,
+  "defects": [],
+  "data": {
+    "out": "/home/mark/omo/.omo/ulw-research/20261211-173521-vault-unfinished-work/report.polished.html",
+    "applied": 4,
+    "rejected": 0,
+    "unlocated": 0,
+    "applied_indexes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "input_sha256": "aba7d631e6f95c9b07c20701a48c3ab721bb762837039f04f4075a047308c70c",
+    "edits_sha256": "5882bc6876634f85547a7f257f37f4e1b55f2a431ab25458d702b6504a667e1c",
+    "out_sha256": "37b7ba8c962d73e8131536ad987309614c8deb47b66136edee2071c40f4f6039",
+    "rejected_reasons": []
+  }
+}
+fact polish-apply: 4 applied, 0 rejected, 0 unlocated of 4 edit(s)

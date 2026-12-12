@@ -1,0 +1,184 @@
+# Task 4 — Re-verify Gitea and native-git-switch facts
+# Date: 2026-12-12
+# Host: vault (ssh mark@192.168.1.88, hostname Datahouse)
+# Read-only probes only. No config edits, no package start/stop, no service restart.
+# Transport note: every SSH call emitted the standard "not using a post-quantum key exchange
+# algorithm" warning on stderr; omitted below as noise (no secret content). Exit codes recorded.
+
+================================================================================
+PROBE A — /usr/syno/bin/synopkg list (filtered for Git and Plex)
+Command: ssh mark@192.168.1.88 "/usr/syno/bin/synopkg list | grep -iE 'Git-|PlexMediaServer-'"
+Exit: 0
+Output:
+PlexMediaServer-1.43.5.11079-720011079: Plex organizes all of your personal media so you can easily access and enjoy it.
+Git-2.39.1-1079: Git is an open source distributed version control system, which provides an effective way to maintain large projects. With Git, you can create multiple local branches that are entirely independent of each other to try out ideas for new features you are working on. By using Git, you can collaborate with different groups of people simultaneously with relative ease.
+
+================================================================================
+PROBE B — /usr/syno/bin/synopkg status Git
+Command: ssh mark@192.168.1.88 "/usr/syno/bin/synopkg status Git"
+Exit: 7
+Output:
+{"aspect":{"active":{"status":"stop","status_code":263,"status_description":"failed to get unit status"}},"description":"Status: [263], package is stopped","package":"Git","status":"stop"}
+
+================================================================================
+PROBE C — /usr/syno/bin/synopkg status PlexMediaServer
+Command: ssh mark@192.168.1.88 "/usr/syno/bin/synopkg status PlexMediaServer"
+Exit: 7
+Output:
+{"aspect":{"active":{"status":"stop","status_code":263,"status_description":"failed to get unit status"}},"description":"Status: [263], package is stopped","package":"PlexMediaServer","status":"stop"}
+
+================================================================================
+PROBE D — ls /var/packages/Git/target/bin/
+Command: ssh mark@192.168.1.88 "ls -la /var/packages/Git/target/bin/"
+Exit: 0
+Output:
+total 18540
+drwxr-xr-x   1 root root     160 Aug 28  2023 .
+drwxr-xr-x   1 root root      84 Dec  9 21:09 ..
+-rwxr-xr-x 142 root root 3668136 Aug 28  2023 git
+-rwxr-xr-x   2 root root     102 Aug 28  2023 git-cvsserver
+-rwxr-xr-x 142 root root 3668136 Aug 28  2023 git-receive-pack
+-rwxr-xr-x   2 root root  2121120 Aug 28  2023 git-shell
+-rwxr-xr-x 142 root root 3668136 Aug 28  2023 git-upload-archive
+-rwxr-xr-x 142 root root 3668136 Aug 28  2023 git-upload-pack
+-rwxr-xr-x   2 root root  2179016 Aug 28  2023 scalar
+
+================================================================================
+PROBE E — /volume1/homes/mark/gitea-bin/gitea --version
+Command: ssh mark@192.168.1.88 "/volume1/homes/mark/gitea-bin/gitea --version"
+Exit: 0
+Output:
+gitea version 1.27.2 built with go1.26.5-X:jsonv2 : bindata
+
+================================================================================
+PROBE F — grep keys in /volume1/homes/mark/gitea/custom/conf/app.ini (NO secret values)
+Command: ssh mark@192.168.1.88 "grep -nE 'ROOT_URL|HTTP_PORT|SSH_PORT|DISABLE_REGISTRATION|REQUIRE_SIGNIN_VIEW|FORCE_PRIVATE|ENABLE_PUSH_CREATE_USER|ENABLE_PUSH_CREATE_ORG' /volume1/homes/mark/gitea/custom/conf/app.ini"
+Exit: 0
+Output:
+6:ENABLE_PUSH_CREATE_USER = true
+7:ENABLE_PUSH_CREATE_ORG = true
+10:FORCE_PRIVATE = true
+15:HTTP_PORT = 3000
+16:ROOT_URL = http://vault:3000/
+19:SSH_PORT = 22
+31:DISABLE_REGISTRATION = true
+32:REQUIRE_SIGNIN_VIEW = true
+(Note: only the listed keys were grepped; no secret values printed.)
+
+================================================================================
+PROBE G — ls /volume1/homes/mark/gitea/gitea.db
+Command: ssh mark@192.168.1.88 "ls -la /volume1/homes/mark/gitea/gitea.db"
+Exit: 0
+Output:
+-rw-r--r-- 1 mark users 12095488 Dec 11 18:34 /volume1/homes/mark/gitea/gitea.db
+
+================================================================================
+PROBE H — curl -s http://192.168.1.88:3000/api/v1/version (expect signed-in-only)
+Command: ssh mark@192.168.1.88 "curl -s http://192.168.1.88:3000/api/v1/version"
+Exit: 0
+Output:
+{"message":"Only signed in user is allowed to call APIs."}
+
+================================================================================
+PROBE I — curl root HTTP code http://192.168.1.88:3000/
+Command: curl -s -o /dev/null -w '%{http_code}' http://192.168.1.88:3000/
+Exit: 0
+Output:
+200
+
+================================================================================
+PROBE J — netstat -tlnp | grep -E ':3000|:32400'
+Command: ssh mark@192.168.1.88 "netstat -tlnp 2>/dev/null | grep -E ':3000|:32400'"
+Exit: 0
+Output:
+tcp6       0      0 :::32400                :::*                    LISTEN      -
+tcp6       0      0 :::3000                 :::*                    LISTEN      24880/gitea
+
+================================================================================
+PROBE K — git -C /home/mark/projects remote get-url forge
+Command: git -C /home/mark/projects remote get-url forge
+Exit: 0
+Output:
+vault-forge:mark/projects.git
+
+================================================================================
+PROBE L — ssh config alias for vault-forge (identity resolution)
+Command: grep -n -A4 'Host vault-forge' /home/mark/.ssh/config
+Exit: 0
+Output:
+34:# Gitea-managed git transport (forced-command key; do NOT use for shell)
+35:Host vault-forge
+36:    HostName 192.168.1.88
+37:    User mark
+38:    IdentityFile ~/.ssh/id_ed25519_forge
+39:    IdentitiesOnly yes
+
+================================================================================
+PROBE M — /etc/shells contains git-shell (vault)
+Command: ssh mark@192.168.1.88 "grep -n git-shell /etc/shells"
+Exit: 0
+Output:
+11:/var/packages/Git/target/bin/git-shell
+
+================================================================================
+PROBE N — bare synopkg is off-PATH (adversarial: misleading_success_output)
+Command: ssh mark@192.168.1.88 "command -v synopkg; type synopkg"
+Exit: 1 (type: synopkg: not found)
+Output:
+sh: line 0: type: synopkg: not found
+Conclusion: a bare `synopkg` invocation fails with "not found". It does NOT prove absence of the package.
+The package IS present when probed via the full path /usr/syno/bin/synopkg (Probe A/B/C). This is the known
+probe bug; only the full-path result is authoritative. The Git package is installed (2.39.1-1079) but stopped.
+
+================================================================================
+ASSESSMENT
+
+1. Gitea (center of truth):
+   - Version: 1.27.2 (gitea version 1.27.2 built with go1.26.5-X:jsonv2 : bindata)
+   - Binary: /volume1/homes/mark/gitea-bin/gitea
+   - DB: /volume1/homes/mark/gitea/gitea.db (12095488 bytes, mtime Dec 11 18:34)
+   - Listens: :::3000 (PID 24880/gitea) — the only process on :3000 (Probe J).
+   - Root URL: http://vault:3000/ ; HTTP_PORT 3000 ; SSH_PORT 22.
+   - Config keys: DISABLE_REGISTRATION=true, REQUIRE_SIGNIN_VIEW=true, FORCE_PRIVATE=true,
+     ENABLE_PUSH_CREATE_USER=true, ENABLE_PUSH_CREATE_ORG=true.
+   - API: GET /api/v1/version returns {"message":"Only signed in user is allowed to call APIs."}
+     (signed-in-only; no token provisioned in this probe — token is a separate §2 decision, todo 12).
+   - Root HTTP: 200.
+
+2. Synology Git package (installed by the Chair, bare SSH tooling only):
+   - Package: Git-2.39.1-1079 (Probe A), status stopped (Probe B, exit 7).
+   - Binaries present under /var/packages/Git/target/bin/ including git-shell (Probe D).
+   - /etc/shells contains /var/packages/Git/target/bin/git-shell (Probe M).
+   - It provides bare git-over-SSH only: no web UI, no REST API, no push-create, no archive flags,
+     no org model. It cannot replace Gitea as center of truth.
+
+3. Plex (Chair's package, unrelated to forge):
+   - Package: PlexMediaServer-1.43.5.11079-720011079, status stopped (Probe C).
+   - Listens on :::32400 (Probe J), no process owner shown (package stopped).
+
+4. Native-git-switch question (IS-5):
+   - Answer: NO. Synology Git is bare git-over-SSH tooling; Gitea 1.27.2 remains the only web forge
+     (web UI + REST API + push-create + force-private + signin-view). The earlier premise
+     "no native Git package" was WRONG because bare `synopkg` is off-PATH (Probe N); the package
+     exists but is stopped bare tooling. Verdict: Gitea stays as center of truth.
+
+5. Forge remote resolves to Gitea:
+   - git -C /home/mark/projects remote get-url forge = vault-forge:mark/projects.git (Probe K).
+   - ssh config maps vault-forge -> HostName 192.168.1.88, User mark (Probe L).
+   - Therefore the forge remote resolves to 192.168.1.88 (Gitea, port 3000 per ROOT_URL/HTTP_PORT),
+     confirming the IS-5 remote premise. (vault:3000 is the Gitea HTTP listener; the SSH transport
+     for git uses port 22 per SSH_PORT.)
+
+6. Adversarial observables recorded:
+   - misleading_success_output: bare `synopkg` is off-PATH and fails; only full path is authoritative.
+     Recorded exit 1 for bare probe (Probe N) alongside successful full-path probes (A/B/C).
+   - stale_state: app.ini re-read at probe time (Probe F) rather than relying on cached planning notes;
+     values match the plan's recorded keys (push-create true, registration disabled, signin-view
+     required, force-private, ROOT_URL http://vault:3000/).
+
+VERDICT: Gitea stays as center of truth because the Synology Git package is bare SSH tooling with no
+forge features; the forge remote (vault-forge:mark/projects.git) resolves to 192.168.1.88 Gitea on :3000.
+
+cleanup: none
+RISKS: none from this read-only probe. Token provisioning (todo 12) and app.ini hardening (todo 11)
+remain §2-gated and were not touched. Plex/Git packages left stopped (Chair's).

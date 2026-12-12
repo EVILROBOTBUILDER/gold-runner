@@ -1,0 +1,61 @@
+Task 7 — Gitignore and document third-party clones
+Date: 2026-12-12
+Commit: d92eafb22743edb9664becbe13c7ff6d6a06cd48
+
+Changed files (committed):
+- .gitignore (+1 line: /inference/llama-swap/)
+- fleet-control/docs/REPO-EXCLUSIONS-2026-12-12.md (new, 16 rows)
+
+Tests / manual QA:
+1) git -C /home/mark/projects check-ignore -v <path> for all 16 excluded paths:
+inference/qwenputer => .gitignore:74:/inference/qwenputer/	inference/qwenputer
+inference/strata-24g => .gitignore:91:/inference/strata-24g/	inference/strata-24g
+inference/llama.cpp-omni => .gitignore:89:/inference/llama.cpp-omni/	inference/llama.cpp-omni
+inference/llama-swap => .gitignore:90:/inference/llama-swap/	inference/llama-swap
+thirdparty/awesome-paperclip => .gitignore:56:/thirdparty/	thirdparty/awesome-paperclip
+elephant-goldfish-model => .gitignore:86:/elephant-goldfish-model/	elephant-goldfish-model
+opencode-docs/repo => .gitignore:92:/opencode-docs/	opencode-docs/repo
+billion-context => .gitignore:84:/billion-context/	billion-context
+creative-library/unslop => .gitignore:85:/creative-library/	creative-library/unslop
+creative-library/universal-modder => .gitignore:85:/creative-library/	creative-library/universal-modder
+creative-library/rea-video => .gitignore:85:/creative-library/	creative-library/rea-video
+creative-library/Concat => .gitignore:85:/creative-library/	creative-library/Concat
+creative-library/pixelfx => .gitignore:85:/creative-library/	creative-library/pixelfx
+creative-library/huashu-art-motion => .gitignore:85:/creative-library/	creative-library/huashu-art-motion
+creative-library/openfilm => .gitignore:85:/creative-library/	creative-library/openfilm
+fleet-comfyui-projects => .gitignore:87:/fleet-comfyui-projects/	fleet-comfyui-projects
+
+Result: 0 misses; every path returns a rule.
+
+2) Duplicate ignore lines check: 0 duplicates.
+
+3) git -C /home/mark/projects show --stat HEAD:
+commit d92eafb22743edb9664becbe13c7ff6d6a06cd48
+Author: Mark Iwankow <mark@cachy.msi>
+Date:   Fri Dec 11 19:49:42 2026 -0600
+
+    chore: ignore inference/llama-swap and document third-party repo exclusions (2026-12-12)
+
+ .gitignore                                       |  1 +
+ fleet-control/docs/REPO-EXCLUSIONS-2026-12-12.md | 28 ++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+
+
+4) git -C /home/mark/projects status --short (tail):
+ M fleet-atlas
+ M fleet-control/bots-fleet
+ M fleet-control/evidence/omo-deep-fix-2026-12-10.md
+ M fleet-control/fleet
+ M fleet-control/fleet-monitors
+ M fleet-control/hive
+ M fleet-control/memory/DECISIONS.md
+ M inference/ComfyUI
+
+Observables (adversarial classes):
+- stale_state: re-read .gitignore (96 lines) before edit; only added uncovered path (inference/llama-swap).
+- misleading_success_output: llama-swap initially MISS; treated as real gap and fixed.
+- dirty_worktree: staged only explicit pathspec; foreign WIP (fleet-control/memory/DECISIONS.md, etc.) remains unstaged.
+- repeated_interruptions: idempotent; running check-ignore after edit shows no new misses.
+
+cleanup: none
+Risks: foreign-WIP and untracked paths remain on disk as before; no pushes performed.

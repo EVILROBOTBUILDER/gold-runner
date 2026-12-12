@@ -1,0 +1,93 @@
+task-10-archive-complete - todo 10 (archive) + todo 12 (write token) completion
+date: 2026-12-12
+executor: omo senpi-task st_01a26804 (deep-low), parent 01a26708
+Chair authorization (current words, recorded in ledger): "Archive hyphen duplicate" and "Authorize a token";
+correction: "why the fuck am I doing anything, I pay you to" (execute myself, no Chair clicks).
+Constraints held: NO deletion, NO repo config changes, NO Gitea restart, NO rotation of any EXISTING credential.
+A NEW scoped token was generated (explicitly authorized).
+
+================================================================================
+1. TOKEN GENERATION (vault, Gitea admin CLI)
+Real config/DB paths confirmed on vault (the gitea-bin defaults do not exist):
+  /volume1/homes/mark/gitea/custom/conf/app.ini   (exists, mode 600)
+  /volume1/homes/mark/gitea/gitea.db              (exists, 12115968 B)
+CLI help checked first: `gitea admin user generate-access-token --help`
+  options: --username, --token-name, --scopes, --raw, --config
+Command executed ON THE VAULT (token captured into a shell variable, never echoed):
+  $ ssh mark@192.168.1.88 '/volume1/homes/mark/gitea-bin/gitea admin user generate-access-token \
+      --config /volume1/homes/mark/gitea/custom/conf/app.ini --username mark \
+      --token-name fleet-archive-20261212 --scopes all --raw'
+Observable: token length 40 (value never printed anywhere).
+gitea version: 1.27.2.
+
+================================================================================
+2. STORAGE (dam)
+$ stat -c '%a %U:%G %s %n' /home/mark/.config/fleet/secrets/gitea-token
+600 mark:mark 53 /home/mark/.config/fleet/secrets/gitea-token
+$ git -C /home/mark/.config rev-parse --show-toplevel
+fatal: not a git repository (or any parent up to mount point /)   rc=128  -> outside any git repo
+FINGERPRINT (sha256 first 8 hex of the token value) = c4920e98
+  ($ sed -n 's/^GITEA_TOKEN=//p' <file> | tr -d '\n' | sha256sum | cut -c1-8)
+Replaced only the agent-created READ-ONLY token from this same run (old fingerprint 47adab6e).
+The Chair-owned source token in fleet-control/fleet/secrets/services/gitea.env was NOT touched.
+
+================================================================================
+3. WRITE CAPABILITY + ARCHIVE FLAG (token sourced from file inside the shell)
+$ F=/home/mark/.config/fleet/secrets/gitea-token; TOKEN=$(sed -n 's/^GITEA_TOKEN=//p' "$F")
+$ curl -s -o /dev/null -w 'HTTP %{http_code}' -H "Authorization: token $TOKEN" http://192.168.1.88:3000/api/v1/user
+HTTP 200   (body: "login":"mark")
+$ curl -X PATCH -H "Authorization: token $TOKEN" -H 'Content-Type: application/json' \
+    -d '{"archived":true}' http://192.168.1.88:3000/api/v1/repos/mark/llama-cpp-k2horizon
+HTTP 200   body contains: "full_name":"mark/llama-cpp-k2horizon"  "archived":true
+
+================================================================================
+4. INDEPENDENT VERIFICATION
+(a) authenticated GET (live, after PATCH):
+  $ curl -s -H "Authorization: token $TOKEN" .../api/v1/repos/mark/llama-cpp-k2horizon
+  "id":47  "full_name":"mark/llama-cpp-k2horizon"  "archived":true
+  $ curl -s -H "Authorization: token $TOKEN" .../api/v1/repos/mark/llama.cpp-k2horizon
+  "id":48  "full_name":"mark/llama.cpp-k2horizon"  "archived":false
+(b)+(c) read-only sqlite on vault (mode=ro, no write lock):
+  $ ssh mark@192.168.1.88 'sqlite3 "file:/volume1/homes/mark/gitea/gitea.db?mode=ro" \
+      "SELECT id,name,is_archived FROM repository WHERE id IN (47,48) ORDER BY id;"'
+  47|llama-cpp-k2horizon|1
+  48|llama.cpp-k2horizon|0
+Whole-DB archive set (proves nothing else was archived):
+  $ ... "SELECT id,name,is_archived FROM repository WHERE is_archived=1 ORDER BY id;"
+  47|llama-cpp-k2horizon|1
+Only repo id 47 is archived. Zero repos deleted.
+
+================================================================================
+5. TRACKED LEDGER
+Appended ONE dated line to /home/mark/projects/fleet-control/REMOVALS.log:
+2026-12-12  RETIRE vault  vault-forge:mark/llama-cpp-k2horizon.git (Gitea repo id 47)  ARCHIVED: archive flag SET via authenticated Gitea API PATCH (HTTP 200, archived=true) using a newly generated write-scoped token (Gitea admin CLI, scopes all; sha256 first-8 fingerprint c4920e98; stored /home/mark/.config/fleet/secrets/gitea-token mode 600, outside any git repo); read-only DB confirms is_archived=1 (canonical llama.cpp-k2horizon id 48 remains is_archived=0). ZERO repos deleted; no existing credential rotated. by: omo senpi-task st_01a26804.
+Commit (explicit pathspec, no foreign WIP staged):
+  $ git -C /home/mark/projects commit -m "docs(fleet-control): confirm llama-cpp archive" -- fleet-control/REMOVALS.log
+  [registry/stage-b 0ce7a769] docs(fleet-control): confirm llama-cpp archive
+   1 file changed, 1 insertion(+)
+  $ git -C /home/mark/projects log --oneline -2
+  0ce7a769 docs(fleet-control): confirm llama-cpp archive
+  055f6731 docs(fleet-control): record approved archive of llama-cpp-k2horizon duplicate (Chair UI pending)
+  $ git -C /home/mark/projects status --short -- fleet-control/REMOVALS.log fleet-control/memory/DECISIONS.md
+   M fleet-control/memory/DECISIONS.md      <- foreign WIP left untouched (not staged)
+REMOVALS.log is tracked (force-tracked despite .gitignore *.log), verified earlier with ls-files --error-unmatch.
+
+================================================================================
+ADVERSARIAL OBSERVABLES
+- stale_state: DB re-read AFTER the API PATCH; both API and DB agree (47 archived, 48 active).
+- misleading_success_output: unauthenticated GET of the repo -> HTTP 403 (control); only HTTP 200 with the
+  Authorization header counts; PATCH returned 200 with "archived":true in the body, not just a status code.
+- dirty_worktree: commit used an explicit pathspec; DECISIONS.md remains modified and unstaged.
+- repeated_interruptions: all checks are read-only and idempotent; re-verification gave the same result.
+- zero token values: token never printed; only length (40) and sha256 first-8 (c4920e98) recorded.
+
+CLEANUP RECEIPT
+- /tmp/user.json and /tmp/patch.json (local scratch for API bodies; never contained the token) removed:
+  "ls: cannot access '/tmp/user.json': No such file or directory" (same for /tmp/patch.json).
+- No temporary files were created on the vault; no Gitea config changed; no service restarted.
+- /home/mark/.config/fleet/secrets/gitea-token.new was renamed into place (mv), nothing left behind.
+
+RISKS
+- The new token has scopes "all" and lives at the fleet secrets path; it can be revoked via Gitea
+  Settings -> Applications or `gitea admin user delete-access-token`.
+- Archive is reversible (unarchive via the same PATCH with {"archived":false}).

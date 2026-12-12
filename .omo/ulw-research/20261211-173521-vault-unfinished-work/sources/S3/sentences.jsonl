@@ -1,0 +1,5 @@
+{"sid":"S3:s1","start":0,"end":47,"text":"Portrait repair verification 2026-12-12T00:15Z."}
+{"sid":"S3:s2","start":48,"end":91,"text":"Cabinets carrying portrait fix commits: 15."}
+{"sid":"S3:s3","start":92,"end":137,"text":"All pushed (unpushed=0), all clean (dirty=0)."}
+{"sid":"S3:s4","start":138,"end":222,"text":"Live bundle parity from portrait-start-mass-20261211/live-parity.md: 14 of 15 MATCH."}
+{"sid":"S3:s5","start":223,"end":376,"text":"questhall DIFF: live serves index-DRLoEEpp.js built from 911f50c; local/forge HEAD d4c6c33 builds index-HSKHRlX1.js; portrait fix committed but not live."}

@@ -1,0 +1,127 @@
+# pacman update on nest - evidence 2026-12-12T02:58:14.153Z
+Task st_01a26831. Scope: nest system packages via ssh mark@nest. No reboot.
+
+## 1. PRE-UPDATE CAPTURE
+===CHECKUPDATES===
+dnsmasq 2.93-1.1 -> 2.93-2.1
+ghostscript 10.08.0-1.1 -> 10.08.1-1.1
+gssproxy 0.9.3-1.1 -> 0.9.3-2.1
+kde-dev-scripts 26.08.3-1 -> 26.12.0-1
+libva-nvidia-driver 0.0.18-1.1 -> 0.0.19-1.1
+nodejs 26.14.0-3 -> 26.15.0-1
+python-filelock 4.2.3-1 -> 4.2.4-1
+===ARCHAUDIT===
+libxml2 is affected by denial of service. High risk!
+pam is affected by arbitrary filesystem access. High risk!
+coreutils is affected by information disclosure. Medium risk!
+cpio is affected by arbitrary command execution. Medium risk!
+giflib is affected by information disclosure. Medium risk!
+grafana is affected by multiple issues. Medium risk!
+libheif is affected by information disclosure. Medium risk!
+libtiff is affected by unknown, denial of service. Medium risk!
+openjpeg2 is affected by arbitrary code execution. Medium risk!
+openssl is affected by arbitrary code execution, certificate verification bypass. Medium risk!
+perl is affected by signature forgery, directory traversal, unknown. Medium risk!
+postgresql is affected by denial of service. Medium risk!
+systemd is affected by information disclosure. Medium risk!
+wget is affected by information disclosure. Medium risk!
+xdg-utils is affected by information disclosure. Medium risk!
+kexec-tools is affected by information disclosure. Low risk!
+===KERNELCHECK===
+no kernel/boot/systemd package pending
+
+## 2. UPDATE
+ssh mark@nest 'sudo -n pacman -Syu --noconfirm' -> EXIT 0
+Package (7)  dnsmasq 2.93-1.1 -> 2.93-2.1
+             ghostscript 10.08.0-1.1 -> 10.08.1-1.1
+             gssproxy 0.9.3-1.1 -> 0.9.3-2.1
+             kde-dev-scripts 26.08.3-1 -> 26.12.0-1
+             libva-nvidia-driver 0.0.18-1.1 -> 0.0.19-1.1
+             nodejs 26.14.0-3 -> 26.15.0-1
+             python-filelock 4.2.3-1 -> 4.2.4-1
+snapper pre snapshot root: 544, post snapshot root: 545
+All post-transaction hooks completed; no errors, no warnings.
+(full log: pacman-nest-update.log)
+
+## 3. POST-UPDATE HEALTH (verbatim)
+===CHECKUPDATES===
+===USERFAILED===
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+===DOCKER===
+hindsight-bench Up 8 hours
+vaultwarden Up 33 hours (healthy)
+onlyoffice Up 33 hours (healthy)
+buzz-prod-relay-1 Up 33 hours (healthy)
+greenbone-community-edition-nginx-1 Up 33 hours (healthy)
+greenbone-community-edition-gsad-1 Up 33 hours (healthy)
+greenbone-community-edition-gvmd-1 Up 33 hours (healthy)
+greenbone-community-edition-report-formats-1 Up 33 hours (healthy)
+greenbone-community-edition-openvasd-1 Up 33 hours (healthy)
+greenbone-community-edition-pg-gvm-1 Up 33 hours (healthy)
+greenbone-community-edition-data-objects-1 Up 33 hours (healthy)
+mvt-cms Up 33 hours (healthy)
+mvt-cms-db Up 33 hours (healthy)
+buzz-prod-postgres-1 Up 33 hours (healthy)
+nextcloud-nextcloud-postgres-1 Up 33 hours (healthy)
+condo-postgres Up 33 hours (healthy)
+condo-redis Up 33 hours (healthy)
+buzz-prod-redis-1 Up 33 hours (healthy)
+nextcloud-nextcloud-redis-1 Up 33 hours (healthy)
+nextcloud-nextcloud-1 Up 33 hours (healthy)
+healthchecks Up 33 hours (healthy)
+hbbr Up 33 hours
+hbbs Up 33 hours
+greenbone-community-edition-ospd-openvas-1 Up 33 hours (healthy)
+greenbone-community-edition-redis-server-1 Up 33 hours (healthy)
+condo-minio Up 33 hours (healthy)
+buzz-prod-minio-1 Up 33 hours (healthy)
+DOCKER_COUNT=27
+===DIRECTUS===
+200
+===P11550===
+200
+===VM8428===
+200
+===HERMES===
+Unit hermes-hindsight-monitor.service could not be found.
+Result=success
+
+
+## 4. HERMES MONITOR SCOPE CHECK (verbatim)
+===HERMES_USER===
+LoadState=loaded
+ActiveState=inactive
+Result=success
+ExecMainStatus=0
+○ hermes-hindsight-monitor.service - Hermes Hindsight monitor - probe, analyze, recommend (read-only)
+     Loaded: loaded (/home/mark/.config/systemd/user/hermes-hindsight-monitor.service; disabled; preset: enabled)
+     Active: inactive (dead) since Fri 2026-12-11 20:39:04 CST; 18min ago
+ Invocation: 4a8ea49391cc4a2ca1aa682dc62cff13
+TriggeredBy: ● hermes-hindsight-monitor.timer
+   Main PID: 1250610 (code=exited, status=0/SUCCESS)
+   Mem peak: 182.4M
+        CPU: 8.463s
+
+Dec 11 20:38:09 nest systemd[698]: Starting Hermes Hindsight monitor - probe, analyze, recommend (read-only)...
+Dec 11 20:39:04 nest systemd[698]: Finished Hermes Hindsight monitor - probe, analyze, recommend (read-only).
+Dec 11 20:39:04 nest systemd[698]: hermes-hindsight-monitor.service: Consumed 8.463s CPU time over 54.766s wall clock time, 182.4M memory peak.
+===HERMES_GREP===
+● hermes-gateway-wasp.service                                                                                                         not-found inactive dead      hermes-gateway-wasp.service
+  hermes-health.service                                                                                                               loaded    inactive dead      Hermes fleet service agent - daily nest health report (read-only)
+  hermes-hindsight-monitor.service                                                                                                    loaded    inactive dead      Hermes Hindsight monitor - probe, analyze, recommend (read-only)
+  hermes-health.timer                                                                                                                 loaded    active   waiting   Daily Hermes nest health report timer
+  hermes-hindsight-monitor.timer                                                                                                      loaded    active   waiting   Run Hermes Hindsight monitor every 30 minutes
+
+
+## VERDICT
+- checkupdates after update: EMPTY (all 7 applied, nothing pending)
+- kernel/boot/systemd packages pending: NONE -> no reboot performed (correct)
+- systemctl --user --failed: 0 loaded units listed
+- docker ps count: 27 running (all Up)
+- Directus localhost:8055/server/ping: 200
+- :11550/health: 200
+- VictoriaMetrics :8428/health: 200
+- hermes-hindsight-monitor (user unit, timer-driven): Result=success, ExecMainStatus=0, timer active
+RESULT: SUCCESS - packages applied, health verified, no reboot.
