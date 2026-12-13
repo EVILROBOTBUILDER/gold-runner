@@ -301,3 +301,30 @@ What is established and what is not:
   planner's model now matches the game's own ladder predicate; 3 nuggets were collected in one run
   and 4 across runs.
 - **Not established:** a full level-1 clear by key input. It needs the two executor fixes above.
+
+### Executor v2: pulses and chaining (2026-12-13)
+
+Two refinements applied on top of the reachability correction:
+
+- **horizontal movement in 30 ms pulses** instead of one held press, so the hero cannot drift more
+  than a fraction of a tile before the next poll;
+- **the horizontal move chained onto the frame after a climb**, because the top of the `(20,3)`
+  ladder has nothing solid beneath it and the hero falls off if given a frame to settle.
+
+Result on the 20-step route to `(20,3)`:
+
+| | |
+|---|---|
+| start | `(1, 1)` |
+| end | `(20.09, 9)` |
+| travelled | 20 columns to the correct column |
+| nuggets | 1 collected en route (gold 7 → 6) |
+| row | **9, not 3** — the return climb did not complete |
+
+So the executor now walks long routes accurately and collects on the way, but it does not yet finish a
+multi-climb route: the hero reaches the correct column at the wrong height. The next fix is per-climb
+verification — after each `up`/`down` step, confirm the row actually changed before moving on, and
+re-plan from the real position when it did not.
+
+That is tuning against a correct model now. Nothing about the game is unknown: the physics is fixed
+(tunnelling), the ladder rule is matched, and every nugget plus the exit is provably reachable.
