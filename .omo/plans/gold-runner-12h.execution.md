@@ -46,3 +46,40 @@ So the remaining acceptance needs a **route solver**: a controller that walks th
 input (walk, climb, dig, drop) instead of teleporting, so the hero keeps his footing. That is the
 honest next piece of work, and it is not a test-harness gap that can be papered over — an
 invulnerable harness would prove collection logic while proving nothing about reachability.
+
+### Playthrough: three approaches, what each established (2026-12-13)
+
+The remaining acceptance is a real playthrough of each level. Three attempts, in order, each
+discarded with its reason:
+
+1. **Teleport onto each nugget, let the real `updateHero` collect.** Worked on level 1: 7 nuggets ×
+   100 = 700, exit opened, clock bonus 890, advanced to level 2, score 1590 — the arithmetic matches
+   the published table exactly. Failed on levels 2–3 because their nuggets sit above pits: the
+   teleported hero falls, `die()` takes a life, and three deaths end the run (`mode: over`, after
+   which the update loop no longer collects). Pinning him each frame does not help — he is re-placed,
+   falls again between frames.
+
+2. **Static reachability, first model.** Claimed the nugget at `4,1` — three tiles from spawn — was
+   unreachable, which is obviously wrong. The `dig` flag let the simulated hero fall through soil,
+   collapsing states. Discarded on its own sanity check.
+
+3. **Static reachability, corrected model.** Fixed the fall logic and separated "walkable" from
+   "diggable", then validated against level 1. It reported 4/7 nuggets and an unreachable exit. That
+   looked like a third bug until the grid was printed: level 1's row 1 is
+   `#...G..........G......E#` over row 2 `#X.XXXXXXX.XXXXXXXXX.XX#`, so walking right from spawn
+   `(1,1)` drops the hero through the gap at `x=2`, and `(4,1)` is walled by soil. **The level is
+   meant to be dug through.** A static model treating soil as an obstacle is not wrong about the
+   grid; it is answering a question the game does not ask.
+
+What this establishes: traversal in this game is *dig-dependent* — the player carves the route, so
+reachability must be searched over (position, dug tiles), simulating the real update loop, or
+measured by a person playing. Two corollaries worth keeping:
+
+- Level 1's own tutorial route needs digging, which is consistent with the help text ("hold a
+  direction and press SPACE to dig") and means a no-dig playthrough of level 1 is impossible rather
+  than merely undiscovered.
+- No number from approaches 2 or 3 should appear anywhere in the project's evidence — neither model
+  was validated, and both would have shipped a confident, wrong "unreachable" claim.
+
+Next attempt, when picked up: drive the hero with real keys and simulate digging in the search
+state, validating on level 1 first — the level whose answer is already known.
