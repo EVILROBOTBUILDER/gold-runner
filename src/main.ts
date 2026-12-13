@@ -289,6 +289,7 @@ function countGold(g: Grid): number {
 
 function startGame(): void {
   synth.unlock()
+  if (levelClearTimer) { window.clearTimeout(levelClearTimer); levelClearTimer = 0 }
   clearInput()
   game.score = 0
   game.lives = 3
@@ -477,13 +478,7 @@ function completeLevel(): void {
   game.level++
   if (game.level >= LEVELS.length) game.level = 0
   if (game.score > game.best) { game.best = game.score; saveBest(game.best) }
-  window.setTimeout(() => {
-    if (game.mode !== 'paused') return
-    buildLevel(game.level)
-    game.mode = 'playing'
-    showScreen('playing')
-    showBanner('LEVEL ' + (game.level + 1), LEVELS[game.level].name)
-  }, 2200)
+  levelClearTimer = window.setTimeout(() => { levelClearTimer = 0; advanceLevel() }, 2200)
 }
 
 function die(): void {
@@ -832,13 +827,21 @@ window.addEventListener('keyup', (event) => {
   if (key === ' ') input.dig = false
 })
 window.addEventListener('blur', () => { clearInput(); if (game.mode === 'playing') togglePause() })
+document.addEventListener('visibilitychange', () => { if (document.hidden && game.mode === 'playing') togglePause() })
 
-function nextLevel(): void {
-  if (game.mode !== 'paused') return
+let levelClearTimer = 0
+
+function advanceLevel(): void {
+  if (game.mode !== 'paused' || game.bannerTimer <= 900) return
   buildLevel(game.level)
   game.mode = 'playing'
   showScreen('playing')
   showBanner('LEVEL ' + (game.level + 1), LEVELS[game.level].name)
+}
+
+function nextLevel(): void {
+  if (levelClearTimer) { window.clearTimeout(levelClearTimer); levelClearTimer = 0 }
+  advanceLevel()
 }
 
 function togglePause(): void {
@@ -882,11 +885,18 @@ bindHold('t-down', 'down')
 bindHold('touch-dig', 'dig')
 
 let lastTime = performance.now()
+let rafId = 0
+
 function frame(now: number): void {
   const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000))
   lastTime = now
   update(dt)
   render()
-  requestAnimationFrame(frame)
+  rafId = requestAnimationFrame(frame)
 }
-requestAnimationFrame(frame)
+
+function startLoop(): void {
+  if (rafId === 0) rafId = requestAnimationFrame(frame)
+}
+
+startLoop()
