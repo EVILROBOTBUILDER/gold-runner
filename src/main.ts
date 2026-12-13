@@ -137,7 +137,11 @@ class Synth {
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
       this.noise = buffer
     }
-    if (this.context.state === 'suspended') void this.context.resume()
+    if (this.context.state === 'suspended') this.context.resume().catch((error: unknown) => { console.warn('audio resume refused:', error) })
+  }
+
+  close(): void {
+    if (this.context && this.context.state !== 'closed') void this.context.close()
   }
 
   setMuted(value: boolean): void {
@@ -864,6 +868,11 @@ el<HTMLButtonElement>('btn-how-back').addEventListener('click', () => { game.mod
 el<HTMLButtonElement>('btn-resume').addEventListener('click', togglePause)
 el<HTMLButtonElement>('btn-pause').addEventListener('click', togglePause)
 el<HTMLButtonElement>('btn-mute').addEventListener('click', toggleMute)
+
+function closeAudio(): void {
+  synth.close()
+}
+window.addEventListener('pagehide', (event) => { if (!event.persisted) closeAudio() })
 
 function bindHold(id: string, field: 'left' | 'right' | 'up' | 'down' | 'dig'): void {
   const btn = el<HTMLButtonElement>(id)
