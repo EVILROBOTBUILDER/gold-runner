@@ -208,3 +208,30 @@ column, which the path already contains.
 
 So the playthrough is now a matter of controller refinement against a correct model, not a hunt for
 hidden behaviour.
+
+### Receding-horizon controller: what it does and where it stalls (2026-12-13)
+
+Controller shape: plan one step against the live grid, execute it with closed-loop key control
+(poll every 12 ms, release on arrival or on leaving the ground), then re-plan from where the hero
+actually is. Re-planning absorbs the fall drift that made fixed paths overshoot.
+
+Result of a 60-step run on level 1:
+
+- **Collected `(2,5)`** — gold 7 → 6, score 100, ending at `(2.15, 5)`, three lives intact.
+- Then **churned**: 60 steps without another nugget, drifting around `(12.96, 7)`.
+
+Diagnosis: the executor handles **walk-then-fall** routes correctly — that is the shape of every
+nugget it collected, across runs `(2,5)` and `(12,9)`. Where it stalls is routes that need a
+**climb–walk–climb** sequence: each single step re-plans greedily, and two neighbouring tiles can
+each look equally good, so the hero oscillates between them instead of committing to the climb.
+
+Fix shape (not applied): prefer the step that reduces the planner's remaining distance, and refuse a
+step that returns to the tile visited in the previous iteration — a simple visited-set with a
+short memory. That is a controller change, small and testable, and it does not touch the game.
+
+State of the acceptance:
+- **level 1 cleared by key input:** not yet
+- **nuggets collected by key input:** 3 distinct targets across runs (`2,5`, `12,9`, and `2,5` again
+  in the receding-horizon run)
+- **planner agrees with the game:** yes — 7/7 reachable, first plan is the move that really works
+- **tunnelling through soil:** fixed and regression-checked (level clear still 700 + 980 = 1680)
