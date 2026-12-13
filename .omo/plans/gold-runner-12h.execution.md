@@ -181,3 +181,30 @@ The physics change was re-checked against the level-clear path: level 1 collecte
 (gold 0), the exit opened, reaching it paid a 980 clock bonus and advanced — score 1680 = 700 + 980,
 identical arithmetic to the pre-fix run. The fall search therefore lands the hero where the old code
 did at 60 fps while stopping the tunnelling at low frame rates.
+
+### Route solver: plan → keys → nuggets (2026-12-13, after the fall fix)
+
+With the physics corrected, a planner over the real grid finally agrees with the game: it reports
+**7/7 nuggets reachable** from spawn on level 1, and its first plan (`right`, then `fall`) is exactly
+the move that really collects the nugget at `(2,5)`.
+
+Executed with closed-loop key control (poll position every 20 ms, release on arrival):
+
+| target | result |
+|---|---|
+| `(2,5)` | collected — gold 7 → 6, score 100 |
+| `(12,9)` | collected — gold 6 → 5, score 200 |
+| `(15,5)` | **overshot** — planned 13 steps, ended at `(15.26, 9)` |
+| `(18,11)` | **overshot** — ended at `(18.25, 14)` |
+
+Two real collections by key input, which is the first time this project has been played by a machine
+end to end through its own movement code.
+
+The two misses are a controller defect, not a game defect: the hero drifts horizontally while
+falling (`h.x += dx * speed * 0.35 * dt`), and my executor releases the direction key one poll after
+he leaves the ledge — roughly 40 ms, enough to shift the landing column. Adding "release before the
+ledge and re-press after landing" is the fix; it needs the planner to mark each fall's take-off
+column, which the path already contains.
+
+So the playthrough is now a matter of controller refinement against a correct model, not a hunt for
+hidden behaviour.
