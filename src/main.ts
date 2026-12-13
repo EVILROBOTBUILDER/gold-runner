@@ -289,6 +289,7 @@ function countGold(g: Grid): number {
 
 function startGame(): void {
   synth.unlock()
+  clearInput()
   game.score = 0
   game.lives = 3
   game.level = 0
@@ -305,10 +306,10 @@ function showBanner(title: string, sub: string): void {
   game.bannerTimer = 1.3
 }
 
-const input = { left: false, right: false, up: false, down: false, dig: false }
+const input = { left: false, right: false, up: false, down: false, dig: false, digQueued: false }
 
 function clearInput(): void {
-  input.left = input.right = input.up = input.down = input.dig = false
+  input.left = input.right = input.up = input.down = input.dig = input.digQueued = false
 }
 
 function addPopup(x: number, y: number, text: string): void {
@@ -387,7 +388,7 @@ function updateHero(dt: number): void {
         game.shake = 0.16
         synth.dig()
       }
-      if (input.dig) digPressed()
+      if (input.digQueued) { input.digQueued = false; digPressed() }
     }
     return
   }
@@ -594,7 +595,7 @@ function update(dt: number): void {
 
   game.timeLeft -= dt
   if (game.timeLeft <= 0) { game.timeLeft = 0; die(); return }
-  if (input.dig) digPressed()
+  if (input.digQueued) { input.digQueued = false; digPressed() }
   updateHero(dt)
   updateEnemies(dt)
   updateHud()
@@ -807,6 +808,7 @@ showScreen('title')
 window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase()
   if ([' ', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) event.preventDefault()
+  if (event.repeat && (key === ' ' || key === 'p' || key === 'm' || key === 'enter')) return
   if (key === 'p' && (game.mode === 'playing' || game.mode === 'paused')) { togglePause(); return }
   if (key === 'm') { toggleMute(); return }
   if (key === 'enter') {
@@ -819,7 +821,7 @@ window.addEventListener('keydown', (event) => {
   if (key === 'arrowright' || key === 'd') input.right = true
   if (key === 'arrowup' || key === 'w') input.up = true
   if (key === 'arrowdown' || key === 's') input.down = true
-  if (key === ' ') { input.dig = true; synth.unlock() }
+  if (key === ' ') { input.dig = true; input.digQueued = true; synth.unlock() }
 })
 window.addEventListener('keyup', (event) => {
   const key = event.key.toLowerCase()
@@ -867,7 +869,7 @@ function bindHold(id: string, field: 'left' | 'right' | 'up' | 'down' | 'dig'): 
     btn.setPointerCapture(event.pointerId)
     input[field] = true
     synth.unlock()
-    if (field === 'dig') digPressed()
+    if (field === 'dig') input.digQueued = true
   })
   for (const type of ['pointerup', 'pointercancel', 'pointerleave'] as const) {
     btn.addEventListener(type, () => { input[field] = false })
