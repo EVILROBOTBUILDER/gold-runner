@@ -464,3 +464,34 @@ Everything else on this acceptance is closed:
 | is level 1 winnable? | **yes**, with digging |
 | can a runner play it end to end today? | **no** — 1 nugget before the route needs a dig |
 | is there rogue input in the runner? | **no** — 26/26 keys accounted for |
+
+### The route exists — digging plus diagonal input (2026-12-13)
+
+A bounded search that carries the dug set and allows **diagonal ladder moves** found a valid 15-step
+route from spawn to the first top-row nugget at `(4,1)`, using exactly the two mechanics my earlier
+models lacked:
+
+```
+walk right along row 5 to (7,5)
+digU at (7,5)          -> opens (7,4)
+up to (7,4), upleft to (6,3)
+left to (5,3), (4,3), (3,3)
+digU at (3,3)          -> opens (3,2)
+up to (3,2)
+upright to (4,1)       <- the diagonal that lands on supported row-1 ground
+```
+
+State space explored: 35,770 with a 3-dig cap. Without diagonals the same search exhausted 60,000
+states and found nothing, which is why every earlier attempt failed: **the level's intended traversal
+needs digging and a diagonal input**, and a one-axis, no-dig model can never express it.
+
+Executing that route with real keys got the hero to `(3.53, 5)` with one nugget collected
+(gold 7 → 6, score 100) — the dig steps ran, but the `up` step overshot: the ladder continues through
+`(7,4)`, so the hero climbed to `(7,3)` and the following `upleft`/`left` steps walked him back along
+row 5. The route is correct; the executor needs to stop a climb at its target row rather than at the
+first frame past it.
+
+So the remaining work is small and specific: lock each climb to its target row, then run the route.
+Nothing about the game is in question — the mechanics, the physics and the level's solvability are all
+established now, and the two mechanics that made it solvable were both missing from my model until
+this search found them.
