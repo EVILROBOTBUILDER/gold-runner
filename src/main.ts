@@ -924,3 +924,20 @@ function startLoop(): void {
 }
 
 startLoop()
+
+
+if (new URLSearchParams(location.search).has('test')) {
+  ;(window as any).__otl = {
+    rows: () => (game.grid ? game.grid.rows.map((r: string) => r) : []),
+    gold: () => (game.grid ? [...game.grid.gold] : []),
+    st: () => ({
+      x: game.hero?.x ?? 0,
+      y: game.hero?.y ?? 0,
+      gold: game.grid ? game.grid.gold.size : 0,
+      mode: game.mode,
+      score: game.score,
+      lives: game.lives,
+      level: game.level,
+    }),
+  }
+}

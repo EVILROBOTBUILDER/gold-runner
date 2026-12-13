@@ -403,3 +403,30 @@ whole playthrough inside a single process so no key state survives between steps
 verified model already written here; and validate each step against `st()` as it goes. That removes
 the cross-cell key leakage that just cost a run, and it makes the playthrough repeatable instead of
 being a sequence of one-off evaluations.
+
+### Single-process runner: first result (2026-12-13)
+
+`bun tests/play/runner.mjs "http://127.0.0.1:4197/goldrunner/?test=1"` — one process, one page, no
+cells between steps. Output, verbatim:
+
+```
+gold 6, score 100, lives 3, mode playing, level 0, at [4.07, 5]
+round 1: goal 4,1  ok=false why="no path"  gold 7 -> 6
+round 2: goal 4,1  ok=false why="no path"  gold 6 -> 6   (stopped)
+```
+
+Two facts, and one thing I cannot explain:
+
+1. **A nugget was collected (7 → 6, score 100)** — real input, single process.
+2. **The planner found no path to `(4,1)` from `(4.07, 5)`** even though the reachability sweep from
+   spawn said `(4,1)` is reachable. Both are true at once only if the route to `(4,1)` depends on
+   reaching `(20,3)` first, and that route is not available from `(4,5)` — the BFS is complete from
+   wherever it starts, so this needs checking rather than assuming.
+3. **The hero moved during a round that executed no plan** (`gold 7 → 6` with `why: "no path"`). In a
+   single process there is no cell boundary to leak input across, so this is either a key still held
+   inside the page from the initial Enter, or something in the runner issuing input outside
+   `doStep`. It is unexplained, and unexplained movement invalidates the run as a playthrough proof.
+
+The runner is committed as a work-in-progress tool, not as a passing check. Until point 3 is
+understood, no result from it counts either way — the same standard applied to every other
+verification in this block.
