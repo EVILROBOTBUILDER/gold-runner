@@ -1,0 +1,5 @@
+# OTL 12h block notepad (recreated 2026-12-12; /tmp original mass-cleaned)
+Goal objective (Hermes/Raccoon repair + Gold Runner plan): PASS both, goal completed. OTL slices 1-48 shipped (gate 24/24 twice, health branch-aware fix, vendor splits, proxy rewrites, render verifications).
+Slice 49: parallel seat Godot-only refactor e04a92b2 removed Pixi+client3d; HEAD 9bda1a1e Godot front door restored; live verified GODOT_CONFIG + health 18 OK. Forge parity 0/0. Client slices retained in history only.
+Queue now: Chair decisions C1-C10, captures B1-B11, Hornet soak half. Awaiting direction; do not resurrect clients without Chair word.
+- CROSSCONNECT 2026-12-12: OpenClaw seats 8/8 signed (main,swan,wasp,hornet,workerbee,sensitive,raccoon,robin NEW). Hermes net: HERMES signed markers via nest-local bee peer token (fp 0b0210f3) AND from dam direct (failover, gateway bypassed, HTTP200 COMPLETED). Dam .env staged A2A_BEE_TO_HERMES_TOKEN + 7 per-seat A2A_HERMES_TO_* from nest (values never printed). Backup openclaw.json.bak-20261212-crossconnect-robin sha 5c0e2879cfbe65c3. hermes-* inbound per-seat exercise owed (needs Hermes-initiated sends).
