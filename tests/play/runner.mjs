@@ -3,10 +3,13 @@
 //
 //   bun tests/play/runner.mjs http://127.0.0.1:4197/goldrunner/?test=1
 //
-// Every step is verified against the live position; a step that fails to move the hero where the
-// plan promised aborts the attempt and the route is replanned from where he actually stands. All
-// input is released before any fall is awaited, because a held direction drifts the hero while he
-// is in the air.
+// The planner carries the dug set and allows diagonal ladder moves, because level 1's route needs
+// both: digU opens the soil above a ladder, and an upright from the ladder top lands the hero on
+// supported ground instead of dropping him. Without diagonals the same search exhausts 60k states.
+//
+// Execution is receding-horizon: one step at a time, verified against the live position, replanned
+// from wherever the hero actually is. A climb is pulsed and stops the moment its target row is
+// reached, so a ladder that continues past the target does not carry him beyond it.
 const url = process.argv[2] ?? "http://127.0.0.1:4197/goldrunner/?test=1";
 const view = new Bun.WebView({ width: 1280, height: 800 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,45 +19,78 @@ const press = (type, key) => ev(`window.dispatchEvent(new KeyboardEvent('${type}
 const releaseAll = async () => { for (const d of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]) await press("keyup", d); };
 const st = () => ev("window.__otl.st()");
 
-function planTo(goal) {
+const DIRS = {
+  left: ["ArrowLeft"], right: ["ArrowRight"], up: ["ArrowUp"], down: ["ArrowDown"],
+  upleft: ["ArrowUp", "ArrowLeft"], upright: ["ArrowUp", "ArrowRight"],
+  downleft: ["ArrowDown", "ArrowLeft"], downright: ["ArrowDown", "ArrowRight"],
+};
+
+function plan(goal, avoidFirst) {
   return ev(`(() => {
     const goal = ${JSON.stringify(goal)};
+    const avoid = ${JSON.stringify(avoidFirst ?? null)};
     const R = window.__otl.rows(), RN = R.length, CN = R[0].length;
-    const solid = (x, y) => y < 0 || y >= RN || x < 0 || x >= CN || R[y][x] === '#' || R[y][x] === 'X';
-    const lad = (x, y) => y >= 0 && y < RN && x >= 0 && x < CN && (R[y][x] === 'L' || R[y][x] === 'R');
+    const base = (x, y) => (y < 0 || y >= RN || x < 0 || x >= CN) ? '#' : R[y][x];
+    const solid = (x, y, dug) => { const t = base(x, y); if (t === '#') return true; if (t === 'X') return !dug.includes(x + ',' + y); return false; };
+    const lad = (x, y) => { const t = base(x, y); return t === 'L' || t === 'R' || t === 'E'; };
     const onLad = (x, y) => lad(x, y) || lad(x, y + 1);
-    const k = (x, y) => x + ',' + y;
+    const fallTo = (x, y, dug) => { let fy = y; while (fy + 1 < RN && !solid(x, fy + 1, dug) && !lad(x, fy)) fy++; return fy; };
     const h = window.__otl.st();
-    const s = [Math.floor(h.x), Math.floor(h.y)];
-    const prev = new Map([[k(s[0], s[1]), null]]);
-    const q = [s];
-    const fall = (x, y) => { let fy = y; while (fy + 1 < RN && !solid(x, fy + 1) && !lad(x, fy)) fy++; return fy; };
-    while (q.length) {
-      const [x, y] = q.shift();
-      const add = (nx, ny, how) => {
-        if (solid(nx, ny)) return;
-        const fy = ny > y ? fall(nx, ny) : ny;
-        const kk = k(nx, fy);
-        if (prev.has(kk)) return;
-        prev.set(kk, { from: k(x, y), how });
-        q.push([nx, fy]);
+    const start = { x: Math.floor(h.x), y: Math.floor(h.y), dug: [] };
+    const keyOf = (s) => s.x + ',' + s.y + '|' + s.dug.join(';');
+    const seen = new Set([keyOf(start)]);
+    const q = [{ s: start, path: [] }];
+    let explored = 0;
+    while (q.length && explored < 120000) {
+      const { s, path } = q.shift(); explored++;
+      if (s.x + ',' + s.y === goal && !(avoid && path.length === 0)) {
+        return { ok: true, path, dug: s.dug, explored };
+      }
+      const push = (nx, ny, how, ndug, climbing) => {
+        if (solid(nx, ny, ndug)) return;
+        const fy = climbing ? ny : fallTo(nx, ny, ndug);
+        const st2 = { x: nx, y: fy, dug: ndug };
+        const kk = keyOf(st2);
+        if (seen.has(kk)) return;
+        if (path.length === 0 && avoid && (nx + ',' + fy) === avoid) return;
+        seen.add(kk);
+        q.push({ s: st2, path: [...path, { tile: nx + ',' + fy, how }] });
       };
-      add(x - 1, y, 'left'); add(x + 1, y, 'right');
-      if (onLad(x, y)) { add(x, y - 1, 'up'); add(x, y + 1, 'down'); }
-      if (!solid(x, y + 1) && !lad(x, y)) add(x, y + 1, 'fall');
+      push(s.x - 1, s.y, 'left', s.dug, false);
+      push(s.x + 1, s.y, 'right', s.dug, false);
+      if (onLad(s.x, s.y)) {
+        push(s.x, s.y - 1, 'up', s.dug, true);
+        push(s.x, s.y + 1, 'down', s.dug, true);
+        push(s.x - 1, s.y - 1, 'upleft', s.dug, true);
+        push(s.x + 1, s.y - 1, 'upright', s.dug, true);
+        push(s.x - 1, s.y + 1, 'downleft', s.dug, true);
+        push(s.x + 1, s.y + 1, 'downright', s.dug, true);
+      }
+      if (!solid(s.x, s.y + 1, s.dug) && !lad(s.x, s.y)) push(s.x, s.y + 1, 'fall', s.dug, false);
+      if (s.dug.length < 3) {
+        for (const [dx, dy, how] of [[-1, 0, 'digL'], [1, 0, 'digR'], [0, 1, 'digD'], [0, -1, 'digU']]) {
+          const tx = s.x + dx, ty = s.y + dy;
+          if (base(tx, ty) === 'X' && !s.dug.includes(tx + ',' + ty)) {
+            const ndug = [...s.dug, tx + ',' + ty];
+            push(s.x, s.y + (dy === 1 ? 1 : 0), how, ndug, false);
+          }
+        }
+      }
     }
-    if (!prev.has(goal)) return { ok: false };
-    const path = [];
-    let c = goal;
-    while (prev.get(c)) { path.unshift({ tile: c, how: prev.get(c).how }); c = prev.get(c).from; }
-    return { ok: true, path };
+    return { ok: false, explored };
   })()`);
 }
 
-async function doStep(s) {
+async function step(s) {
   const [tx, ty] = s.tile.split(",").map(Number);
+  await releaseAll();
+  if (s.how === "digU") { await press("keydown", " "); await sleep(70); await press("keyup", " "); await sleep(160); return; }
+  if (s.how === "digD" || s.how === "digL" || s.how === "digR") {
+    const d = s.how === "digD" ? "ArrowDown" : s.how === "digL" ? "ArrowLeft" : "ArrowRight";
+    await press("keydown", d); await press("keydown", " "); await sleep(70);
+    await press("keyup", " "); await press("keyup", d); await sleep(160); return;
+  }
   if (s.how === "fall") {
-    await releaseAll();
     let last = (await st()).y, stable = 0;
     const t0 = Date.now();
     while (Date.now() - t0 < 2500) {
@@ -65,50 +101,41 @@ async function doStep(s) {
     }
     return;
   }
-  if (s.how === "right" || s.how === "left") {
-    const dir = s.how === "right" ? "ArrowRight" : "ArrowLeft";
-    const s0 = await st();
-    for (let n = 0; n < 16; n++) {
-      const c = await st();
-      if (dir === "ArrowRight" ? c.x >= tx - 0.02 : c.x <= tx + 0.02) break;
-      if (c.y > s0.y + 0.3) break;
-      await press("keydown", dir); await sleep(26); await press("keyup", dir);
-      await sleep(12);
-    }
-    await press("keyup", dir);
-    return;
-  }
-  const dir = s.how === "up" ? "ArrowUp" : "ArrowDown";
-  for (let n = 0; n < 18; n++) {
+  const dirs = DIRS[s.how] ?? [];
+  if (!dirs.length) return;
+  const rising = dirs.includes("ArrowUp");
+  const falling = dirs.includes("ArrowDown");
+  for (let n = 0; n < 30; n++) {
     const c = await st();
-    if (s.how === "up" ? c.y <= ty + 0.05 : c.y >= ty - 0.1) break;
-    await press("keydown", dir); await sleep(42); await press("keyup", dir);
-    await sleep(12);
+    const okx = dirs.includes("ArrowRight") ? c.x >= tx - 0.05 : dirs.includes("ArrowLeft") ? c.x <= tx + 0.05 : Math.floor(c.x) === tx;
+    const oky = rising ? c.y <= ty + 0.02 : falling ? c.y >= ty - 0.02 : Math.floor(c.y + 0.02) === ty;
+    if (okx && oky) break;
+    if ((rising && Math.floor(c.y) < ty) || (falling && Math.floor(c.y) > ty)) break;
+    for (const d of dirs) await press("keydown", d);
+    await sleep(rising || falling ? 34 : 26);
+    for (const d of dirs) await press("keyup", d);
+    await sleep(10);
   }
-  await press("keyup", dir);
+  for (const d of dirs) await press("keyup", d);
 }
 
-async function playGoal(goal, attempts = 4) {
+async function walkTo(goal, budget = 60) {
+  let prevTile = null;
   const trail = [];
-  for (let i = 0; i < attempts; i++) {
-    const p = await planTo(goal);
+  for (let i = 0; i < budget; i++) {
+    const now = await st();
+    if (now.mode !== "playing") return { ok: false, why: "mode " + now.mode, trail };
+    const here = Math.floor(now.x) + "," + Math.floor(now.y);
+    if (here === goal) return { ok: true, trail };
+    const p = await plan(goal, prevTile);
     if (!p.ok) return { ok: false, why: "no path", trail };
-    for (const s of p.path) {
-      await doStep(s);
-      await sleep(50);
-      const c = await st();
-      if (c.mode !== "playing") return { ok: false, why: "mode " + c.mode, trail };
-      const [tx, ty] = s.tile.split(",").map(Number);
-      const okNow = s.how === "left" || s.how === "right"
-        ? Math.abs(Math.floor(c.x) - tx) <= 1
-        : Math.abs(Math.floor(c.y) - ty) <= 1;
-      if (!okNow) { trail.push({ step: s.tile, how: s.how, at: [c.x, c.y] }); break; }
-    }
-    const fin = await st();
-    const [gx, gy] = goal.split(",").map(Number);
-    if (Math.floor(fin.x) === gx && Math.floor(fin.y) === gy) return { ok: true, trail };
+    const next = p.path[0];
+    prevTile = here;
+    await step(next);
+    await sleep(40);
+    trail.push({ step: next.tile, how: next.how });
   }
-  return { ok: false, why: "attempts exhausted", trail };
+  return { ok: false, why: "budget", trail };
 }
 
 await view.navigate(url);
@@ -119,20 +146,23 @@ await press("keyup", "Enter");
 await sleep(500);
 
 const rounds = [];
-for (let n = 0; n < 12; n++) {
+for (let n = 0; n < 40; n++) {
   const now = await st();
   if (now.mode !== "playing") { rounds.push({ stop: now.mode }); break; }
   const golds = await ev("window.__otl.gold()");
   const goal = golds.length ? golds[0] : "22,1";
-  const res = await playGoal(goal);
+  const res = await walkTo(goal, 90);
   const after = await st();
-  rounds.push({ goal, ok: res.ok, why: res.why, goldBefore: now.gold, goldAfter: after.gold, at: [after.x, after.y], mode: after.mode });
-  if (golds.length && after.gold === now.gold) break;
+  const rec = { goal, ok: res.ok, why: res.why, goldBefore: now.gold, goldAfter: after.gold, at: [Number(after.x.toFixed(2)), after.y], mode: after.mode, level: after.level };
+  rounds.push(rec);
+  console.log("ROUND " + JSON.stringify(rec));
+  if (golds.length && after.gold === now.gold && !res.ok) break;
+  if (golds.length === 0 && after.level !== now.level) break;
 }
+
 const fin = await st();
 const keys = await ev("window.__keys || []");
-console.log('KEYS ' + JSON.stringify(keys));
-console.log(JSON.stringify({ gold: fin.gold, score: fin.score, lives: fin.lives, mode: fin.mode, level: fin.level, at: [fin.x, fin.y], rounds }, null, 1));
+console.log("KEYS " + keys.length);
+console.log(JSON.stringify({ gold: fin.gold, score: fin.score, lives: fin.lives, mode: fin.mode, level: fin.level, at: [Number(fin.x.toFixed(2)), fin.y], rounds }, null, 1));
 await releaseAll();
 process.exit(0);
-
