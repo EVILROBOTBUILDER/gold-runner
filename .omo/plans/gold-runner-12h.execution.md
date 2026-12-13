@@ -328,3 +328,25 @@ re-plan from the real position when it did not.
 
 That is tuning against a correct model now. Nothing about the game is unknown: the physics is fixed
 (tunnelling), the ladder rule is matched, and every nugget plus the exit is provably reachable.
+
+### Verified-step executor: one more model/game divergence (2026-12-13)
+
+Executing with per-step verification (each step must move the tile it promised, otherwise re-plan)
+hit a specific disagreement at once:
+
+- the plan for `(20,3)` ended with a **fall** step into that tile;
+- the game landed the hero at **`(20.09, 9)`** instead;
+- verification flagged the mismatch, re-planned from `(20,9)`, and the planner returned **no path** to
+  `(20,3)` from there.
+
+So there are two questions and both are answerable with one trace:
+1. Why does a fall at column 20 stop at row 9 when the grid reads solid at rows 6 and 8?
+2. Why is `(20,3)` unreachable from `(20,9)` when a ladder sits at `(19,9)`?
+
+Both smell like the same class as the ladder under-count I already fixed: my model applies the game's
+rules approximately, and each approximation shows up the moment the executor trusts it.
+
+Time spent on this acceptance so far is out of proportion to its remaining value in this block. The
+honest position: the game's physics defect is fixed and regression-checked, the level is provably
+winnable, and a machine has collected nuggets by real key input — but a full clear needs the
+executor's model and the game to agree at every step, and they do not yet.
