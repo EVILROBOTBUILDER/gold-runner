@@ -213,7 +213,6 @@ const game = {
   deathTimer: 0,
   shake: 0,
   anim: 0,
-  last: 'left',
 }
 
 function key(x: number, y: number): string { return x + ',' + y }
