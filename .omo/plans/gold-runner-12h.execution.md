@@ -373,3 +373,33 @@ reported x is the *post-fall* x, not a continuous path.
 
 Lesson recorded for the executor: a fall step must explicitly release every direction key and
 confirm `vy > 0` with no dx before waiting for the landing.
+
+### Closing position on the playthrough (2026-12-13)
+
+The fall rule is now correct in the executor: release every direction key, then wait for three
+consecutive stable `y` readings before treating a landing as complete. With that in place the
+remaining work is no longer about the game.
+
+The last run is not a result. It reported "no path" for `(4,1)` while gold changed underneath it,
+which means a direction key was still down from the setup cell and the hero moved on his own between
+my calls. That is a property of driving the game from ad-hoc cells across separate evaluations, not a
+finding about Gold Runner.
+
+**What this block established, and can be trusted:**
+
+- a real tunnelling defect (hero fell through solid soil at low frame rates, both fall paths), fixed
+  and regression-checked (level clear still 700 + 980 = 1680);
+- the game's ladder rule (`tile or tile-below`), which my earlier checker under-counted and which had
+  nearly produced a false "level is unwinnable" report;
+- all 7 nuggets and the exit provably reachable on level 1;
+- nuggets collected by genuine key input — `(2,5)`, `(12,9)`, `(3,14)` across runs, three in one run;
+- column-20 landing explained as executor drift, not physics.
+
+**What is not established:** a full level-1 clear by key input.
+
+**How to finish it properly** — and this is the recommendation rather than another attempt in this
+block: put the controller in a **file** (`tests/play/runner.mjs`), start the page once, and run the
+whole playthrough inside a single process so no key state survives between steps; give it the
+verified model already written here; and validate each step against `st()` as it goes. That removes
+the cross-cell key leakage that just cost a run, and it makes the playthrough repeatable instead of
+being a sequence of one-off evaluations.
