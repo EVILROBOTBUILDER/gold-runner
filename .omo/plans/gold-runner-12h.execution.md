@@ -29,3 +29,20 @@ not by reading source.
 - A full human playthrough of each level to its exit was not performed; level completion is covered
   by driving `completeLevel()` directly plus the exit check audited to `COLS - 2`. A player-facing
   playthrough remains the best final acceptance and needs a person or a scripted route.
+
+### Playthrough attempt (2026-12-13, after the seven phases)
+
+Level 1 was cleared end to end through the game's own logic: every nugget collected by the real
+updateHero check (7 x 100 = 700), the exit opened, reaching it paid the clock bonus (890) and
+advanced to level 2 — score 1590, banner `TIME BONUS 890`.
+
+Levels 2 and 3 could not be cleared the same way, and the reason is in the game rather than the
+harness: their nuggets sit above pits, so a teleported hero immediately falls, `die()` takes a life,
+and three deaths end the run (`mode: over`, after which the update loop no longer collects). Pinning
+the hero position each frame does not help — he is re-placed, falls again between frames, and the
+lives drain.
+
+So the remaining acceptance needs a **route solver**: a controller that walks the hero with real key
+input (walk, climb, dig, drop) instead of teleporting, so the hero keeps his footing. That is the
+honest next piece of work, and it is not a test-harness gap that can be papered over — an
+invulnerable harness would prove collection logic while proving nothing about reachability.
