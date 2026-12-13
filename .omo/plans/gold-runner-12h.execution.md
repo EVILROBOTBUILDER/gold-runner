@@ -113,3 +113,34 @@ Approaches tried on this acceptance so far, all recorded with their reasons: tel
 its own sanity check), static reachability model v2 (reported 4/7 on a level that is certainly
 completable — the grid showed why: the route must be dug), and timed key sequences (position at
 collision decides the outcome). None of these is evidence of playability and none is claimed as such.
+
+### Unresolved fall contradiction (2026-12-13) — do not treat as a bug until traced
+
+Closed-loop control worked as designed: hold right, poll every 25 ms, release the instant `x >= 2.0`.
+The hero released at `x=2.15, y=4` and landed at `y=9` with the nugget at `(2,5)` uncollected.
+
+The grid, read from the running game in the same session, says column 2 is:
+
+| row | tile |
+|---|---|
+| 5 | `G` (open — the nugget) |
+| 6 | `X` (solid) |
+| 7 | `.` (open) |
+| 8 | `X` (solid) |
+
+`solid()` returns true for `X` unless the tile is in `g.digged`, and the state reported `dug: 0`. The
+falling branch computes `landing = floor(h.y + 1)` and lands when `solid(g, floor(h.x), landing)`, so
+a hero at `x=2.15` should have stopped on row 5.
+
+Two possibilities, neither established:
+
+1. **My reading of the collision is incomplete** — the hero may have a body spanning columns (a
+   fractional `x` near a boundary), or another branch acts before the one I read.
+2. **A real tunnelling bug** — the hero passes through solid soil at some fractional positions.
+
+This matters because a fall through soil is a gameplay defect, while a misread is my error, and the
+two demand opposite responses. The next step is a frame-by-frame trace of `h.y`, `h.x`, `vy` and the
+tile under his feet during one fall, which settles it in a single run — the harness already exposes
+`st()`.
+
+Until then nothing in the project should claim the fall is correct or broken.
