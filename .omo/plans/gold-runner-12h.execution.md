@@ -262,3 +262,42 @@ Two honest bounds on this result:
 - Everything collected came from walk-and-fall routes. Nothing requiring a dig has been attempted,
   and a dig-aware planner is the next real step — soil removal changes the grid, so the search must
   carry the dug set rather than treat soil as a wall.
+
+### Solver, corrected ladder rule: reachability vs execution (2026-12-13)
+
+The planner was under-counting ladders. The game treats a hero as on a ladder when **his tile or the
+tile below** is one (`ladder(g, col, bodyRow) || ladder(g, col, supportRow)`); my model checked only
+his own tile. With the game's rule:
+
+- **all 7 nuggets are reachable**
+- **the exit tile is reachable**
+
+So level 1 is winnable in principle, and my earlier "no reachable target" was the model's bug — not
+a level defect. That correction matters on its own: twenty minutes earlier I was one step from
+reporting the game's first level as unwinnable.
+
+Execution, however, is still partial. In a 14-round run the solver collected 3 nuggets and marked
+four targets failed:
+
+| target | what happened |
+|---|---|
+| `4,1` | path executed, a nugget collected en route (gold 7 → 6), hero ended `(3.99, 5)` |
+| `15,1` | planner reported no path from that position |
+| `15,5` | fell to `(15.03, 9)` — below the target, no collection |
+| `18,11` | fell to `(18.02, 14)` — below the target, no collection |
+| `12,9`, `3,14` | collected |
+
+Two distinct limits, both on my side of the glass:
+
+1. **Fall landing.** A route whose last step is a fall lands lower than planned, because the hero
+   drifts while falling and the key release lags one poll. Fixable by pressing in short pulses.
+2. **Ladder sequencing.** The winning route to row 1 runs through `(20,3) → (20,2) → (20,1)` and then
+   along row 1; the executor loses the hero off the top of that ladder because there is nothing
+   solid under him at `(20,1)`. Fixable by issuing the horizontal move in the same frame as the last
+   climb step.
+
+What is established and what is not:
+- **Established:** the level is winnable; the physics is correct after the tunnelling fix; the
+  planner's model now matches the game's own ladder predicate; 3 nuggets were collected in one run
+  and 4 across runs.
+- **Not established:** a full level-1 clear by key input. It needs the two executor fixes above.
