@@ -113,6 +113,7 @@ async function playGoal(goal, attempts = 4) {
 
 await view.navigate(url);
 await sleep(1200);
+await ev("(() => { window.__keys = []; window.addEventListener('keydown', e => window.__keys.push({k: e.key, t: Math.round(performance.now())})); return true })()");
 await press("keydown", "Enter");
 await press("keyup", "Enter");
 await sleep(500);
@@ -129,5 +130,9 @@ for (let n = 0; n < 12; n++) {
   if (golds.length && after.gold === now.gold) break;
 }
 const fin = await st();
+const keys = await ev("window.__keys || []");
+console.log('KEYS ' + JSON.stringify(keys));
 console.log(JSON.stringify({ gold: fin.gold, score: fin.score, lives: fin.lives, mode: fin.mode, level: fin.level, at: [fin.x, fin.y], rounds }, null, 1));
 await releaseAll();
+process.exit(0);
+

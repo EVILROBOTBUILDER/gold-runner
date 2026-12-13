@@ -430,3 +430,37 @@ Two facts, and one thing I cannot explain:
 The runner is committed as a work-in-progress tool, not as a passing check. Until point 3 is
 understood, no result from it counts either way — the same standard applied to every other
 verification in this block.
+
+### Correction and the real remaining blocker (2026-12-13)
+
+**Correction, retracting what I recorded an hour ago.** I wrote that the hero moved during a round
+that executed no plan and that this invalidated the run. That was wrong, and the key log proves it:
+the page received **26 keydowns — one `Enter` and twenty-five `ArrowRight`** — every one issued by the
+runner. What I misread was `playGoal`'s retry loop: it executes a path, checks the goal, and re-plans
+on failure, so the logged `why: "no path"` is the *last* attempt's reason, not the first action. There
+was no rogue input, and the run is not invalidated.
+
+**Why the path really runs out.** Reachability in this game is **directed**, because falling is
+one-way and climbing needs a ladder that connects:
+
+- from spawn `(1,1)`, all 7 nuggets and the exit are reachable — verified;
+- from `(4,5)`, after the hero has fallen, `(4,1)` is **not** reachable — also verified.
+
+Both are true at once, and that is the whole story: once the hero drops below the top rows, the route
+back up is not traversable by walking and climbing. The top-row nuggets sit behind soil, so
+**progressing upward requires digging** — which is exactly what the help text says and what the grid
+showed hours ago.
+
+So the full clear needs a **dig-aware planner**: one whose search carries the set of dug tiles,
+because removing soil changes the graph for every later step. That is the last missing piece, and it
+is a known, bounded piece of work rather than a mystery.
+
+Everything else on this acceptance is closed:
+
+| question | answer |
+|---|---|
+| does the hero tunnel through soil at low fps? | **yes** — fixed, regression-checked |
+| is the ladder rule what I modelled? | **no** — it is *tile or tile-below*; corrected |
+| is level 1 winnable? | **yes**, with digging |
+| can a runner play it end to end today? | **no** — 1 nugget before the route needs a dig |
+| is there rogue input in the runner? | **no** — 26/26 keys accounted for |
