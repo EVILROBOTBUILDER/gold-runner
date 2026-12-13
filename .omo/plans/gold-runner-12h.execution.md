@@ -83,3 +83,33 @@ measured by a person playing. Two corollaries worth keeping:
 
 Next attempt, when picked up: drive the hero with real keys and simulate digging in the search
 state, validating on level 1 first — the level whose answer is already known.
+
+### Real-input route attempt, fourth approach (2026-12-13)
+
+Goal: prove a player can actually traverse level 1, using key input only.
+
+What the live grid showed (ground truth from the running game):
+
+    1  #...G..........G......E#
+    2  #X.XXXXXXX.XXXXXXXXX.XX#
+    5  #.G....L.......G.......#
+    7  #......L...............#
+
+Reading it, the route looked trivial: step right from spawn `(1,1)` to `x=2`, fall through the
+open rows onto the nugget at `(2,5)`.
+
+What the game did: holding right 130 ms left the hero at `x=1.69` (still on solid ground, gap is at
+`x=2`); holding 240 ms put him at `x=2.07` and he fell straight past row 5 to `y=7`, collecting
+nothing. Blind timing cannot drive this: the hero's horizontal position at the moment of each
+collision decides the outcome, and a tap of the wrong length either stops short or overshoots into a
+deeper shaft.
+
+Conclusion: the playthrough needs **closed-loop control** — read the live position each frame, aim
+for one tile, verify, repeat — not a scripted key sequence. That is a real controller, not a canned
+route, and it is the honest next piece of work.
+
+Approaches tried on this acceptance so far, all recorded with their reasons: teleport-collection
+(cleared level 1's scoring and exit, dies in the pits of 2–3), static reachability model v1 (failed
+its own sanity check), static reachability model v2 (reported 4/7 on a level that is certainly
+completable — the grid showed why: the route must be dug), and timed key sequences (position at
+collision decides the outcome). None of these is evidence of playability and none is claimed as such.
