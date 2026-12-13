@@ -174,3 +174,10 @@ and at 60 fps the search examines exactly the row the old code did.
 
 This also explains every failed route attempt in this block: the harness runs at ~20 fps, so the hero
 was tunnelling on every fall, not stopping where the map said he should.
+
+### Regression after the fall fix (2026-12-13)
+
+The physics change was re-checked against the level-clear path: level 1 collected all 7 nuggets
+(gold 0), the exit opened, reaching it paid a 980 clock bonus and advanced — score 1680 = 700 + 980,
+identical arithmetic to the pre-fix run. The fall search therefore lands the hero where the old code
+did at 60 fps while stopping the tunnelling at low frame rates.
