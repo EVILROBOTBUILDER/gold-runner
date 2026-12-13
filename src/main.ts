@@ -65,7 +65,7 @@ const LEVELS: LevelDef[] = [
       '#........G.....L.....G...#',
       '#........................#',
       '########################',
-    ].map(r => r.slice(0, 24).padEnd(24, '#')),
+    ].map(r => r.slice(0, COLS).padEnd(COLS, '#')),
   },
   {
     name: 'THE GOLD VAULT', time: 90, speed: 1.35,
@@ -86,7 +86,7 @@ const LEVELS: LevelDef[] = [
       '#....L..........L........',
       '#..G.......G.............',
       '########################',
-    ].map(r => r.slice(0, 24).padEnd(24, '#')),
+    ].map(r => r.slice(0, COLS).padEnd(COLS, '#')),
   },
 ]
 
