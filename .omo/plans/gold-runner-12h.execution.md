@@ -235,3 +235,30 @@ State of the acceptance:
   in the receding-horizon run)
 - **planner agrees with the game:** yes — 7/7 reachable, first plan is the move that really works
 - **tunnelling through soil:** fixed and regression-checked (level clear still 700 + 980 = 1680)
+
+### Whole-path solver run: 3 of 7 nuggets, and the rest need digging (2026-12-13)
+
+Executing complete planned routes (rather than one greedy step) and remembering targets that fail:
+
+| target | result |
+|---|---|
+| `(2,5)` | **collected** — gold 7 → 6, at `(2.15, 5)` |
+| `(15,5)` | failed — planned target 4 rows above where the fall lands; recorded and excluded |
+| `(12,9)` | **collected** in passing — gold 6 → 5, ended at `(11.81, 11)` |
+| `(18,11)` | failed — same fall-landing mismatch; excluded |
+| `(3,14)` | **collected** — gold 5 → 4, at `(2.84, 14)` |
+| remaining | planner reports **no reachable target** with the failed two excluded |
+
+So in a single run the solver took **3 of 7 nuggets by key input** (score 400) and then correctly said
+it could not reach the rest. The four left — `(4,1)`, `(15,1)`, `(14,5)`, `(17,11)` — are the ones
+behind soil, which matches what the grid showed earlier: the top-row nuggets are walled off and the
+level is meant to be dug through.
+
+Two honest bounds on this result:
+
+- The two failures are the same defect: a route whose last step is a fall lands lower than the plan
+  predicts, because the hero drifts while falling and my release still lags by one poll. That is
+  fixable in the controller, not the game.
+- Everything collected came from walk-and-fall routes. Nothing requiring a dig has been attempted,
+  and a dig-aware planner is the next real step — soil removal changes the grid, so the search must
+  carry the dug set rather than treat soil as a wall.
