@@ -378,11 +378,19 @@ function updateHero(dt: number): void {
 
   if (h.falling) {
     h.vy += 1050 * dt
+    const prevY = h.y
     h.y += h.vy * dt
     h.x += dx * speed * 0.35 * dt
-    const landing = Math.floor(h.y + 1)
-    if (landing >= ROWS) { h.falling = false; h.vy = 0; die(); return }
-    if (landing >= 0 && solid(g, Math.floor(h.x), landing) && h.y + 1 >= landing) {
+    // A clamped dt of 50 ms makes one step exceed 2 tiles, so the landing row must
+    // be searched across every row crossed; checking only floor(h.y + 1) let the hero
+    // tunnel through solid soil whenever the frame rate dropped.
+    const footCol = Math.floor(h.x)
+    let landing = -1
+    for (let row = Math.floor(prevY + 1); row <= Math.floor(h.y + 1); row++) {
+      if (row >= 0 && row < ROWS && solid(g, footCol, row)) { landing = row; break }
+    }
+    if (landing < 0 && Math.floor(h.y + 1) >= ROWS) { h.falling = false; h.vy = 0; die(); return }
+    if (landing >= 0) {
       h.y = landing - 1
       const drop = landing - h.fallFrom
       h.falling = false
@@ -428,9 +436,16 @@ function updateHero(dt: number): void {
       if (!solid(g, Math.floor(h.x), support)) {
         h.vy += 1200 * dt
         const ny = h.y + h.vy * dt
-        const landing = Math.floor(ny + 1)
-        if (landing >= ROWS) { h.y = ROWS - 1; h.vy = 0; die(); return }
-        if (solid(g, Math.floor(h.x), landing) && ny + 1 >= landing) {
+        // Same row-by-row search as the other fall path: one clamped frame can carry
+        // the hero past two whole rows, and testing only floor(ny + 1) drops him
+        // through solid soil whenever the frame rate dips.
+        const dropCol = Math.floor(h.x)
+        let landing = -1
+        for (let row = Math.floor(h.y + 1); row <= Math.floor(ny + 1); row++) {
+          if (row >= 0 && row < ROWS && solid(g, dropCol, row)) { landing = row; break }
+        }
+        if (landing < 0 && Math.floor(ny + 1) >= ROWS) { h.y = ROWS - 1; h.vy = 0; die(); return }
+        if (landing >= 0) {
           h.y = landing - 1
           h.vy = 0
         } else {

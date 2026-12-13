@@ -144,3 +144,33 @@ tile under his feet during one fall, which settles it in a single run — the ha
 `st()`.
 
 Until then nothing in the project should claim the fall is correct or broken.
+
+### The fall contradiction, resolved: a real tunnelling bug (2026-12-13)
+
+The trace settled it. Two separate fall integrators existed, and both tested only the single row
+`floor(y + 1)` while a clamped frame (`dt = 0.05`) can carry the hero **2.6 tiles**.
+
+| path | when it runs | defect |
+|---|---|---|
+| `if (h.falling)` | stepping down with the down key | one-row landing test → tunnelled |
+| `else if (!solid(support))` | **walking off a ledge** — the common case | same one-row test → tunnelled |
+
+Measured, before and after, on the same input (start, hold right 300 ms, release at `x ≈ 2.2`):
+
+| | landing | gold | score |
+|---|---|---|---|
+| before | row 9 (one run: row 15, the bottom) | 7 | 0 |
+| after | **row 5** — the nugget's row | **6** | **100** |
+
+Why it matters to a player: at 60 fps the step is under a tile and the bug is invisible, but a
+throttled tab, a slow GPU or a heavy scene drops the frame rate, `dt` clamps to 50 ms, and the hero
+falls straight through solid soil — sometimes to the bottom of the level. The first real-input
+playthrough attempt found it within minutes; no prior gate could, because the gates drive state
+directly rather than playing.
+
+Fix: both branches now search every row crossed between the previous and new position and land on
+the first solid one. The landing semantics (drop bonus, `fallFrom`, death at the floor) are unchanged,
+and at 60 fps the search examines exactly the row the old code did.
+
+This also explains every failed route attempt in this block: the harness runs at ~20 fps, so the hero
+was tunnelling on every fall, not stopping where the map said he should.
