@@ -350,3 +350,26 @@ Time spent on this acceptance so far is out of proportion to its remaining value
 honest position: the game's physics defect is fixed and regression-checked, the level is provably
 winnable, and a machine has collected nuggets by real key input — but a full clear needs the
 executor's model and the game to agree at every step, and they do not yet.
+
+### Column 20 trace: the landing row identifies drift, not a bug (2026-12-13)
+
+Ground truth from the running game's own `solid()` for column 20:
+
+| row | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|
+| solid | **yes** | **yes** | **yes** | **yes** |
+
+A hero falling in column 20 must stop on row 5, because row 6 is solid. The observed landing was
+row 9, which requires solid support at row 10 with *open* rows 6 and 8 — and exactly one column in
+this level matches that: **column 13**.
+
+So the hero was not in column 20 when he landed. He had drifted roughly seven columns during the
+fall, which is consistent with a direction key being held through a long drop (the fall integrates
+`h.x += dx * speed * 0.35 * dt` and my executor had been walking right toward that column).
+
+That closes this trace: no new game defect. The failure was my executor leaving a direction key down
+across a long fall — visible in the record as "planned `(20,3)`, landed `(20.09, 9)`", where the
+reported x is the *post-fall* x, not a continuous path.
+
+Lesson recorded for the executor: a fall step must explicitly release every direction key and
+confirm `vy > 0` with no dx before waiting for the landing.
